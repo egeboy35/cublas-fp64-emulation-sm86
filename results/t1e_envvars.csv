@@ -1,0 +1,15 @@
+cublas=130600,n=4096,api=dgemm,env_EMULATE_DOUBLE=-,env_STRATEGY=-,handle_mathmode=0,handle_strategy=0,median_ms=512.968,gflops=267.9
+cublas=130600,n=4096,api=dgemm,env_EMULATE_DOUBLE=1,env_STRATEGY=-,handle_mathmode=0,handle_strategy=0,median_ms=509.872,gflops=269.6
+cublas=130600,n=4096,api=dgemm,env_EMULATE_DOUBLE=1,env_STRATEGY=performant,handle_mathmode=0,handle_strategy=0,median_ms=504.906,gflops=272.2
+cublas=130600,n=4096,api=dgemm,env_EMULATE_DOUBLE=1,env_STRATEGY=eager,handle_mathmode=0,handle_strategy=0,median_ms=70.132,gflops=1959.7
+cublas=130600,n=4096,api=dgemm,env_EMULATE_DOUBLE=-,env_STRATEGY=eager,handle_mathmode=0,handle_strategy=0,median_ms=510.770,gflops=269.1
+cublas=130600,n=4096,api=dgemm,env_EMULATE_DOUBLE=-,env_STRATEGY=-,handle_mathmode=0,handle_strategy=0,median_ms=504.921,gflops=272.2
+cublas=130600,n=4096,api=dgemm,env_EMULATE_DOUBLE=1,env_STRATEGY=-,handle_mathmode=0,handle_strategy=0,median_ms=505.732,gflops=271.8
+cublas=130600,n=4096,api=dgemm,env_EMULATE_DOUBLE=1,env_STRATEGY=performant,handle_mathmode=0,handle_strategy=0,median_ms=547.131,gflops=251.2
+cublas=130600,n=4096,api=dgemm,env_EMULATE_DOUBLE=1,env_STRATEGY=eager,handle_mathmode=0,handle_strategy=0,median_ms=70.843,gflops=1940.0
+cublas=130600,n=4096,api=dgemm,env_EMULATE_DOUBLE=-,env_STRATEGY=eager,handle_mathmode=0,handle_strategy=0,median_ms=616.544,gflops=222.9
+cublas=130600,n=4096,api=gemmEx_64F_EMULATED,env_EMULATE_DOUBLE=-,env_STRATEGY=-,handle_mathmode=0,handle_strategy=0,median_ms=604.517,gflops=227.4
+cublas=130600,n=4096,api=gemmEx_64F_EMULATED,env_EMULATE_DOUBLE=-,env_STRATEGY=eager,handle_mathmode=0,handle_strategy=0,median_ms=70.952,gflops=1937.1
+cublas=130600,n=8192,api=dgemm,env_EMULATE_DOUBLE=-,env_STRATEGY=-,handle_mathmode=0,handle_strategy=0,median_ms=4897.541,gflops=224.5
+cublas=130600,n=8192,api=dgemm,env_EMULATE_DOUBLE=1,env_STRATEGY=-,handle_mathmode=0,handle_strategy=0,median_ms=4709.846,gflops=233.4
+cublas=130600,n=8192,api=dgemm,env_EMULATE_DOUBLE=1,env_STRATEGY=eager,handle_mathmode=0,handle_strategy=0,median_ms=656.097,gflops=1675.8

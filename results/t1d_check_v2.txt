@@ -1,0 +1,19 @@
+# gpu before n=2048: 43.60, 210 MHz, 15.08 W
+interleaved,n=2048,rounds=10,native_ms=66.385,emu_dyn_ms=7.209,emu_fix55_ms=5.466,speedup_dyn_median=9.13,speedup_dyn_min=8.88,speedup_fix55_median=12.19,speedup_fix55_min=11.78
+special,native,ms=65.739,row0_nonfinite=2048(inf=2048),row1_nonfinite=2048(nan=2048),other_nonfinite=0,expected_row=2048
+special,emu_dyn_defaultmask,ms=64.068,row0_nonfinite=2048(inf=2048),row1_nonfinite=2048(nan=2048),other_nonfinite=0,expected_row=2048
+special,emu_fix55_defaultmask,ms=64.111,row0_nonfinite=2048(inf=2048),row1_nonfinite=2048(nan=2048),other_nonfinite=0,expected_row=2048
+special,emu_dyn_masknone,ms=64.033,row0_nonfinite=2048(inf=2048),row1_nonfinite=2048(nan=2048),other_nonfinite=0,expected_row=2048
+special,emu_fix55_masknone,ms=64.127,row0_nonfinite=2048(inf=2048),row1_nonfinite=2048(nan=2048),other_nonfinite=0,expected_row=2048
+special_cost,n=2048,fix55_defaultmask_ms=6.601,fix55_masknone_ms=6.530
+# gpu after n=2048: 52.00, 1530 MHz, 89.17 W
+# gpu before n=4096: 52.00, 1995 MHz, 85.36 W
+interleaved,n=4096,rounds=10,native_ms=515.423,emu_dyn_ms=51.922,emu_fix55_ms=45.222,speedup_dyn_median=10.03,speedup_dyn_min=9.78,speedup_fix55_median=11.44,speedup_fix55_min=10.24
+special,native,ms=505.989,row0_nonfinite=4096(inf=4096),row1_nonfinite=4096(nan=4096),other_nonfinite=0,expected_row=4096
+special,emu_dyn_defaultmask,ms=507.277,row0_nonfinite=4096(inf=4096),row1_nonfinite=4096(nan=4096),other_nonfinite=0,expected_row=4096
+special,emu_fix55_defaultmask,ms=507.860,row0_nonfinite=4096(inf=4096),row1_nonfinite=4096(nan=4096),other_nonfinite=0,expected_row=4096
+special,emu_dyn_masknone,ms=507.506,row0_nonfinite=4096(inf=4096),row1_nonfinite=4096(nan=4096),other_nonfinite=0,expected_row=4096
+special,emu_fix55_masknone,ms=506.626,row0_nonfinite=4096(inf=4096),row1_nonfinite=4096(nan=4096),other_nonfinite=0,expected_row=4096
+special_cost,n=4096,fix55_defaultmask_ms=44.158,fix55_masknone_ms=44.052
+# gpu after n=4096: 58.10, 1470 MHz, 127.07 W
+DONE
