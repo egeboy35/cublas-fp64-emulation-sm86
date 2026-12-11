@@ -1,4 +1,19 @@
-# cuBLAS FP64 emulation on a GeForce RTX 3070 Laptop GPU (sm_86): cuBLAS 13.6 vs 13.11 (CUDA 13.5.1)
+# CUDA 13.5 on a GeForce RTX 3070 Laptop GPU (sm_86)
+
+Tests of the CUDA 13.5 toolkit and of the cuBLAS that ships with CUDA 13.5.1, on one laptop GPU under WSL2.
+
+## Highlights
+
+| Finding | Details |
+|---|---|
+| `__sin2pif` (new in CUDA 13.5) keeps its max abs error at about 3.4e-7 for \|x\| up to 1e6, while `__sinf(2*pi*x)` reaches 0.38. Same speed. | [E1](#e1-__sin2pif-new-in-cuda-135) |
+| CCCL 3.5 `run_to_run`: the default float `ExclusiveSum` gave a different result in 1000 of 1000 runs on the same input; `run_to_run` gave identical bits every time, with no measurable cost. | [E3](#e3-cccl-35-reproducible-float-scan) |
+| cuBLAS 13.11 (CUDA 13.5.1): FP64 emulation with a fixed mantissa width turns +Inf/-Inf into NaN; cuBLAS 13.6 is correct. Reported to NVIDIA as bug 7236709. | [Part 1, finding 1](#1-fixed-mantissa-emulation-returns-nan-for-infinite-results-cublas-1311) |
+| Open question: the default `PERFORMANT` strategy never selects emulation on sm_86, while `EAGER` is 5.5 to 12.4x faster at n=4096. | [Part 1, finding 2](#2-performant-never-selects-emulation-on-sm_86), [forum thread](https://forums.developer.nvidia.com/t/cublas-fp64-emulation-performant-never-selects-emulation-on-a-geforce-rtx-3070-laptop-sm-86-intended/392028) |
+
+All numbers come from a single laptop GPU. See [Setup](#setup) for versions and clocks.
+
+# Part 1: cuBLAS FP64 emulation, cuBLAS 13.6 vs 13.11 (CUDA 13.5.1)
 
 cuBLAS can run DGEMM through fixed-point emulation (Ozaki scheme) on INT8 tensor cores.
 This repo compares cuBLAS 13.6.0.2 (ships with CUDA 13.3) and cuBLAS 13.11.0.59 (ships with CUDA 13.5.1)
@@ -41,6 +56,8 @@ IEEE result: row 0 is +Inf, row 1 is -Inf, row 2 is NaN.
 Same at n=256, 1024 and 4096. Finite rows are identical between the two versions.
 The documented default mask includes signed infinities.
 
+Reported to NVIDIA as bug 7236709 (the bug page is visible only to the reporter and NVIDIA).
+
 ## 2. PERFORMANT never selects emulation on sm_86
 
 Plain `cublasDgemm`, emulation enabled only through environment variables (`src/dgemm_plain.cu`):
@@ -57,6 +74,9 @@ Plain `cublasDgemm`, emulation enabled only through environment variables (`src/
 
 With a 1 GiB user workspace and 10 interleaved rounds at n=4096 (`src/emu_check2.cu`), EAGER dynamic was
 12.2x and 12.4x faster than native with cuBLAS 13.6 (two runs) and 5.5x faster with cuBLAS 13.11.
+
+Asked on the NVIDIA Developer Forums whether this is intended:
+[cuBLAS FP64 emulation: PERFORMANT never selects emulation on a GeForce RTX 3070 Laptop (sm_86). Intended?](https://forums.developer.nvidia.com/t/cublas-fp64-emulation-performant-never-selects-emulation-on-a-geforce-rtx-3070-laptop-sm-86-intended/392028)
 
 ## 3. Wider exponent coverage in cuBLAS 13.11
 
