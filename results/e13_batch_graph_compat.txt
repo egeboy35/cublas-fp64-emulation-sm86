@@ -1,0 +1,44 @@
+== built with CUDA 13.3 (static cudart)
+# driver API 13050, runtime 13030
+  capture cudaMemcpyBatchAsync                 cudaSuccess                  
+  cudaGraphGetNodes (count)                    cudaSuccess                  
+  nodes=1
+  cudaGraphNodeGetType                         cudaErrorUnknown             type=-1
+  cudaGraphNodeGetParams                       cudaErrorInvalidValue        params.type=0
+  cudaGraphNodeGetDependentNodes (count)       cudaSuccess                  
+  cudaGraphClone                               cudaSuccess                  
+    clone: cudaGraphNodeGetType                cudaErrorUnknown             
+  cudaGraphDebugDotPrint                       cudaSuccess                  
+  cudaGraphInstantiate                         cudaSuccess                  
+  cudaGraphLaunch + sync                       cudaSuccess                  
+  data check dst[2][0] = 3 (expected 3)
+  cudaGraphExecUpdate (new destinations)       cudaSuccess                  result=0
+  after update dst2[1][0] = 2 (expected 2)
+  cudaGraphAddChildGraphNode                   cudaSuccess                  
+  instantiate parent                           cudaSuccess                  
+  launch parent + sync                         cudaSuccess                  
+  dot file:
+label="graph_1" graph[style="dashed"];
+"graph_1_node_0"[style="solid" shape="rectangle" label="0
+== built with CUDA 13.5 (static cudart)
+# driver API 13050, runtime 13050
+  capture cudaMemcpyBatchAsync                 cudaSuccess                  
+  cudaGraphGetNodes (count)                    cudaSuccess                  
+  nodes=1
+  cudaGraphNodeGetType                         cudaSuccess                  type=14
+  cudaGraphNodeGetParams                       cudaSuccess                  params.type=14
+  cudaGraphNodeGetDependentNodes (count)       cudaSuccess                  
+  cudaGraphClone                               cudaSuccess                  
+    clone: cudaGraphNodeGetType                cudaSuccess                  
+  cudaGraphDebugDotPrint                       cudaSuccess                  
+  cudaGraphInstantiate                         cudaSuccess                  
+  cudaGraphLaunch + sync                       cudaSuccess                  
+  data check dst[2][0] = 3 (expected 3)
+  cudaGraphExecUpdate (new destinations)       cudaSuccess                  result=0
+  after update dst2[1][0] = 2 (expected 2)
+  cudaGraphAddChildGraphNode                   cudaSuccess                  
+  instantiate parent                           cudaSuccess                  
+  launch parent + sync                         cudaSuccess                  
+  dot file:
+label="graph_1" graph[style="dashed"];
+"graph_1_node_0"[style="solid" shape="rectangle" label="0

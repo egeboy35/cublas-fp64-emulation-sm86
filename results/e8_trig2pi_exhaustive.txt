@@ -1,0 +1,56 @@
+# default flags
+== contract checks over all 2^32 inputs
+  __sincos2pif sine != __sin2pif (bits)            0
+  __sincos2pif cosine != __cos2pif (bits)          0
+  __sin2pif(+-0) != +-0                            0
+  __cos2pif(+-0) != +1                             0
+  +-Inf input, result not NaN                      0
+  NaN input, result not NaN                        0
+  denormal input, __sin2pif not sign-preserving 0  0
+  denormal input, __cos2pif not 1                  0
+  __sin2pif returned a denormal                    0
+  __cos2pif returned a denormal                    0
+  |result| > 1 for finite input                    0
+  __sin2pif(-x) != -__sin2pif(x)                   0
+  __cos2pif(-x) != __cos2pif(x)                    0
+== max abs error vs double sinpi/cospi(2x), by |x| range
+  [2^-126, 2^-20)    sin 1.873e-07 (2^-22.35)   cos 5.960e-08 (2^-24.00)
+  [2^-20, 2^-10)     sin 1.870e-07 (2^-22.35)   cos 1.089e-07 (2^-23.13)
+  [2^-10, 0.25)      sin 3.287e-07 (2^-21.54)   cos 3.402e-07 (2^-21.49)
+  [0.25, 0.5)        sin 3.402e-07 (2^-21.49)   cos 1.828e-07 (2^-22.38)
+  [0.5, 1)           sin 3.402e-07 (2^-21.49)   cos 3.402e-07 (2^-21.49)
+  [1, 2^10)          sin 3.402e-07 (2^-21.49)   cos 3.402e-07 (2^-21.49)
+  [2^10, 2^20)       sin 3.244e-07 (2^-21.56)   cos 3.244e-07 (2^-21.56)
+  [2^20, 2^23)       sin 7.171e-08 (2^-23.73)   cos 7.171e-08 (2^-23.73)
+  [2^23, max]        sin 0.000e+00 (2^-inf)   cos 0.000e+00 (2^-inf)
+== worst __sin2pif input: x = -0x1.f9ffe6p+0 (-1.97656095), abs error 3.402e-07
+
+real	0m3.381s
+user	0m3.144s
+sys	0m0.080s
+# -ftz=true
+== contract checks over all 2^32 inputs
+  __sincos2pif sine != __sin2pif (bits)            0
+  __sincos2pif cosine != __cos2pif (bits)          0
+  __sin2pif(+-0) != +-0                            16777214 inputs, first x = 0x1.14p-138 (0x000008a0)
+  __cos2pif(+-0) != +1                             0
+  +-Inf input, result not NaN                      0
+  NaN input, result not NaN                        0
+  denormal input, __sin2pif not sign-preserving 0  0
+  denormal input, __cos2pif not 1                  0
+  __sin2pif returned a denormal                    0
+  __cos2pif returned a denormal                    0
+  |result| > 1 for finite input                    0
+  __sin2pif(-x) != -__sin2pif(x)                   0
+  __cos2pif(-x) != __cos2pif(x)                    0
+== max abs error vs double sinpi/cospi(2x), by |x| range
+  [2^-126, 2^-20)    sin 1.873e-07 (2^-22.35)   cos 5.960e-08 (2^-24.00)
+  [2^-20, 2^-10)     sin 1.870e-07 (2^-22.35)   cos 1.089e-07 (2^-23.13)
+  [2^-10, 0.25)      sin 3.287e-07 (2^-21.54)   cos 3.402e-07 (2^-21.49)
+  [0.25, 0.5)        sin 3.402e-07 (2^-21.49)   cos 1.828e-07 (2^-22.38)
+  [0.5, 1)           sin 3.402e-07 (2^-21.49)   cos 3.402e-07 (2^-21.49)
+  [1, 2^10)          sin 3.402e-07 (2^-21.49)   cos 3.402e-07 (2^-21.49)
+  [2^10, 2^20)       sin 3.244e-07 (2^-21.56)   cos 3.244e-07 (2^-21.56)
+  [2^20, 2^23)       sin 7.171e-08 (2^-23.73)   cos 7.171e-08 (2^-23.73)
+  [2^23, max]        sin 0.000e+00 (2^-inf)   cos 0.000e+00 (2^-inf)
+== worst __sin2pif input: x = -0x1.f9ffe6p+0 (-1.97656095), abs error 3.402e-07

@@ -1,0 +1,139 @@
+# NVIDIA GeForce RTX 3070 Laptop GPU, cc 8.6, CCCL 3005000
+
+======== float ========
+
+[uniform(-1,1)] n=1000000, gpu_to_gpu results under different policies: 1 distinct bit pattern(s)
+  default for this GPU               912.92742919921875  (0x44643b5b)  err vs long double -5.11e-06
+  224x6 raking (sm_86 table)         912.92742919921875  (0x44643b5b)  err vs long double -5.11e-06
+  224x13 raking (sm_90+ table)       912.92742919921875  (0x44643b5b)  err vs long double -5.11e-06
+  256x16 raking (sm_60 table)        912.92742919921875  (0x44643b5b)  err vs long double -5.11e-06
+  256x20 raking (pre-sm_60)          912.92742919921875  (0x44643b5b)  err vs long double -5.11e-06
+  64x1 raking                        912.92742919921875  (0x44643b5b)  err vs long double -5.11e-06
+  512x4 raking                       912.92742919921875  (0x44643b5b)  err vs long double -5.11e-06
+  256x16 vec4 warp-reductions LDG    912.92742919921875  (0x44643b5b)  err vs long double -5.11e-06
+  repeat default twice: identical
+
+[U(-1,1)*2^k, k in [-40,40]] n=1000000, gpu_to_gpu results under different policies: 1 distinct bit pattern(s)
+  default for this GPU               -62647118594048  (0xd663e8ad)  err vs long double 1.93e+04
+  224x6 raking (sm_86 table)         -62647118594048  (0xd663e8ad)  err vs long double 1.93e+04
+  224x13 raking (sm_90+ table)       -62647118594048  (0xd663e8ad)  err vs long double 1.93e+04
+  256x16 raking (sm_60 table)        -62647118594048  (0xd663e8ad)  err vs long double 1.93e+04
+  256x20 raking (pre-sm_60)          -62647118594048  (0xd663e8ad)  err vs long double 1.93e+04
+  64x1 raking                        -62647118594048  (0xd663e8ad)  err vs long double 1.93e+04
+  512x4 raking                       -62647118594048  (0xd663e8ad)  err vs long double 1.93e+04
+  256x16 vec4 warp-reductions LDG    -62647118594048  (0xd663e8ad)  err vs long double 1.93e+04
+  repeat default twice: identical
+
+[uniform(-1,1), n=12345] n=12345, gpu_to_gpu results under different policies: 1 distinct bit pattern(s)
+  default for this GPU               -81.409774780273438  (0xc2a2d1ce)  err vs long double 3.59e-06
+  224x6 raking (sm_86 table)         -81.409774780273438  (0xc2a2d1ce)  err vs long double 3.59e-06
+  224x13 raking (sm_90+ table)       -81.409774780273438  (0xc2a2d1ce)  err vs long double 3.59e-06
+  256x16 raking (sm_60 table)        -81.409774780273438  (0xc2a2d1ce)  err vs long double 3.59e-06
+  256x20 raking (pre-sm_60)          -81.409774780273438  (0xc2a2d1ce)  err vs long double 3.59e-06
+  64x1 raking                        -81.409774780273438  (0xc2a2d1ce)  err vs long double 3.59e-06
+  512x4 raking                       -81.409774780273438  (0xc2a2d1ce)  err vs long double 3.59e-06
+  256x16 vec4 warp-reductions LDG    -81.409774780273438  (0xc2a2d1ce)  err vs long double 3.59e-06
+  repeat default twice: identical
+
+[U(-1,1)*2^k, n=2^25] n=33554432, gpu_to_gpu results under different policies: 1 distinct bit pattern(s)
+  default for this GPU               273047697227776  (0x577855df)  err vs long double 4.88e+06
+  224x6 raking (sm_86 table)         273047697227776  (0x577855df)  err vs long double 4.88e+06
+  224x13 raking (sm_90+ table)       273047697227776  (0x577855df)  err vs long double 4.88e+06
+  256x16 raking (sm_60 table)        273047697227776  (0x577855df)  err vs long double 4.88e+06
+  256x20 raking (pre-sm_60)          273047697227776  (0x577855df)  err vs long double 4.88e+06
+  64x1 raking                        273047697227776  (0x577855df)  err vs long double 4.88e+06
+  512x4 raking                       273047697227776  (0x577855df)  err vs long double 4.88e+06
+  256x16 vec4 warp-reductions LDG    273047697227776  (0x577855df)  err vs long double 4.88e+06
+  repeat default twice: identical
+
+[+1e30, -1e30, +1 repeated] n=300001, gpu_to_gpu results under different policies: 1 distinct bit pattern(s)
+  default for this GPU               1.0000000150474662e+30  (0x7149f2ca)  err vs long double 0
+  224x6 raking (sm_86 table)         1.0000000150474662e+30  (0x7149f2ca)  err vs long double 0
+  224x13 raking (sm_90+ table)       1.0000000150474662e+30  (0x7149f2ca)  err vs long double 0
+  256x16 raking (sm_60 table)        1.0000000150474662e+30  (0x7149f2ca)  err vs long double 0
+  256x20 raking (pre-sm_60)          1.0000000150474662e+30  (0x7149f2ca)  err vs long double 0
+  64x1 raking                        1.0000000150474662e+30  (0x7149f2ca)  err vs long double 0
+  512x4 raking                       1.0000000150474662e+30  (0x7149f2ca)  err vs long double 0
+  256x16 vec4 warp-reductions LDG    1.0000000150474662e+30  (0x7149f2ca)  err vs long double 0
+  repeat default twice: identical
+
+[float special values]
+  one +Inf among 1e5 values                  gpu_to_gpu nan          run_to_run inf          not_guaranteed inf         
+  one -Inf among 1e5 values                  gpu_to_gpu nan          run_to_run -inf         not_guaranteed -inf        
+  +Inf and -Inf                              gpu_to_gpu nan          run_to_run nan          not_guaranteed nan         
+  one NaN                                    gpu_to_gpu nan          run_to_run nan          not_guaranteed nan         
+  1e5 x (max/4): overflows                   gpu_to_gpu inf          run_to_run inf          not_guaranteed inf         
+  1e5 x (-max/4): overflows                  gpu_to_gpu -inf         run_to_run -inf         not_guaranteed -inf        
+  {max, max, -max} (exact sum = max)         gpu_to_gpu 3.40282e+38  run_to_run inf          not_guaranteed inf         
+  1000 x -0.0 (IEEE sum = -0.0)              gpu_to_gpu -1.15845e-23 run_to_run 0            not_guaranteed 0           
+                                             sign bit: gpu_to_gpu 1, run_to_run 0, not_guaranteed 0
+  {1e-30, -1e-30, min subnormal}             gpu_to_gpu 0            run_to_run 1.4013e-45   not_guaranteed 0           
+
+======== double ========
+
+[uniform(-1,1)] n=1000000, gpu_to_gpu results under different policies: 1 distinct bit pattern(s)
+  default for this GPU               912.9274648297619  (0x408c876b72ae4024)  err vs long double -2.94e-14
+  224x6 raking (sm_86 table)         912.9274648297619  (0x408c876b72ae4024)  err vs long double -2.94e-14
+  224x13 raking (sm_90+ table)       912.9274648297619  (0x408c876b72ae4024)  err vs long double -2.94e-14
+  256x16 raking (sm_60 table)        912.9274648297619  (0x408c876b72ae4024)  err vs long double -2.94e-14
+  256x20 raking (pre-sm_60)          912.9274648297619  (0x408c876b72ae4024)  err vs long double -2.94e-14
+  64x1 raking                        912.9274648297619  (0x408c876b72ae4024)  err vs long double -2.94e-14
+  512x4 raking                       912.9274648297619  (0x408c876b72ae4024)  err vs long double -2.94e-14
+  256x16 vec4 warp-reductions LDG    912.9274648297619  (0x408c876b72ae4024)  err vs long double -2.94e-14
+  repeat default twice: identical
+
+[U(-1,1)*2^k, k in [-40,40]] n=1000000, gpu_to_gpu results under different policies: 1 distinct bit pattern(s)
+  default for this GPU               -62647116684509.805  (0xc2cc7d15916e6ee7)  err vs long double 0.00774
+  224x6 raking (sm_86 table)         -62647116684509.805  (0xc2cc7d15916e6ee7)  err vs long double 0.00774
+  224x13 raking (sm_90+ table)       -62647116684509.805  (0xc2cc7d15916e6ee7)  err vs long double 0.00774
+  256x16 raking (sm_60 table)        -62647116684509.805  (0xc2cc7d15916e6ee7)  err vs long double 0.00774
+  256x20 raking (pre-sm_60)          -62647116684509.805  (0xc2cc7d15916e6ee7)  err vs long double 0.00774
+  64x1 raking                        -62647116684509.805  (0xc2cc7d15916e6ee7)  err vs long double 0.00774
+  512x4 raking                       -62647116684509.805  (0xc2cc7d15916e6ee7)  err vs long double 0.00774
+  256x16 vec4 warp-reductions LDG    -62647116684509.805  (0xc2cc7d15916e6ee7)  err vs long double 0.00774
+  repeat default twice: identical
+
+[uniform(-1,1), n=12345] n=12345, gpu_to_gpu results under different policies: 1 distinct bit pattern(s)
+  default for this GPU               -81.409778739310582  (0xc0545a39d09afbd8)  err vs long double -3e-15
+  224x6 raking (sm_86 table)         -81.409778739310582  (0xc0545a39d09afbd8)  err vs long double -3e-15
+  224x13 raking (sm_90+ table)       -81.409778739310582  (0xc0545a39d09afbd8)  err vs long double -3e-15
+  256x16 raking (sm_60 table)        -81.409778739310582  (0xc0545a39d09afbd8)  err vs long double -3e-15
+  256x20 raking (pre-sm_60)          -81.409778739310582  (0xc0545a39d09afbd8)  err vs long double -3e-15
+  64x1 raking                        -81.409778739310582  (0xc0545a39d09afbd8)  err vs long double -3e-15
+  512x4 raking                       -81.409778739310582  (0xc0545a39d09afbd8)  err vs long double -3e-15
+  256x16 vec4 warp-reductions LDG    -81.409778739310582  (0xc0545a39d09afbd8)  err vs long double -3e-15
+  repeat default twice: identical
+
+[U(-1,1)*2^k, n=2^25] n=33554432, gpu_to_gpu results under different policies: 1 distinct bit pattern(s)
+  default for this GPU               273047681842391.31  (0x42ef0abbc2a79aea)  err vs long double -0.0365
+  224x6 raking (sm_86 table)         273047681842391.31  (0x42ef0abbc2a79aea)  err vs long double -0.0365
+  224x13 raking (sm_90+ table)       273047681842391.31  (0x42ef0abbc2a79aea)  err vs long double -0.0365
+  256x16 raking (sm_60 table)        273047681842391.31  (0x42ef0abbc2a79aea)  err vs long double -0.0365
+  256x20 raking (pre-sm_60)          273047681842391.31  (0x42ef0abbc2a79aea)  err vs long double -0.0365
+  64x1 raking                        273047681842391.31  (0x42ef0abbc2a79aea)  err vs long double -0.0365
+  512x4 raking                       273047681842391.31  (0x42ef0abbc2a79aea)  err vs long double -0.0365
+  256x16 vec4 warp-reductions LDG    273047681842391.31  (0x42ef0abbc2a79aea)  err vs long double -0.0365
+  repeat default twice: identical
+
+[+1e30, -1e30, +1 repeated] n=300001, gpu_to_gpu results under different policies: 1 distinct bit pattern(s)
+  default for this GPU               1e+30  (0x46293e5939a08cea)  err vs long double 0
+  224x6 raking (sm_86 table)         1e+30  (0x46293e5939a08cea)  err vs long double 0
+  224x13 raking (sm_90+ table)       1e+30  (0x46293e5939a08cea)  err vs long double 0
+  256x16 raking (sm_60 table)        1e+30  (0x46293e5939a08cea)  err vs long double 0
+  256x20 raking (pre-sm_60)          1e+30  (0x46293e5939a08cea)  err vs long double 0
+  64x1 raking                        1e+30  (0x46293e5939a08cea)  err vs long double 0
+  512x4 raking                       1e+30  (0x46293e5939a08cea)  err vs long double 0
+  256x16 vec4 warp-reductions LDG    1e+30  (0x46293e5939a08cea)  err vs long double 0
+  repeat default twice: identical
+
+[double special values]
+  one +Inf among 1e5 values                  gpu_to_gpu nan          run_to_run inf          not_guaranteed inf         
+  one -Inf among 1e5 values                  gpu_to_gpu -nan         run_to_run -inf         not_guaranteed -inf        
+  +Inf and -Inf                              gpu_to_gpu -nan         run_to_run -nan         not_guaranteed -nan        
+  one NaN                                    gpu_to_gpu nan          run_to_run nan          not_guaranteed nan         
+  1e5 x (max/4): overflows                   gpu_to_gpu 8.2546e+272  run_to_run inf          not_guaranteed inf         
+  1e5 x (-max/4): overflows                  gpu_to_gpu -8.2546e+272 run_to_run -inf         not_guaranteed -inf        
+  {max, max, -max} (exact sum = max)         gpu_to_gpu 3.30184e+268 run_to_run inf          not_guaranteed inf         
+  1000 x -0.0 (IEEE sum = -0.0)              gpu_to_gpu -2.04595e-253 run_to_run 0            not_guaranteed 0           
+                                             sign bit: gpu_to_gpu 1, run_to_run 0, not_guaranteed 0
+  {1e-30, -1e-30, min subnormal}             gpu_to_gpu 0            run_to_run 4.94066e-324 not_guaranteed 4.94066e-324

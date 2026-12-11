@@ -1,0 +1,15 @@
+# gpu 47.40, 210 MHz, 15.21 W
+# NVIDIA GeForce RTX 3070 Laptop GPU, cc 8.6, CCCL 3005000
+== speed (16M floats per row, median of 15 interleaved rounds)
+   65536 x   256, k=   8: topk   0.902 ms | segmented sort  33.971 ms (38.0x) | segmented radix sort  52.884 ms (59.1x) | topk 74 GB/s | check 2/2
+   16384 x  1024, k=  32: topk   0.475 ms | segmented sort   6.943 ms (14.8x) | segmented radix sort  11.931 ms (25.6x) | topk 141 GB/s | check 2/2
+    4096 x  4096, k=  64: topk   0.299 ms | segmented sort   1.766 ms (5.9x) | segmented radix sort   3.733 ms (12.5x) | topk 225 GB/s | check 2/2
+    2048 x  8192, k= 256: topk   0.365 ms | segmented sort   3.365 ms (9.3x) | segmented radix sort   3.228 ms (8.9x) | topk 184 GB/s | check 2/2
+== declared bound vs speed
+  65536 segments of 256, k=8, same data, only the declared segment-size bound differs:
+    constant<256>      0.610 ms  (1.00x of constant<256>)
+    bounds<1,256>      0.612 ms  (1.00x of constant<256>)
+    bounds<1,1024>     1.376 ms  (2.26x of constant<256>)
+    bounds<1,4096>     3.501 ms  (5.74x of constant<256>)
+    bounds<1,8192>     8.395 ms  (13.76x of constant<256>)
+failures: 0

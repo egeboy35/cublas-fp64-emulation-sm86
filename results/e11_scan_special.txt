@@ -1,0 +1,23 @@
+CCCL 3005000
+float   zeros x 100000                 run_to_run: status 0, last 0           special mismatches 0 | default: status 0, last 0           | sequential last 0
+float   -0.0 x 100000                  run_to_run: status 0, last 0           special mismatches 0 | default: status 0, last 0           | sequential last 0
+float   ones with +Inf at 500          run_to_run: status 0, last inf         special mismatches 0 | default: status 0, last inf         | sequential last inf
+float   ones with -Inf at 500          run_to_run: status 0, last -inf        special mismatches 0 | default: status 0, last -inf        | sequential last -inf
+float   ones with NaN at 500           run_to_run: status 0, last nan         special mismatches 0 | default: status 0, last nan         | sequential last nan
+float   max/4 x 100000 (overflows)     run_to_run: status 0, last inf         special mismatches 0 | default: status 0, last inf         | sequential last inf
+float   gpu_to_gpu Sum n=0                    status 0 -> 0
+float   gpu_to_gpu Sum {0}                    status 0 -> -2.25107e-36
+float   gpu_to_gpu Sum {0, 0}                 status 0 -> -4.8783e-36
+float   gpu_to_gpu Sum {0, 1}                 status 0 -> 1
+float   gpu_to_gpu Sum {NaN}                  status 0 -> nan
+double  zeros x 100000                 run_to_run: status 0, last 0           special mismatches 0 | default: status 0, last 0           | sequential last 0
+double  -0.0 x 100000                  run_to_run: status 0, last 0           special mismatches 0 | default: status 0, last 0           | sequential last 0
+double  ones with +Inf at 500          run_to_run: status 0, last inf         special mismatches 0 | default: status 0, last inf         | sequential last inf
+double  ones with -Inf at 500          run_to_run: status 0, last -inf        special mismatches 0 | default: status 0, last -inf        | sequential last -inf
+double  ones with NaN at 500           run_to_run: status 0, last nan         special mismatches 0 | default: status 0, last nan         | sequential last nan
+double  max/4 x 100000 (overflows)     run_to_run: status 0, last inf         special mismatches 0 | default: status 0, last inf         | sequential last inf
+double  gpu_to_gpu Sum n=0                    status 0 -> 0
+double  gpu_to_gpu Sum {0}                    status 0 -> -6.99948e-302
+double  gpu_to_gpu Sum {0, 0}                 status 0 -> -1.51655e-301
+double  gpu_to_gpu Sum {0, 1}                 status 0 -> 1
+double  gpu_to_gpu Sum {NaN}                  status 0 -> nan

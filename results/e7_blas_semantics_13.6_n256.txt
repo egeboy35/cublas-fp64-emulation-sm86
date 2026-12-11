@@ -1,0 +1,83 @@
+# cuBLAS 130600, n = 256
+
+[T1 beta=0, C prefilled with NaN] expected: no NaN in C, same values as with C=0
+  native   status 0  nonfinite 0/65536  differs_from_C=0_run 0  err 17.44
+  dynamic  status 0  nonfinite 0/65536  differs_from_C=0_run 0  err 1.90
+  fixed55  status 0  nonfinite 0/65536  differs_from_C=0_run 0  err 1.90
+
+[T2 alpha=0, beta=1, NaN and Inf in A] expected: C unchanged bit for bit
+  native   status 0  changed 0/65536  nonfinite 0
+  dynamic  status 0  changed 0/65536  nonfinite 0
+  fixed55  status 0  changed 0/65536  nonfinite 0
+
+[T3 alpha=0, beta=0, C prefilled with NaN] expected: C all zero
+  native   status 0  nonzero 0/65536  nonfinite 0
+  dynamic  status 0  nonzero 0/65536  nonfinite 0
+  fixed55  status 0  nonzero 0/65536  nonfinite 0
+
+[T4 lda=ldb=ldc=n+7, padding of A and B is NaN, padding of C is 12345] expected: valid region finite and equal to tight run, C padding untouched
+  native   status 0  nonfinite_in_valid 0  differs_from_tight 0  C_padding_changed 0
+  dynamic  status 0  nonfinite_in_valid 0  differs_from_tight 0  C_padding_changed 0
+  fixed55  status 0  nonfinite_in_valid 0  differs_from_tight 0  C_padding_changed 0
+
+[T5 row 0 of A = 1e300, B = 1e10 (row 0 of C overflows)] expected: row 0 = +Inf, other rows finite
+  native   status 0  row0 +Inf 256/256  row0 NaN 0  other rows nonfinite 0
+  dynamic  status 0  row0 +Inf 256/256  row0 NaN 0  other rows nonfinite 0
+  fixed55  status 0  row0 +Inf 256/256  row0 NaN 0  other rows nonfinite 0
+
+[T6 A(0,0)=2^500, B(0,:)=2^-500, every other entry 1] expected: C(0,j) = n exactly
+  native   status 0  C(0,0) = 256  row 0 wrong 0/256
+  dynamic  status 0  C(0,0) = 256  row 0 wrong 0/256
+  fixed55  status 0  C(0,0) = 0  row 0 wrong 256/256
+
+[T7 entries U(-1,1)*2^k, k uniform in [-64,64]] expected: dynamic: FP64-level error (few units) or native fallback
+  native   status 0  max err 9.67 (units of 2^-53 * sum|ab|)  nonfinite 0
+  dynamic  status 0  max err 5.56 (units of 2^-53 * sum|ab|)  nonfinite 0
+  fixed55  status 0  max err 1.79e+10 (units of 2^-53 * sum|ab|)  nonfinite 0
+
+[T7 entries U(-1,1)*2^k, k uniform in [-200,200]] expected: dynamic: FP64-level error (few units) or native fallback
+  native   status 0  max err 5.98 (units of 2^-53 * sum|ab|)  nonfinite 0
+  dynamic  status 0  max err 4.28 (units of 2^-53 * sum|ab|)  nonfinite 0
+  fixed55  status 0  max err 2.18e+16 (units of 2^-53 * sum|ab|)  nonfinite 0
+
+[T7 entries U(-1,1)*2^k, k uniform in [-500,500]] expected: dynamic: FP64-level error (few units) or native fallback
+  native   status 0  max err 3.82 (units of 2^-53 * sum|ab|)  nonfinite 0
+  dynamic  status 0  max err 3.1 (units of 2^-53 * sum|ab|)  nonfinite 0
+  fixed55  status 0  max err 2.16e+16 (units of 2^-53 * sum|ab|)  nonfinite 0
+
+[T8 row 0 of A subnormal (1e-310), B = 1] expected: row 0 = n * 1e-310 (about 1 ulp)
+  native   status 0  C(0,0) = 2.56e-308  rel err 0  max err (all) 11.4
+  dynamic  status 0  C(0,0) = 2.56e-308  rel err 0  max err (all) 1.31
+  fixed55  status 0  C(0,0) = 2.56e-308  rel err 0  max err (all) 1.31
+
+[T9 op(A), op(B) in {N,T}, m=257 n=129 k=1000, and k=1] expected: error like native
+  k=1000 op NN:  native 1.19  dynamic 0.354  fixed55 0.375
+  k=1000 op NT:  native 1.15  dynamic 0.393  fixed55 0.393
+  k=1000 op TN:  native 1.07  dynamic 0.311  fixed55 0.406
+  k=1000 op TT:  native 1.19  dynamic 0.362  fixed55 0.362
+  k=1    op NN:  native 0.991  dynamic 2.83  fixed55 2.83
+  k=1    op NT:  native 0.993  dynamic 2.68  fixed55 2.68
+  k=1    op TN:  native 0.991  dynamic 2.85  fixed55 2.85
+  k=1    op TT:  native 0.99  dynamic 3.15  fixed55 3.15
+
+[T10 k=0] expected: beta=0: C = 0 even if C was NaN; beta=1: C unchanged
+  native   beta=0: status 0 nonzero 0/65536 | beta=1: status 0 changed 0
+  dynamic  beta=0: status 0 nonzero 0/65536 | beta=1: status 0 changed 0
+  fixed55  beta=0: status 0 nonzero 0/65536 | beta=1: status 0 changed 0
+
+[T11 DgemmStridedBatched, 8 x (128x128), beta=0, C prefilled with NaN] expected: no NaN, error like native
+  native   status 0  nonfinite 0  max err 4.37
+  dynamic  status 0  nonfinite 0  max err 0.726
+  fixed55  status 0  nonfinite 0  max err 0.789
+
+[T12 B(5,7)=NaN, B(6,9)=+Inf] expected: column 7 NaN, column 9 +Inf, other columns finite
+  native   status 0  col7 NaN 256/256  col9 +Inf 256/256  other nonfinite 0
+  dynamic  status 0  col7 NaN 256/256  col9 +Inf 256/256  other nonfinite 0
+  fixed55  status 0  col7 NaN 256/256  col9 +Inf 256/256  other nonfinite 0
+
+[T13 row 0 of A = -0.0, B > 0, beta=0] expected: report sign of C(0,:) (native as baseline)
+  native   row0 zero with sign bit 0/256
+  dynamic  row0 zero with sign bit 0/256
+  fixed55  row0 zero with sign bit 0/256
+
+DONE

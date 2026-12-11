@@ -1,0 +1,33 @@
+# gpu 46.50, 1020 MHz, 22.71 W
+# n = 67108864 int32, CCCL 3005000
+== default memory pool settings
+  classic two-phase, preallocated          0.735 ms   365.1 GB/s  (1.00x of classic)
+  default (no tune)                        2.671 ms   100.5 GB/s  (3.63x of classic)
+  tune 256x16 vec4 (= sm_86 default)       2.420 ms   110.9 GB/s  (3.29x of classic)
+  tune 128x8 vec4                          2.449 ms   109.6 GB/s  (3.33x of classic)
+  tune 512x16 vec4                         2.402 ms   111.7 GB/s  (3.27x of classic)
+  tune 1024x32 vec4                        2.448 ms   109.6 GB/s  (3.33x of classic)
+  tune 256x16 vec1 raking LOAD_DEFAULT     2.423 ms   110.8 GB/s  (3.30x of classic)
+  tune 64x1 vec1                           2.548 ms   105.4 GB/s  (3.47x of classic)
+  selector slow only for cc 8.6            2.568 ms   104.5 GB/s  (3.49x of classic)
+== default memory pool release threshold set to UINT64_MAX
+  classic two-phase, preallocated          0.731 ms   367.1 GB/s  (1.00x of classic)
+  default (no tune)                        0.733 ms   366.1 GB/s  (1.00x of classic)
+  tune 256x16 vec4 (= sm_86 default)       0.732 ms   366.6 GB/s  (1.00x of classic)
+  tune 128x8 vec4                          0.733 ms   366.1 GB/s  (1.00x of classic)
+  tune 512x16 vec4                         0.733 ms   366.1 GB/s  (1.00x of classic)
+  tune 1024x32 vec4                        0.735 ms   365.2 GB/s  (1.01x of classic)
+  tune 256x16 vec1 raking LOAD_DEFAULT     0.733 ms   366.1 GB/s  (1.00x of classic)
+  tune 64x1 vec1                           0.815 ms   329.3 GB/s  (1.11x of classic)
+  selector slow only for cc 8.6            0.815 ms   329.3 GB/s  (1.11x of classic)
+== out-of-range policies (threads x items, vec)
+  threads 100 (not a warp multiple)   -> correct sum 
+  threads 0                          -> compile error: static assertion failed with "LogicalWarpThreads must be in the range [1, 32]
+  threads 1056 (> 1024)               policy                             returned invalid argument, sync no error, last no error, sum 0 (expected 100663296)   -> FAILED (see line above) 
+  threads 2048 (> 1024)               policy                             returned invalid argument, sync no error, last no error, sum 0 (expected 100663296)   -> FAILED (see line above) 
+  items 0                            -> compile error: static assertion failed with "Input must support the subscript operator[] and have a compile-time size
+  items -4                           -> compile error: /usr/local/cuda-13.5/targets/x86_64-linux/include/cccl/cub/agent/agent_reduce.cuh(340): error: the size of an array must be greater than zero
+  vec 3 (16 items not divisible)      -> correct sum 
+  items 7 with vec 4                  -> correct sum 
+  vec 0                              -> compile error: static assertion failed with "CubVector can only have 1-4 elements
+  1024 threads x 64 items             -> correct sum 

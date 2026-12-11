@@ -1,0 +1,15 @@
+# nvcc Build cuda_13.5.r13.5/compiler.39514324_0
+ 1 | f32 keys, constant<8192>                             | accepted | 
+ 2 | f32 keys, constant<8193>                             | rejected | static assertion failed with "cub::DeviceBatchedTopK currently supports only segments small enough to be processed by a single thread block (one worker per segment). No policy could cover the statically-known maximum segment size 
+ 3 | f64 keys, constant<4096>                             | accepted | 
+ 4 | f64 keys, constant<4097>                             | rejected | static assertion failed with "cub::DeviceBatchedTopK currently supports only segments small enough to be processed by a single thread block (one worker per segment). No policy could cover the statically-known maximum segment size 
+ 5 | f32/i32 pairs, constant<4096>                        | accepted | 
+ 6 | f32/i32 pairs, constant<4097>                        | accepted | 
+ 7 | run_to_run                                           | rejected | static assertion failed with "cub::DeviceBatchedTopK currently only implements non-deterministic, unsorted output. Request it explicitly with cuda::execution::require(cuda::execution::determinism::not_guaranteed, cuda::execution::
+ 8 | output_ordering::sorted                              | rejected | static assertion failed with "cub::DeviceBatchedTopK currently only implements non-deterministic, unsorted output. Request it explicitly with cuda::execution::require(cuda::execution::determinism::not_guaranteed, cuda::execution::
+ 9 | segment size plain int                               | rejected | static assertion failed with "cub::DeviceBatchedTopK currently supports only segments small enough to be processed by a single thread block (one worker per segment). No policy could cover the statically-known maximum segment size 
+10 | segment size plain uint8_t                           | accepted | 
+11 | segment size plain uint16_t                          | rejected | static assertion failed with "cub::DeviceBatchedTopK currently supports only segments small enough to be processed by a single thread block (one worker per segment). No policy could cover the statically-known maximum segment size 
+12 | k deferred_sequence bounds<-8,64>                    | accepted | 
+13 | no environment (defaults)                            | rejected | static assertion failed with "cub::DeviceBatchedTopK currently only implements non-deterministic, unsorted output. Request it explicitly with cuda::execution::require(cuda::execution::determinism::not_guaranteed, cuda::execution::
+14 | run_to_run + CUB_DISABLE_TOPK_UNSUPPORTED_ARCH_ASSERT | rejected | static assertion failed with "cub::DeviceBatchedTopK currently only implements non-deterministic, unsorted output. Request it explicitly with cuda::execution::require(cuda::execution::determinism::not_guaranteed, cuda::execution::

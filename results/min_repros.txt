@@ -1,0 +1,37 @@
+# NVIDIA GeForce RTX 3070 Laptop GPU, 621.47, 6.18.58.1-microsoft-standard-WSL2
+# Cuda compilation tools, release 13.5, V13.5.79
+== recapture_min
+original graph result: 11
+begin recapture: 0
+extra launch:    cudaErrorGraphRecaptureFailure
+capture status before EndCapture: 1 (1 = active, 2 = invalidated)
+EndCapture:      cudaSuccess, graph == original
+graph result:    11 (the recaptured sequence would give 1011)
+plain capture: cudaErrorStreamCaptureUnsupported, status 2, EndCapture cudaErrorStreamCaptureInvalidated
+== g2g_min (CCCL bundled with CUDA 13.5)
+CCCL 3005000
+float   {1, +inf}                          expected +inf       gpu_to_gpu nan            run_to_run inf            
+float   {+inf}                             expected +inf       gpu_to_gpu nan            run_to_run inf            
+float   {1, -inf}                          expected -inf       gpu_to_gpu nan            run_to_run -inf           
+float   {+0.0} x 1000                      expected 0          gpu_to_gpu -1.32387e-23   run_to_run 0              
+float   {-0.0} x 1000                      expected -0         gpu_to_gpu -1.15845e-23   run_to_run 0              
+float   {-0.0}                             expected -0         gpu_to_gpu -2.25107e-36   run_to_run 0              
+float   {1, -1}                            expected 0          gpu_to_gpu 0              run_to_run 0              
+float   {max, max, -max}                   expected max        gpu_to_gpu 3.40282e+38    run_to_run inf            
+float   {max/2, max/2, max/2} (overflows)  expected +inf       gpu_to_gpu inf            run_to_run inf            
+float   {max, -max, 1}                     expected 1          gpu_to_gpu 0              run_to_run 1              
+double  {1, +inf}                          expected +inf       gpu_to_gpu nan            run_to_run inf            
+double  {+inf}                             expected +inf       gpu_to_gpu nan            run_to_run inf            
+double  {1, -inf}                          expected -inf       gpu_to_gpu -nan           run_to_run -inf           
+double  {+0.0} x 1000                      expected 0          gpu_to_gpu -2.04595e-253  run_to_run 0              
+double  {-0.0} x 1000                      expected -0         gpu_to_gpu -2.04595e-253  run_to_run 0              
+double  {-0.0}                             expected -0         gpu_to_gpu -6.99948e-302  run_to_run 0              
+double  {1, -1}                            expected 0          gpu_to_gpu 0              run_to_run 0              
+double  {max, max, -max}                   expected max        gpu_to_gpu 3.30184e+268   run_to_run inf            
+double  {max/2, max/2, max/2} (overflows)  expected +inf       gpu_to_gpu 4.95276e+268   run_to_run inf            
+double  {max, -max, 1}                     expected 1          gpu_to_gpu 0              run_to_run 1              
+== mallocasync_cost
+release threshold 0          sync every iteration   median 2.501 ms per alloc+kernel+free
+release threshold 0          no sync (host time)    median 0.024 ms per alloc+kernel+free
+release threshold UINT64_MAX sync every iteration   median 0.041 ms per alloc+kernel+free
+release threshold UINT64_MAX no sync (host time)    median 0.004 ms per alloc+kernel+free

@@ -1,0 +1,66 @@
+# driver 13050
+
+[user object owned only by the graph]
+  create cudaSuccess, retain cudaSuccess, destructor ran after begin-recapture: yes, after end: yes
+  end cudaSuccess, destructor ran after cudaGraphDestroy: yes
+
+[baseline: plain capture, cudaStreamSynchronize inside capture]
+  sync cudaErrorStreamCaptureUnsupported, status before end 2, end cudaErrorStreamCaptureInvalidated, graph null
+
+[recapture with one extra kernel, checking only cudaStreamEndCapture like typical code]
+  end cudaSuccess, cudaGetLastError cudaErrorGraphRecaptureFailure, graph runs and gives 11 (the recaptured sequence would give 1011)
+
+[one extra memcpy node at the end]
+  extra memcpy cudaErrorGraphRecaptureFailure, end cudaSuccess, output graph == original with 3 nodes
+
+  [before EndCapture] cudaStreamIsCapturing cudaSuccess, status 1 (0 none, 1 active, 2 invalidated)
+  [EndCapture output] graph == original, 3 nodes
+[same shape, new kernel arguments]
+  begin 0, enqueue cudaSuccess, end cudaSuccess, still capturing no, callbacks 2 (node type 0, status 0) (node type 0, status 0)
+  user object released before recapture: no
+  returned graph is the same object: yes, nodes 3 -> 3, same node handles: yes
+  value from a fresh instantiation 22 (expected 22), exec update cudaSuccess -> value 22
+  stream usable for a normal capture afterwards: cudaSuccess / cudaSuccess
+
+  [before EndCapture] cudaStreamIsCapturing cudaSuccess, status 1 (0 none, 1 active, 2 invalidated)
+  [EndCapture output] graph == original, 3 nodes
+[same shape, same arguments]
+  begin 0, enqueue cudaSuccess, end cudaSuccess, still capturing no, callbacks 0
+  user object released before recapture: no
+  returned graph is the same object: yes, nodes 3 -> 3, same node handles: yes
+  value from a fresh instantiation 11 (expected 11), exec update cudaSuccess -> value 11
+  stream usable for a normal capture afterwards: cudaSuccess / cudaSuccess
+
+  [before EndCapture] cudaStreamIsCapturing cudaSuccess, status 1 (0 none, 1 active, 2 invalidated)
+  [EndCapture output] graph == original, 3 nodes
+[one extra kernel node (topology mismatch)]
+  begin 0, enqueue cudaErrorGraphRecaptureFailure, end cudaSuccess, still capturing no, callbacks 0
+  user object released before recapture: no
+  stream usable for a normal capture afterwards: cudaSuccess / cudaSuccess
+
+  [before EndCapture] cudaStreamIsCapturing cudaSuccess, status 1 (0 none, 1 active, 2 invalidated)
+[last two nodes missing (topology mismatch)]
+  begin 0, enqueue cudaSuccess, end cudaErrorGraphRecaptureFailure, still capturing no, callbacks 0
+  user object released before recapture: no
+  stream usable for a normal capture afterwards: cudaSuccess / cudaSuccess
+
+  [before EndCapture] cudaStreamIsCapturing cudaSuccess, status 1 (0 none, 1 active, 2 invalidated)
+[kernel order swapped]
+  begin 0, enqueue cudaErrorGraphRecaptureFailure, end cudaErrorGraphRecaptureFailure, still capturing no, callbacks 1 (node type 0, status 0)
+  user object released before recapture: no
+  stream usable for a normal capture afterwards: cudaSuccess / cudaSuccess
+
+  [before EndCapture] cudaStreamIsCapturing cudaSuccess, status 1 (0 none, 1 active, 2 invalidated)
+[callback returns an error]
+  begin 0, enqueue cudaErrorGraphRecaptureFailure, end cudaErrorGraphRecaptureFailure, still capturing no, callbacks 1 (node type 0, status 0)
+  user object released before recapture: no
+  stream usable for a normal capture afterwards: cudaSuccess / cudaSuccess
+
+  [before EndCapture] cudaStreamIsCapturing cudaSuccess, status 1 (0 none, 1 active, 2 invalidated)
+  [EndCapture output] graph == original, 3 nodes
+[memcpy size changed 4 -> 8 bytes]
+  begin 0, enqueue cudaSuccess, end cudaSuccess, still capturing no, callbacks 3 (node type 0, status 0) (node type 1, status 0) (node type 0, status 0)
+  user object released before recapture: no
+  returned graph is the same object: yes, nodes 3 -> 3, same node handles: yes
+  value from a fresh instantiation 22 (expected 22), exec update cudaSuccess -> value 22
+  stream usable for a normal capture afterwards: cudaSuccess / cudaSuccess

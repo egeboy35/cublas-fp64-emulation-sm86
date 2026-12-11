@@ -1,0 +1,89 @@
+== CUDA 13.5 bundled CCCL
+CCCL 3005000
+float   {1, +inf}                          expected +inf       gpu_to_gpu nan            run_to_run inf            
+float   {+inf}                             expected +inf       gpu_to_gpu nan            run_to_run inf            
+float   {1, -inf}                          expected -inf       gpu_to_gpu nan            run_to_run -inf           
+float   {+0.0} x 1000                      expected 0          gpu_to_gpu -1.32387e-23   run_to_run 0              
+float   {-0.0} x 1000                      expected -0         gpu_to_gpu -1.15845e-23   run_to_run 0              
+float   {-0.0}                             expected -0         gpu_to_gpu -2.25107e-36   run_to_run 0              
+float   {1, -1}                            expected 0          gpu_to_gpu 0              run_to_run 0              
+float   {max, max, -max}                   expected max        gpu_to_gpu 3.40282e+38    run_to_run inf            
+float   {max/2, max/2, max/2} (overflows)  expected +inf       gpu_to_gpu inf            run_to_run inf            
+float   {max, -max, 1}                     expected 1          gpu_to_gpu 0              run_to_run 1              
+double  {1, +inf}                          expected +inf       gpu_to_gpu nan            run_to_run inf            
+double  {+inf}                             expected +inf       gpu_to_gpu nan            run_to_run inf            
+double  {1, -inf}                          expected -inf       gpu_to_gpu -nan           run_to_run -inf           
+double  {+0.0} x 1000                      expected 0          gpu_to_gpu -2.04595e-253  run_to_run 0              
+double  {-0.0} x 1000                      expected -0         gpu_to_gpu -2.04595e-253  run_to_run 0              
+double  {-0.0}                             expected -0         gpu_to_gpu -6.99948e-302  run_to_run 0              
+double  {1, -1}                            expected 0          gpu_to_gpu 0              run_to_run 0              
+double  {max, max, -max}                   expected max        gpu_to_gpu 3.30184e+268   run_to_run inf            
+double  {max/2, max/2, max/2} (overflows)  expected +inf       gpu_to_gpu 4.95276e+268   run_to_run inf            
+double  {max, -max, 1}                     expected 1          gpu_to_gpu 0              run_to_run 1              
+== CUDA 13.3 bundled CCCL
+CCCL 3003004
+float   {1, +inf}                          expected +inf       gpu_to_gpu nan            run_to_run inf            
+float   {+inf}                             expected +inf       gpu_to_gpu nan            run_to_run inf            
+float   {1, -inf}                          expected -inf       gpu_to_gpu nan            run_to_run -inf           
+float   {+0.0} x 1000                      expected 0          gpu_to_gpu -1.32387e-23   run_to_run 0              
+float   {-0.0} x 1000                      expected -0         gpu_to_gpu -1.15845e-23   run_to_run 0              
+float   {-0.0}                             expected -0         gpu_to_gpu -2.25107e-36   run_to_run 0              
+float   {1, -1}                            expected 0          gpu_to_gpu 0              run_to_run 0              
+float   {max, max, -max}                   expected max        gpu_to_gpu 3.40282e+38    run_to_run inf            
+float   {max/2, max/2, max/2} (overflows)  expected +inf       gpu_to_gpu inf            run_to_run inf            
+float   {max, -max, 1}                     expected 1          gpu_to_gpu 0              run_to_run 1              
+double  {1, +inf}                          expected +inf       gpu_to_gpu nan            run_to_run inf            
+double  {+inf}                             expected +inf       gpu_to_gpu nan            run_to_run inf            
+double  {1, -inf}                          expected -inf       gpu_to_gpu -nan           run_to_run -inf           
+double  {+0.0} x 1000                      expected 0          gpu_to_gpu -2.04595e-253  run_to_run 0              
+double  {-0.0} x 1000                      expected -0         gpu_to_gpu -2.04595e-253  run_to_run 0              
+double  {-0.0}                             expected -0         gpu_to_gpu -6.99948e-302  run_to_run 0              
+double  {1, -1}                            expected 0          gpu_to_gpu 0              run_to_run 0              
+double  {max, max, -max}                   expected max        gpu_to_gpu 3.30184e+268   run_to_run inf            
+double  {max/2, max/2, max/2} (overflows)  expected +inf       gpu_to_gpu 4.95276e+268   run_to_run inf            
+double  {max, -max, 1}                     expected 1          gpu_to_gpu 0              run_to_run 1              
+== CCCL main 4733e10ff67bb1aaeba9d76646ec21b5cf2a9946
+4733e10ff67bb1aaeba9d76646ec21b5cf2a9946 Fri Dec 11 21:49:14 2026 +0000 with nvcc 13.5
+CCCL 3007000
+float   {1, +inf}                          expected +inf       gpu_to_gpu nan            run_to_run inf            
+float   {+inf}                             expected +inf       gpu_to_gpu nan            run_to_run inf            
+float   {1, -inf}                          expected -inf       gpu_to_gpu nan            run_to_run -inf           
+float   {+0.0} x 1000                      expected 0          gpu_to_gpu -1.32387e-23   run_to_run 0              
+float   {-0.0} x 1000                      expected -0         gpu_to_gpu -1.15845e-23   run_to_run 0              
+float   {-0.0}                             expected -0         gpu_to_gpu -2.25107e-36   run_to_run 0              
+float   {1, -1}                            expected 0          gpu_to_gpu 0              run_to_run 0              
+float   {max, max, -max}                   expected max        gpu_to_gpu 3.40282e+38    run_to_run inf            
+float   {max/2, max/2, max/2} (overflows)  expected +inf       gpu_to_gpu inf            run_to_run inf            
+float   {max, -max, 1}                     expected 1          gpu_to_gpu 0              run_to_run 1              
+double  {1, +inf}                          expected +inf       gpu_to_gpu nan            run_to_run inf            
+double  {+inf}                             expected +inf       gpu_to_gpu nan            run_to_run inf            
+double  {1, -inf}                          expected -inf       gpu_to_gpu -nan           run_to_run -inf           
+double  {+0.0} x 1000                      expected 0          gpu_to_gpu -2.11415e-252  run_to_run 0              
+double  {-0.0} x 1000                      expected -0         gpu_to_gpu -1.84135e-252  run_to_run 0              
+double  {-0.0}                             expected -0         gpu_to_gpu -6.99948e-302  run_to_run 0              
+double  {1, -1}                            expected 0          gpu_to_gpu 0              run_to_run 0              
+double  {max, max, -max}                   expected max        gpu_to_gpu 3.30184e+268   run_to_run inf            
+double  {max/2, max/2, max/2} (overflows)  expected +inf       gpu_to_gpu 4.95276e+268   run_to_run inf            
+double  {max, -max, 1}                     expected 1          gpu_to_gpu 0              run_to_run 1              
+== CCCL main 4733e10ff67b + PR #13008 (rfa.cuh)
+CCCL 3007000
+float   {1, +inf}                          expected +inf       gpu_to_gpu nan            run_to_run inf            
+float   {+inf}                             expected +inf       gpu_to_gpu nan            run_to_run inf            
+float   {1, -inf}                          expected -inf       gpu_to_gpu nan            run_to_run -inf           
+float   {+0.0} x 1000                      expected 0          gpu_to_gpu -1.32387e-23   run_to_run 0              
+float   {-0.0} x 1000                      expected -0         gpu_to_gpu -1.15845e-23   run_to_run 0              
+float   {-0.0}                             expected -0         gpu_to_gpu -2.25107e-36   run_to_run 0              
+float   {1, -1}                            expected 0          gpu_to_gpu 0              run_to_run 0              
+float   {max, max, -max}                   expected max        gpu_to_gpu 3.40282e+38    run_to_run inf            
+float   {max/2, max/2, max/2} (overflows)  expected +inf       gpu_to_gpu inf            run_to_run inf            
+float   {max, -max, 1}                     expected 1          gpu_to_gpu 0              run_to_run 1              
+double  {1, +inf}                          expected +inf       gpu_to_gpu nan            run_to_run inf            
+double  {+inf}                             expected +inf       gpu_to_gpu nan            run_to_run inf            
+double  {1, -inf}                          expected -inf       gpu_to_gpu -nan           run_to_run -inf           
+double  {+0.0} x 1000                      expected 0          gpu_to_gpu -2.11415e-252  run_to_run 0              
+double  {-0.0} x 1000                      expected -0         gpu_to_gpu -1.84135e-252  run_to_run 0              
+double  {-0.0}                             expected -0         gpu_to_gpu -6.99948e-302  run_to_run 0              
+double  {1, -1}                            expected 0          gpu_to_gpu 0              run_to_run 0              
+double  {max, max, -max}                   expected max        gpu_to_gpu 1.79769e+308   run_to_run inf            
+double  {max/2, max/2, max/2} (overflows)  expected +inf       gpu_to_gpu inf            run_to_run inf            
+double  {max, -max, 1}                     expected 1          gpu_to_gpu 0              run_to_run 1              

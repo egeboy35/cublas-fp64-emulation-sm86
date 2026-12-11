@@ -1,0 +1,5 @@
+# driver 621.47, 6.18.58.1-microsoft-standard-WSL2
+release threshold 0          sync every iteration   median 3.107 ms per alloc+kernel+free
+release threshold 0          no sync (host time)    median 0.013 ms per alloc+kernel+free
+release threshold UINT64_MAX sync every iteration   median 0.051 ms per alloc+kernel+free
+release threshold UINT64_MAX no sync (host time)    median 0.008 ms per alloc+kernel+free

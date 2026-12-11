@@ -1,0 +1,28 @@
+# cuBLAS 130600, n = 256
+  DSYRK lower, beta=0, C lower NaN     native   status 0  nonfinite 0      upper_written 0      max rel diff vs native 0
+  DSYR2K lower, beta=0, C lower NaN    native   status 0  nonfinite 0      upper_written 0      max rel diff vs native 0
+  DSYMM left lower, A upper NaN        native   status 0  nonfinite 0      upper_written 0      max rel diff vs native 0
+  DTRMM left lower non-unit, A upper NaN native   status 0  nonfinite 0      upper_written 0      max rel diff vs native 0
+  DTRMM unit diag, diag and upper NaN  native   status 0  nonfinite 0      upper_written 0      max rel diff vs native 0
+  DTRSM left lower non-unit, A upper NaN native   status 0  nonfinite 0      upper_written 0      max rel diff vs native 0
+  DTRSM unit diag, diag and upper NaN  native   status 0  nonfinite 0      upper_written 0      max rel diff vs native 0
+  GemmEx (emulated compute type), C NaN native   status 0  nonfinite 0      upper_written 0      max rel diff vs native 0
+  DgemmBatched x4, beta=0, C NaN       native   status 0  nonfinite 0      upper_written 0      max rel diff vs native 0
+  DSYRK lower, beta=0, C lower NaN     dynamic  status 0  nonfinite 0      upper_written 0      max rel diff vs native 0
+  DSYR2K lower, beta=0, C lower NaN    dynamic  status 0  nonfinite 0      upper_written 0      max rel diff vs native 0
+  DSYMM left lower, A upper NaN        dynamic  status 0  nonfinite 0      upper_written 0      max rel diff vs native 0
+  DTRMM left lower non-unit, A upper NaN dynamic  status 0  nonfinite 0      upper_written 0      max rel diff vs native 0
+  DTRMM unit diag, diag and upper NaN  dynamic  status 0  nonfinite 0      upper_written 0      max rel diff vs native 0
+  DTRSM left lower non-unit, A upper NaN dynamic  status 0  nonfinite 0      upper_written 0      max rel diff vs native 2.11e-16
+  DTRSM unit diag, diag and upper NaN  dynamic  status 0  nonfinite 0      upper_written 0      max rel diff vs native 2.1e-16
+  GemmEx (emulated compute type), C NaN dynamic  status 0  nonfinite 0      upper_written 0      max rel diff vs native 9.62e-16
+  DgemmBatched x4, beta=0, C NaN       dynamic  status 0  nonfinite 0      upper_written 0      max rel diff vs native 9.62e-16
+  DSYRK lower, beta=0, C lower NaN     fixed55  status 0  nonfinite 0      upper_written 0      max rel diff vs native 0
+  DSYR2K lower, beta=0, C lower NaN    fixed55  status 0  nonfinite 0      upper_written 0      max rel diff vs native 0
+  DSYMM left lower, A upper NaN        fixed55  status 0  nonfinite 0      upper_written 0      max rel diff vs native 0
+  DTRMM left lower non-unit, A upper NaN fixed55  status 0  nonfinite 0      upper_written 0      max rel diff vs native 0
+  DTRMM unit diag, diag and upper NaN  fixed55  status 0  nonfinite 0      upper_written 0      max rel diff vs native 0
+  DTRSM left lower non-unit, A upper NaN fixed55  status 0  nonfinite 0      upper_written 0      max rel diff vs native 2.11e-16
+  DTRSM unit diag, diag and upper NaN  fixed55  status 0  nonfinite 0      upper_written 0      max rel diff vs native 2.1e-16
+  GemmEx (emulated compute type), C NaN fixed55  status 0  nonfinite 0      upper_written 0      max rel diff vs native 9.62e-16
+  DgemmBatched x4, beta=0, C NaN       fixed55  status 0  nonfinite 0      upper_written 0      max rel diff vs native 9.62e-16

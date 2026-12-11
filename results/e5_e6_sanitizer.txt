@@ -1,0 +1,24 @@
+# Copyright (c) 2020-2026 NVIDIA Corporation
+== memcheck e5_topk check
+========= Error: Device not supported. Please refer to the "Supported Devices" section of the sanitizer documentation
+========= 
+# NVIDIA GeForce RTX 3070 Laptop GPU, cc 8.6, CCCL 3005000
+== correctness and edge cases
+== special values (one segment of 8, k = 1..8)
+== NaN mixed with finite values
+failures: 0
+========= ERROR SUMMARY: 2 errors
+== initcheck e5_topk check
+========= Error: Device not supported. Please refer to the "Supported Devices" section of the sanitizer documentation
+========= 
+# NVIDIA GeForce RTX 3070 Laptop GPU, cc 8.6, CCCL 3005000
+== correctness and edge cases
+== special values (one segment of 8, k = 1..8)
+== NaN mixed with finite values
+failures: 0
+========= ERROR SUMMARY: 2 errors
+== memcheck e6_tune (n = 2^20)
+  tune 256x16 vec1 raking LOAD_DEFAULT     0.128 ms    32.8 GB/s  (3.05x of classic)
+  tune 64x1 vec1                           0.169 ms    24.8 GB/s  (4.02x of classic)
+  selector slow only for cc 8.6            0.142 ms    29.5 GB/s  (3.39x of classic)
+========= ERROR SUMMARY: 2 errors

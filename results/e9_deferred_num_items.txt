@@ -1,0 +1,8 @@
+# CCCL 3005000
+== 1) int32 Sum, deferred num_items (bounds<0, 2^24>) vs exact
+  0 of 18 sizes wrong
+== 2) float Sum bits, deferred vs immediate, same data
+  sizes where deferred bits differ from immediate: run_to_run 0, gpu_to_gpu 0, not_guaranteed (beyond 1e-3) 0
+== 3) one CUDA graph, n changed on the device between replays
+  temp storage for bound 2^24: 5119 bytes
+  0 of 18 replays wrong
