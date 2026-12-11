@@ -1,0 +1,12 @@
+cublas=130600,n=256,emu_eager_dynamic,C(0,0)=inf,C(0,1)=-inf,C(0,2)=nan,col0_plusInf=256/256,col1_minusInf=256/256,col2_NaN=256/256,other_nonfinite=0
+cublas=130600,n=256,emu_eager_fixed55,C(0,0)=inf,C(0,1)=-inf,C(0,2)=nan,col0_plusInf=256/256,col1_minusInf=256/256,col2_NaN=256/256,other_nonfinite=0
+cublas=130600,n=256,emu_eager_fixed31,C(0,0)=inf,C(0,1)=-inf,C(0,2)=nan,col0_plusInf=256/256,col1_minusInf=256/256,col2_NaN=256/256,other_nonfinite=0
+cublas=131100,n=256,emu_eager_dynamic,C(0,0)=inf,C(0,1)=-inf,C(0,2)=nan,col0_plusInf=256/256,col1_minusInf=256/256,col2_NaN=256/256,other_nonfinite=0
+cublas=131100,n=256,emu_eager_fixed55,C(0,0)=nan,C(0,1)=nan,C(0,2)=nan,col0_plusInf=0/256,col1_minusInf=0/256,col2_NaN=256/256,other_nonfinite=0
+cublas=131100,n=256,emu_eager_fixed31,C(0,0)=nan,C(0,1)=nan,C(0,2)=nan,col0_plusInf=0/256,col1_minusInf=0/256,col2_NaN=256/256,other_nonfinite=0
+cublas=130600,n=1024,emu_eager_dynamic,C(0,0)=inf,C(0,1)=-inf,C(0,2)=nan,col0_plusInf=1024/1024,col1_minusInf=1024/1024,col2_NaN=1024/1024,other_nonfinite=0
+cublas=130600,n=1024,emu_eager_fixed55,C(0,0)=inf,C(0,1)=-inf,C(0,2)=nan,col0_plusInf=1024/1024,col1_minusInf=1024/1024,col2_NaN=1024/1024,other_nonfinite=0
+cublas=130600,n=1024,emu_eager_fixed31,C(0,0)=inf,C(0,1)=-inf,C(0,2)=nan,col0_plusInf=1024/1024,col1_minusInf=1024/1024,col2_NaN=1024/1024,other_nonfinite=0
+cublas=131100,n=1024,emu_eager_dynamic,C(0,0)=inf,C(0,1)=-inf,C(0,2)=nan,col0_plusInf=1024/1024,col1_minusInf=1024/1024,col2_NaN=1024/1024,other_nonfinite=0
+cublas=131100,n=1024,emu_eager_fixed55,C(0,0)=nan,C(0,1)=nan,C(0,2)=nan,col0_plusInf=0/1024,col1_minusInf=0/1024,col2_NaN=1024/1024,other_nonfinite=0
+cublas=131100,n=1024,emu_eager_fixed31,C(0,0)=nan,C(0,1)=nan,C(0,2)=nan,col0_plusInf=0/1024,col1_minusInf=0/1024,col2_NaN=1024/1024,other_nonfinite=0
