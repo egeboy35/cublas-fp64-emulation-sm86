@@ -1,0 +1,12 @@
+cccl=3005000,n=1000000
+mode=default,runs=100,runs_differing=100,max_elems_differing=727074,last_ref=99623736,last_lastrun=99623728,median_ms=3.7202,GBps=2.2
+mode=run_to_run,runs=100,runs_differing=0,max_elems_differing=0,last_ref=99623736,last_lastrun=99623736,median_ms=3.1693,GBps=2.5
+interleaved,rounds=100,default_ms=3.3055,run_to_run_ms=3.3024,ratio_median=1.005,ratio_p25=0.919,ratio_p75=1.144
+cccl=3005000,n=10000000
+mode=default,runs=100,runs_differing=100,max_elems_differing=9654711,last_ref=455554304,last_lastrun=455554112,median_ms=3.8912,GBps=20.6
+mode=run_to_run,runs=100,runs_differing=0,max_elems_differing=0,last_ref=455554240,last_lastrun=455554240,median_ms=4.1738,GBps=19.2
+interleaved,rounds=100,default_ms=2.9215,run_to_run_ms=3.0607,ratio_median=1.013,ratio_p25=0.938,ratio_p75=1.075
+cccl=3005000,n=100000000
+mode=default,runs=100,runs_differing=100,max_elems_differing=99478582,last_ref=-336038176,last_lastrun=-336038496,median_ms=5.7774,GBps=138.5
+mode=run_to_run,runs=100,runs_differing=0,max_elems_differing=0,last_ref=-336037216,last_lastrun=-336037216,median_ms=4.5384,GBps=176.3
+interleaved,rounds=100,default_ms=4.6889,run_to_run_ms=4.5937,ratio_median=0.988,ratio_p25=0.948,ratio_p75=1.027

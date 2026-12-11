@@ -1,0 +1,54 @@
+# tag=tileiras_13.3 tileiras=/usr/local/cuda-13.3/bin/tileiras (Build local.local.37905922_) cc=86 CUDA_HOME=/usr/local/cuda-13.3
+kernel,n,config,first_call_s,median_ms,tflops_or_gbps,vs_baseline,max_rel_err
+gemm_fp16,2048,cublas(cupy.matmul),,5.139,3.34,1.00,
+gemm_fp16,2048,cutile 64x64x32,29.05,1.582,10.86,3.25,2.67e-04
+gemm_fp16,2048,cutile 128x64x32,5.86,7.939,2.16,0.65,2.67e-04
+gemm_fp16,2048,cutile 128x128x32,13.00,5.775,2.97,0.89,2.67e-04
+gemm_fp16,2048,cutile 128x128x64,5.72,6.155,2.79,0.83,2.67e-04
+gemm_fp16,2048,cutile 128x256x64,16.13,2.487,6.91,2.07,2.67e-04
+gemm_fp16,4096,cublas(cupy.matmul),,8.538,16.10,1.00,
+gemm_fp16,4096,cutile 64x64x32,0.01,11.056,12.43,0.77,3.84e-04
+gemm_fp16,4096,cutile 128x64x32,0.01,9.159,15.01,0.93,3.84e-04
+gemm_fp16,4096,cutile 128x128x32,0.01,7.125,19.29,1.20,3.84e-04
+gemm_fp16,4096,cutile 128x128x64,0.02,7.342,18.72,1.16,3.84e-04
+gemm_fp16,4096,cutile 128x256x64,0.02,18.189,7.56,0.47,3.84e-04
+softmax_fp16,16384x1024,cupy (multi-kernel),,13.607,4.9,1.00,
+softmax_fp16,16384x1024,cutile row-per-block,3.89,1.897,35.4,7.17,7.63e-06
+softmax_fp16,4096x4096,cupy (multi-kernel),,2.756,24.4,1.00,
+softmax_fp16,4096x4096,cutile row-per-block,2.07,0.508,132.1,5.43,1.91e-06
+# tag=tileiras_13.5 tileiras=/usr/local/cuda-13.5/bin/tileiras (Build local.local.39514324_) cc=86 CUDA_HOME=/usr/local/cuda-13.5
+kernel,n,config,first_call_s,median_ms,tflops_or_gbps,vs_baseline,max_rel_err
+gemm_fp16,2048,cublas(cupy.matmul),,1.050,16.37,1.00,
+gemm_fp16,2048,cutile 64x64x32,13.20,1.715,10.02,0.61,2.67e-04
+gemm_fp16,2048,cutile 128x64x32,2.99,7.816,2.20,0.13,2.67e-04
+gemm_fp16,2048,cutile 128x128x32,3.28,5.777,2.97,0.18,2.67e-04
+gemm_fp16,2048,cutile 128x128x64,3.63,6.122,2.81,0.17,2.67e-04
+gemm_fp16,2048,cutile 128x256x64,5.13,2.480,6.93,0.42,2.67e-04
+gemm_fp16,4096,cublas(cupy.matmul),,7.850,17.51,1.00,
+gemm_fp16,4096,cutile 64x64x32,0.01,11.807,11.64,0.66,3.84e-04
+gemm_fp16,4096,cutile 128x64x32,0.01,10.013,13.73,0.78,3.84e-04
+gemm_fp16,4096,cutile 128x128x32,0.01,7.791,17.64,1.01,3.84e-04
+gemm_fp16,4096,cutile 128x128x64,0.01,8.441,16.28,0.93,3.84e-04
+gemm_fp16,4096,cutile 128x256x64,0.02,18.406,7.47,0.43,3.84e-04
+softmax_fp16,16384x1024,cupy (multi-kernel),,2.590,25.9,1.00,
+softmax_fp16,16384x1024,cutile row-per-block,2.00,0.355,188.9,7.29,7.63e-06
+softmax_fp16,4096x4096,cupy (multi-kernel),,3.510,19.1,1.00,
+softmax_fp16,4096x4096,cutile row-per-block,0.96,0.437,153.5,8.03,1.91e-06
+# tag=tileiras_13.3 tileiras=/usr/local/cuda-13.3/bin/tileiras (Build local.local.37905922_) cc=86 CUDA_HOME=/usr/local/cuda-13.3
+kernel,n,config,first_call_s,median_ms,tflops_or_gbps,vs_baseline,max_rel_err
+gemm_fp16,2048,cublas(cupy.matmul),,0.815,21.08,1.00,
+gemm_fp16,2048,cutile 64x64x32,4.01,8.987,1.91,0.09,2.67e-04
+gemm_fp16,2048,cutile 128x64x32,4.91,7.860,2.19,0.10,2.67e-04
+gemm_fp16,2048,cutile 128x128x32,4.51,5.775,2.97,0.14,2.67e-04
+gemm_fp16,2048,cutile 128x128x64,4.28,6.130,2.80,0.13,2.67e-04
+gemm_fp16,2048,cutile 128x256x64,6.06,2.503,6.86,0.33,2.67e-04
+gemm_fp16,4096,cublas(cupy.matmul),,7.487,18.36,1.00,
+gemm_fp16,4096,cutile 64x64x32,0.01,11.194,12.28,0.67,3.84e-04
+gemm_fp16,4096,cutile 128x64x32,0.01,9.838,13.97,0.76,3.84e-04
+gemm_fp16,4096,cutile 128x128x32,0.01,8.200,16.76,0.91,3.84e-04
+gemm_fp16,4096,cutile 128x128x64,0.01,8.794,15.63,0.85,3.84e-04
+gemm_fp16,4096,cutile 128x256x64,0.02,18.563,7.40,0.40,3.84e-04
+softmax_fp16,16384x1024,cupy (multi-kernel),,2.764,24.3,1.00,
+softmax_fp16,16384x1024,cutile row-per-block,1.10,0.231,290.0,11.94,7.63e-06
+softmax_fp16,4096x4096,cupy (multi-kernel),,2.442,27.5,1.00,
+softmax_fp16,4096x4096,cutile row-per-block,0.84,0.247,271.9,9.90,1.91e-06

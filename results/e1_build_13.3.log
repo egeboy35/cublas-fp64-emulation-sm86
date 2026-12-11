@@ -1,0 +1,5 @@
+/mnt/c/Users/egeme/cuda135-lab/repo/src/e1/trig2pi.cu(13): error: identifier "__sin2pif" is undefined
+    if (F == 0) return __sin2pif(x);
+                       ^
+
+1 error detected in the compilation of "/mnt/c/Users/egeme/cuda135-lab/repo/src/e1/trig2pi.cu".

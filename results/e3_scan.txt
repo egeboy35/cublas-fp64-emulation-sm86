@@ -1,0 +1,17 @@
+# gpu 46.70, 300 MHz, 18.02 W
+cccl=3003004,n=1000000
+mode=default,runs=1000,runs_differing=1000,max_elems_differing=848401,last_ref=99623688,last_lastrun=99623632,median_ms=3.1908,GBps=2.5
+cccl=3003004,n=10000000
+mode=default,runs=1000,runs_differing=1000,max_elems_differing=9722756,last_ref=455553984,last_lastrun=455554176,median_ms=3.4376,GBps=23.3
+cccl=3003004,n=100000000
+mode=default,runs=200,runs_differing=200,max_elems_differing=99617715,last_ref=-336038656,last_lastrun=-336037824,median_ms=6.2781,GBps=127.4
+# gpu 50.30, 1500 MHz, 38.02 W
+cccl=3005000,n=1000000
+mode=default,runs=1000,runs_differing=1000,max_elems_differing=849404,last_ref=99623680,last_lastrun=99623696,median_ms=2.2467,GBps=3.6
+mode=run_to_run,runs=1000,runs_differing=0,max_elems_differing=0,last_ref=99623736,last_lastrun=99623736,median_ms=2.4442,GBps=3.3
+cccl=3005000,n=10000000
+mode=default,runs=1000,runs_differing=1000,max_elems_differing=9816582,last_ref=455554176,last_lastrun=455554112,median_ms=2.7576,GBps=29.0
+mode=run_to_run,runs=1000,runs_differing=0,max_elems_differing=0,last_ref=455554240,last_lastrun=455554240,median_ms=1.9610,GBps=40.8
+cccl=3005000,n=100000000
+mode=default,runs=200,runs_differing=200,max_elems_differing=99464238,last_ref=-336038720,last_lastrun=-336038048,median_ms=6.0826,GBps=131.5
+mode=run_to_run,runs=200,runs_differing=0,max_elems_differing=0,last_ref=-336037216,last_lastrun=-336037216,median_ms=7.2264,GBps=110.7

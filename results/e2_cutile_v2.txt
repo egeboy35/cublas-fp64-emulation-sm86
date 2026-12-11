@@ -1,0 +1,58 @@
+cublasGemmEx_fp16_fp32acc,cublas=130600,n=2048,median_ms=0.887,tflops=19.38
+cublasGemmEx_fp16_fp32acc,cublas=130600,n=4096,median_ms=4.407,tflops=31.18
+# tag=tileiras_13.3 tileiras=/usr/local/cuda-13.3/bin/tileiras (Build local.local.37905922_) cc=86 CUDA_HOME=/usr/local/cuda-13.3
+kernel,n,config,first_call_s,median_ms,tflops_or_gbps,vs_baseline,max_rel_err,host_launch_us
+gemm_fp16,2048,cublas(cupy.matmul),,0.602,28.52,1.00,,184
+gemm_fp16,2048,cutile 64x64x32,3.29,0.938,18.31,0.64,2.67e-04,79
+gemm_fp16,2048,cutile 128x64x32,3.74,1.306,13.15,0.46,2.67e-04,137
+gemm_fp16,2048,cutile 128x128x32,4.23,2.084,8.24,0.29,2.67e-04,49
+gemm_fp16,2048,cutile 128x128x64,2.80,1.290,13.31,0.47,2.67e-04,56
+gemm_fp16,2048,cutile 128x256x64,5.18,2.457,6.99,0.25,2.67e-04,38
+gemm_fp16,4096,cublas(cupy.matmul),,6.919,19.86,1.00,,76
+gemm_fp16,4096,cutile 64x64x32,0.01,10.470,13.13,0.66,3.84e-04,32
+gemm_fp16,4096,cutile 128x64x32,0.01,9.456,14.54,0.73,3.84e-04,33
+gemm_fp16,4096,cutile 128x128x32,0.01,8.152,16.86,0.85,3.84e-04,58
+gemm_fp16,4096,cutile 128x128x64,0.01,9.317,14.75,0.74,3.84e-04,29
+gemm_fp16,4096,cutile 128x256x64,0.02,18.355,7.49,0.38,3.84e-04,39
+softmax_fp16,16384x1024,cupy (multi-kernel),,2.293,29.3,1.00,,1591
+softmax_fp16,16384x1024,cutile row-per-block,0.31,0.197,339.8,11.61,7.63e-06,34
+softmax_fp16,4096x4096,cupy (multi-kernel),,2.158,31.1,1.00,,809
+softmax_fp16,4096x4096,cutile row-per-block,0.78,0.205,327.4,10.53,1.91e-06,49
+# tag=tileiras_13.5 tileiras=/usr/local/cuda-13.5/bin/tileiras (Build local.local.39514324_) cc=86 CUDA_HOME=/usr/local/cuda-13.5
+kernel,n,config,first_call_s,median_ms,tflops_or_gbps,vs_baseline,max_rel_err,host_launch_us
+gemm_fp16,2048,cublas(cupy.matmul),,0.977,17.59,1.00,,76
+gemm_fp16,2048,cutile 64x64x32,2.75,1.541,11.15,0.63,2.67e-04,31
+gemm_fp16,2048,cutile 128x64x32,1.87,1.327,12.94,0.74,2.67e-04,71
+gemm_fp16,2048,cutile 128x128x32,2.11,2.107,8.15,0.46,2.67e-04,46
+gemm_fp16,2048,cutile 128x128x64,1.38,1.232,13.94,0.79,2.67e-04,31
+gemm_fp16,2048,cutile 128x256x64,2.32,2.463,6.98,0.40,2.67e-04,41
+gemm_fp16,4096,cublas(cupy.matmul),,7.237,18.99,1.00,,277
+gemm_fp16,4096,cutile 64x64x32,0.01,12.062,11.39,0.60,3.84e-04,49
+gemm_fp16,4096,cutile 128x64x32,0.01,10.434,13.17,0.69,3.84e-04,61
+gemm_fp16,4096,cutile 128x128x32,0.01,8.509,16.15,0.85,3.84e-04,78
+gemm_fp16,4096,cutile 128x128x64,0.01,9.428,14.58,0.77,3.84e-04,80
+gemm_fp16,4096,cutile 128x256x64,0.02,18.376,7.48,0.39,3.84e-04,56
+softmax_fp16,16384x1024,cupy (multi-kernel),,2.540,26.4,1.00,,2212
+softmax_fp16,16384x1024,cutile row-per-block,1.45,0.194,346.4,13.11,7.63e-06,43
+softmax_fp16,4096x4096,cupy (multi-kernel),,2.162,31.0,1.00,,822
+softmax_fp16,4096x4096,cutile row-per-block,1.20,0.199,336.9,10.85,1.91e-06,38
+# tag=tileiras_13.3 tileiras=/usr/local/cuda-13.3/bin/tileiras (Build local.local.37905922_) cc=86 CUDA_HOME=/usr/local/cuda-13.3
+kernel,n,config,first_call_s,median_ms,tflops_or_gbps,vs_baseline,max_rel_err,host_launch_us
+gemm_fp16,2048,cublas(cupy.matmul),,0.997,17.23,1.00,,154
+gemm_fp16,2048,cutile 64x64x32,3.79,1.499,11.46,0.67,2.67e-04,65
+gemm_fp16,2048,cutile 128x64x32,2.98,1.301,13.20,0.77,2.67e-04,73
+gemm_fp16,2048,cutile 128x128x32,4.11,1.200,14.32,0.83,2.67e-04,74
+gemm_fp16,2048,cutile 128x128x64,4.16,1.741,9.87,0.57,2.67e-04,54
+gemm_fp16,2048,cutile 128x256x64,4.94,2.442,7.04,0.41,2.67e-04,60
+gemm_fp16,4096,cublas(cupy.matmul),,7.083,19.40,1.00,,80
+gemm_fp16,4096,cutile 64x64x32,0.01,11.079,12.41,0.64,3.84e-04,210
+gemm_fp16,4096,cutile 128x64x32,0.01,10.165,13.52,0.70,3.84e-04,72
+gemm_fp16,4096,cutile 128x128x32,0.01,8.503,16.16,0.83,3.84e-04,203
+gemm_fp16,4096,cutile 128x128x64,0.01,9.448,14.55,0.75,3.84e-04,93
+gemm_fp16,4096,cutile 128x256x64,0.02,18.287,7.52,0.39,3.84e-04,221
+softmax_fp16,16384x1024,cupy (multi-kernel),,2.428,27.6,1.00,,2055
+softmax_fp16,16384x1024,cutile row-per-block,1.03,0.201,333.3,12.06,7.63e-06,64
+softmax_fp16,4096x4096,cupy (multi-kernel),,2.158,31.1,1.00,,1669
+softmax_fp16,4096x4096,cutile row-per-block,1.37,0.198,339.3,10.91,1.91e-06,34
+cublasGemmEx_fp16_fp32acc,cublas=130600,n=2048,median_ms=0.979,tflops=17.55
+cublasGemmEx_fp16_fp32acc,cublas=130600,n=4096,median_ms=7.264,tflops=18.92

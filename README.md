@@ -100,3 +100,78 @@ CUBLAS_EMULATE_DOUBLE_PRECISION=1 CUBLAS_EMULATION_STRATEGY=eager ./dgemm_plain 
 
 `scripts/fetch_cublas_13.5.1.sh` downloads only libcublas 13.11.0.59 (803 MB). `scripts/run_ab_all.sh` and
 `scripts/run_followup.sh` produce every file in `results/`.
+
+# Part 2: CUDA 13.5 toolkit features on the same GPU
+
+Installed next to CUDA 13.3 (minimal set: nvcc 13.5.79, CCCL 3.5.0, tileiras 13.5, compute-sanitizer; 245 MiB).
+Same laptop, same driver 621.47. Scripts: `scripts/run_e1_e3_e4.sh`, `scripts/run_e3_e4_rerun.sh`, `scripts/run_e2.sh`.
+
+## Summary
+
+| Area | Result |
+|---|---|
+| `__sin2pif` (new) | Max abs error stays at about 3.4e-7 for \|x\| up to 1e6; `__sinf(2*pi*x)` reaches 0.38. Same speed. Compiles to a single `MUFU.SIN`. |
+| CCCL 3.5 float scan | Default float `ExclusiveSum` changed in every run (CCCL 3.3 and 3.5). `run_to_run` gave identical bits in every run and across processes, with no measurable cost. |
+| Batched copies in graphs | Capture works even for a CUDA 13.3 binary on the 13.5 driver, but the 13.3 runtime returns `cudaErrorUnknown` for the node type. On WSL, a captured batch of 4096 small H2D copies runs 16 to 52x faster than 4096 `cudaMemcpyAsync` calls. |
+| cuTile Python on sm_86 | Runs and is correct with tileiras 13.3 and 13.5. Best FP16 GEMM tile reaches 0.83 to 0.85 of cuBLAS; the 128x256x64 tile is 2.2x slower than 128x128x32. No difference between tileiras 13.3 and 13.5. |
+
+## E1: `__sin2pif` (new in CUDA 13.5)
+
+`src/e1/trig2pi.cu`. Reference: `sinpi(2.0 * (double)x)`. 2^24 inputs per range. With CUDA 13.3 the intrinsic does not exist
+(`identifier "__sin2pif" is undefined`).
+
+| Max abs error | \|x\| <= 1 | \|x\| <= 100 | \|x\| <= 1e4 | \|x\| <= 1e6 |
+|---|---|---|---|---|
+| `__sin2pif(x)` | 3.40e-7 | 3.39e-7 | 3.37e-7 | 3.27e-7 |
+| `__sinf(2*pi*x)` | 5.25e-7 | 4.80e-5 | 6.14e-3 | 3.83e-1 |
+| `sinf(2*pi*x)` | 4.16e-7 | 4.79e-5 | 3.69e-3 | 4.14e-1 |
+| `sinpif(2*x)` | 5.08e-8 | 5.25e-8 | 4.92e-8 | 4.37e-8 |
+
+Throughput (2^24 threads x 512 evaluations): `__sin2pif` 14.42 ms, `__sinf(2*pi*x)` 14.20 ms, `sinpif(2x)` 44.64 ms,
+`sinf(2*pi*x)` 232.95 ms. SASS: `__sin2pif` is one `MUFU.SIN`; `__sinf(2*pi*x)` is `FMUL`, `FMUL.RZ`, `MUFU.SIN`.
+
+## E3: CCCL 3.5 reproducible float scan
+
+`src/e3/scan_det.cu`: `cub::DeviceScan::ExclusiveSum` on float32, values U(-1,1) * 2^k, k in [-20, 20], env API.
+Each run is compared bit by bit with the first run.
+
+| n | CCCL 3.3.4 default: runs differing, elements differing | CCCL 3.5.0 default | CCCL 3.5.0 `run_to_run` |
+|---|---|---|---|
+| 1e6 | 1000/1000, 84.8% | all runs, 73 to 85% | 0 runs |
+| 1e7 | 1000/1000, 97.2% | all runs, 96.5 to 98.2% | 0 runs |
+| 1e8 | 200/200, 99.6% | all runs, 99.5% | 0 runs |
+
+The `run_to_run` final value was identical across separate processes (`results/e3_scan.txt`, `results/e3_scan_interleaved.txt`). Interleaved timing (100 rounds),
+`run_to_run` / default median: 1.005 (1e6), 1.013 (1e7), 0.988 (1e8); quartiles within 0.92 to 1.14.
+CCCL 3.3 has no env overload of `InclusiveSum` and rejects `run_to_run` for float scans at compile time.
+
+## E4: `cudaMemcpyBatchAsync` and graphs
+
+`src/e4/batch_capture.cu`, built with CUDA 13.3 (runtime 13030) and 13.5 (runtime 13050), both on the 13.5 driver.
+
+- Capture of `cudaMemcpyBatchAsync`: succeeds with both runtimes (one node, data correct after launch).
+  `cudaGraphNodeGetType` returns node type 14 with the 13.5 runtime and `cudaErrorUnknown` with the 13.3 runtime.
+- WSL2, 4096 copies of 256 B, H2D (13.3 build / 13.5 build): loop of `cudaMemcpyAsync` 294.1 / 165.7 ms,
+  `cudaMemcpyBatchAsync` 26.8 / 20.8 ms, graph of the loop 111.2 / 171.3 ms, graph of the batch 5.6 / 10.6 ms.
+- Same for D2D: loop 131.0 / 101.2 ms, batch 85.4 / 143.0 ms, graph of the loop 10.2 / 10.1 ms, graph of the batch 10.1 / 9.9 ms.
+  For D2D the batch call alone does not help; graphs help either way.
+
+## E2: cuTile Python 1.8.1 on sm_86
+
+`src/e2/cutile_bench.py`, run with tileiras 13.3, 13.5, 13.3 (separate caches). GPU time per call from 20 back-to-back launches,
+median of 7 rounds. Baseline: `cupy.matmul` (cuBLAS) in the same run; a C++ `cublasGemmEx` FP16 run gave 31.2 TFLOPS cold and
+18.9 TFLOPS warm at n=4096, matching `cupy.matmul` when warm.
+
+| FP16 GEMM n=4096 | tileiras 13.3 (run 1) | tileiras 13.5 | tileiras 13.3 (run 2) |
+|---|---|---|---|
+| cuBLAS (`cupy.matmul`) | 6.92 ms | 7.24 ms | 7.08 ms |
+| cuTile 128x128x32 | 8.15 ms (0.85x) | 8.51 ms (0.85x) | 8.50 ms (0.83x) |
+| cuTile 128x256x64 | 18.36 ms | 18.38 ms | 18.29 ms |
+
+Row softmax (FP16, one row per block): 327 to 346 GB/s, about 73 to 77% of the 448 GB/s theoretical bandwidth.
+Max relative error vs an FP32 reference: 2.7e-4 (n=2048) and 3.8e-4 (n=4096).
+`results/e2_cutile_v1_flawed_timing.txt` is an earlier run that timed single launches; host launch time leaked into it, do not use it.
+
+## Not done
+
+CUB tuning API, `DeviceBatchedTopK`, cuSPARSE 13.5, Nsight Compute 2026.4 and the Compute Sanitizer agent skill were not tested.

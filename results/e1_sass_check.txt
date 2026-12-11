@@ -1,0 +1,6 @@
+		Function : _Z4evalILi1EEvPKfPfm
+        /*0100*/                   FMUL R0, R2, 6.2831854820251464844 ;                       /* 0x40c90fdb02007820 */
+        /*0110*/                   FMUL.RZ R0, R0, 0.15915493667125701904 ;                   /* 0x3e22f98300007820 */
+        /*0120*/                   MUFU.SIN R7, R0 ;                                          /* 0x0000000000077308 */
+		Function : _Z4evalILi0EEvPKfPfm
+        /*0100*/                   MUFU.SIN R7, R2 ;                                          /* 0x0000000200077308 */
