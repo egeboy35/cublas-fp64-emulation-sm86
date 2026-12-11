@@ -194,4 +194,27 @@ Max relative error vs an FP32 reference: 2.7e-4 (n=2048) and 3.8e-4 (n=4096).
 
 ## Not done
 
-CUB tuning API, `DeviceBatchedTopK`, cuSPARSE 13.5, Nsight Compute 2026.4 and the Compute Sanitizer agent skill were not tested.
+cuSPARSE 13.5 and Nsight Compute 2026.4 were not tested. Compute Sanitizer needs `EnableDebuggerInterface.bat` run as administrator on the Windows host before it works under WSL2, so it was not used.
+
+# Part 3: issues found in a second pass (CUDA 13.5, CCCL 3.5)
+
+## Reported
+
+| Issue | Where | Minimal reproducer |
+|---|---|---|
+| `cub::DeviceReduce::Sum` with `determinism::gpu_to_gpu` returns NaN when the input contains ±inf, and a small negative nonzero value for an all-zero input (float and double). Same in CCCL 3.3.4, 3.5.0 and `main`, also with the open fix for #12993 applied. | [NVIDIA/cccl#13214](https://github.com/NVIDIA/cccl/issues/13214) | `src/e10/g2g_min.cu` |
+| `cuStreamBeginRecaptureToGraph` (new in 13.5): an extra trailing node fails with `cudaErrorGraphRecaptureFailure`, but the capture stays active and `cudaStreamEndCapture` returns `cudaSuccess` with the old graph, so the extra work is silently dropped. Plain capture invalidates in the same situation. | NVIDIA bug 7236999 | `src/e4/recapture_min.cu` |
+| WSL2: a `cudaMallocAsync` from the default pool costs about 2.5 to 3 ms after each synchronize (release threshold 0). The CUB single-call API allocates temp storage this way on every call: `DeviceReduce::Sum` on 2^20 ints takes 2.65 ms instead of 0.039 ms with preallocated temp storage (67x). Setting the pool release threshold to `UINT64_MAX` removes the difference. Native Linux not tested. | NVIDIA bug 7237002 | `src/e6/mallocasync_cost.cu`, `src/e6/single_call_overhead.cu` |
+| Addendum to bug 7236709: fixed-mantissa emulation in cuBLAS 13.11 also turns ±inf in **B** into NaN. | NVIDIA bug 7236709 (comment) | `src/special_min_b.cu` |
+
+## Checked, no problem found
+
+| Area | What was checked | Result |
+|---|---|---|
+| `cub::DeviceBatchedTopK` (new in 3.5) | ~4.2M segments: k = 0, k > size, empty segments, negative k, ties, ±0, INT_MIN/INT_MAX, f64, pairs up to 8192 per segment, guard slots after each output segment | All correct, no out-of-bounds writes. 6 to 42x faster than segmented sort. A loose compile-time bound on the segment size costs up to 13.8x (`results/e5_*`) |
+| CUB public tuning API | Custom policy selectors, a selector that only changes the sm_86 policy, out-of-range policies | Takes effect; bad policies are rejected at compile time or return `cudaErrorInvalidValue` (`results/e6_tune_reduce.txt`) |
+| `gpu_to_gpu` across architectures | Policies of sm_60, sm_86, sm_90+ and others forced through `cuda::execution::tune` | Bit-identical results on finite data (`results/e10_reduce_determinism.txt`) |
+| Device-resident `num_items` (`cuda::args::deferred`) | 18 sizes, same bits as host-side sizes, one CUDA graph replayed with different sizes | All correct (`results/e9_deferred_num_items.txt`) |
+| `__sin2pif`, `__cos2pif`, `__sincos2pif` | All 2^32 float inputs against the documented special cases and a double reference | Every special case holds; max abs error 3.40e-7 (2^-21.49) everywhere (`results/e8_trig2pi_exhaustive.txt`) |
+| BLAS semantics under FP64 emulation, cuBLAS 13.6 vs 13.11 | beta = 0 with NaN C, alpha = 0, k = 0, NaN in lda padding, overflow, batched, transposes, DSYRK/DSYR2K/DSYMM/DTRMM/DTRSM with NaN in the unreferenced triangle | All correct except the ±inf issue above. cuBLAS 13.11 now also emulates DSYRK/DSYR2K (`results/e7_*`, `results/e12_*`) |
+| Scans and Min/Max with special values | run_to_run scans with zeros, -0, ±inf, NaN, overflow; Min/Max with NaN under every determinism level | Correct (`results/e11_scan_special.txt`, `results/e14_minmax_nan.txt`) |
