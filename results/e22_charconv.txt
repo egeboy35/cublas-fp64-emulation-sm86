@@ -1,0 +1,21 @@
+# NVIDIA GeForce RTX 3070 Laptop GPU, CCCL 3005000, reference libstdc++ 20260321
+ok   to_chars<int8>: 112545 cases, host 0 wrong, device 0 wrong
+FAIL from_chars<int8>: 118370 cases, host 364 wrong, device 364 wrong; first: host from_chars("639", base 10): got ec=0 consumed=3 value=127, expected ec=3 consumed=3 value=90
+ok   to_chars<uint8>: 81354 cases, host 0 wrong, device 0 wrong
+FAIL from_chars<uint8>: 111090 cases, host 543 wrong, device 543 wrong; first: host from_chars("2559", base 10): got ec=0 consumed=4 value=255, expected ec=3 consumed=4 value=90
+ok   to_chars<int16>: 196622 cases, host 0 wrong, device 0 wrong
+FAIL from_chars<int16>: 186410 cases, host 254 wrong, device 254 wrong; first: host from_chars("163839", base 10): got ec=0 consumed=6 value=32767, expected ec=3 consumed=6 value=90
+ok   to_chars<uint16>: 128743 cases, host 0 wrong, device 0 wrong
+FAIL from_chars<uint16>: 156240 cases, host 453 wrong, device 453 wrong; first: host from_chars("655359", base 10): got ec=0 consumed=6 value=65535, expected ec=3 consumed=6 value=90
+ok   to_chars<int32>: 394108 cases, host 0 wrong, device 0 wrong
+FAIL from_chars<int32>: 323330 cases, host 284 wrong, device 284 wrong; first: host from_chars("10737418239", base 10): got ec=0 consumed=11 value=2147483647, expected ec=3 consumed=11 value=90
+ok   to_chars<uint32>: 231315 cases, host 0 wrong, device 0 wrong
+FAIL from_chars<uint32>: 240240 cases, host 428 wrong, device 428 wrong; first: host from_chars("42949672959", base 10): got ec=0 consumed=11 value=4294967295, expected ec=3 consumed=11 value=90
+ok   to_chars<long>: 905990 cases, host 0 wrong, device 0 wrong
+FAIL from_chars<long>: 586902 cases, host 252 wrong, device 252 wrong; first: host from_chars("46116860184273879039", base 10): got ec=0 consumed=20 value=9223372036854775807, expected ec=3 consumed=20 value=90
+ok   to_chars<ulong>: 496752 cases, host 0 wrong, device 0 wrong
+FAIL from_chars<ulong>: 403515 cases, host 446 wrong, device 446 wrong; first: host from_chars("184467440737095516159", base 10): got ec=0 consumed=21 value=-1, expected ec=3 consumed=21 value=90
+ok   to_chars<int64>: 905990 cases, host 0 wrong, device 0 wrong
+FAIL from_chars<int64>: 586902 cases, host 252 wrong, device 252 wrong; first: host from_chars("46116860184273879039", base 10): got ec=0 consumed=20 value=9223372036854775807, expected ec=3 consumed=20 value=90
+ok   to_chars<uint64>: 496752 cases, host 0 wrong, device 0 wrong
+FAIL from_chars<uint64>: 403515 cases, host 446 wrong, device 446 wrong; first: host from_chars("184467440737095516159", base 10): got ec=0 consumed=21 value=-1, expected ec=3 consumed=21 value=90

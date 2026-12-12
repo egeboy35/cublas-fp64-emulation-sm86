@@ -1,0 +1,28 @@
+a = 3.924583669305241e-13, b = 4831732113751516, c = -(a*b) = -1896.2536948086893
+host   std::fma(a, b, c)          = 4.4402979405251522e-16
+host   cuda::fma(fp64emu...)      = 0
+device ::fma(a, b, c)             = 4.4402979405251522e-16
+device cuda::fma(fp64emu...)      = 0
+fma(x, y, -(x*y)) for 2M random x, y in [2^-30, 2^31): wrong results by exponent gap between x*y and the exact result
+  gap  54:       0 of 1000281 wrong
+  gap  55:       0 of  500177 wrong
+  gap  56:       0 of  249106 wrong
+  gap  57:       0 of  125613 wrong
+  gap  58:       0 of   62218 wrong
+  gap  59:       0 of   31386 wrong
+  gap  60:       0 of   15603 wrong
+  gap  61:       0 of    7870 wrong
+  gap  62:    3860 of    3860 wrong
+  gap  63:    1929 of    1929 wrong
+  gap  64:     967 of     967 wrong
+  gap  65:     509 of     509 wrong
+  gap  66:     232 of     232 wrong
+  gap  67:     135 of     135 wrong
+  gap  68:      56 of      56 wrong
+  gap  69:      31 of      31 wrong
+  gap  70:      12 of      12 wrong
+  gap  71:       9 of       9 wrong
+  gap  72:       3 of       3 wrong
+  gap  73:       1 of       1 wrong
+  gap  74:       1 of       1 wrong
+  gap  75:       1 of       1 wrong

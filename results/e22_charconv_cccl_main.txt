@@ -1,0 +1,19 @@
+# NVIDIA GeForce RTX 3070 Laptop GPU, CCCL 3007000, reference libstdc++ 20260321
+ok   to_chars<int8>: 112545 cases, host 0 wrong, device 0 wrong
+ok   from_chars<int8>: 118370 cases, host 0 wrong, device 0 wrong
+ok   to_chars<uint8>: 81354 cases, host 0 wrong, device 0 wrong
+ok   from_chars<uint8>: 111090 cases, host 0 wrong, device 0 wrong
+ok   to_chars<int16>: 196622 cases, host 0 wrong, device 0 wrong
+ok   from_chars<int16>: 186410 cases, host 0 wrong, device 0 wrong
+ok   to_chars<uint16>: 128743 cases, host 0 wrong, device 0 wrong
+ok   from_chars<uint16>: 156240 cases, host 0 wrong, device 0 wrong
+ok   to_chars<int32>: 394108 cases, host 0 wrong, device 0 wrong
+ok   from_chars<int32>: 323330 cases, host 0 wrong, device 0 wrong
+ok   to_chars<uint32>: 231315 cases, host 0 wrong, device 0 wrong
+ok   from_chars<uint32>: 240240 cases, host 0 wrong, device 0 wrong
+ok   to_chars<long>: 905990 cases, host 0 wrong, device 0 wrong
+ok   from_chars<long>: 586902 cases, host 0 wrong, device 0 wrong
+ok   to_chars<ulong>: 496752 cases, host 0 wrong, device 0 wrong
+ok   from_chars<ulong>: 403515 cases, host 0 wrong, device 0 wrong
+ok   to_chars<int64>: 905990 cases, host 0 wrong, device 0 wrong
+ok   from_chars<int64>: 586902 cases, host 0 wrong, device 0 wrong

@@ -1,0 +1,28 @@
+== nvcc 13.5, -O3 (device code -O3)
+# NVIDIA GeForce RTX 3070 Laptop GPU, runtime 13050, built with nvcc 13.5
+ok   run-time args: 753664000 random/special argument sets x 14 intrinsics match the reference
+ok   22 constant-argument cases x 10 intrinsics (and the same shifts at run time) match the reference
+ok   __ldg: 30 overloads return the stored bytes
+ok   __activemask: 0 of 64 lanes missing from their own mask (lane 0 mask 0x49249249, lane 1 0x000000B6, lane 9 0x49249249)
+# failing groups: 0
+== nvcc 13.5, -O0 (device code -O0)
+# NVIDIA GeForce RTX 3070 Laptop GPU, runtime 13050, built with nvcc 13.5
+ok   run-time args: 753664000 random/special argument sets x 14 intrinsics match the reference
+ok   22 constant-argument cases x 10 intrinsics (and the same shifts at run time) match the reference
+ok   __ldg: 30 overloads return the stored bytes
+ok   __activemask: 0 of 64 lanes missing from their own mask (lane 0 mask 0x49249249, lane 1 0x000000B6, lane 9 0x49249249)
+# failing groups: 0
+== nvcc 13.3, -O3 (device code -O3)
+# NVIDIA GeForce RTX 3070 Laptop GPU, runtime 13030, built with nvcc 13.3
+ok   run-time args: 753664000 random/special argument sets x 14 intrinsics match the reference
+ok   22 constant-argument cases x 10 intrinsics (and the same shifts at run time) match the reference
+ok   __ldg: 30 overloads return the stored bytes
+ok   __activemask: 0 of 64 lanes missing from their own mask (lane 0 mask 0x49249249, lane 1 0x000000B6, lane 9 0x49249249)
+# failing groups: 0
+== nvcc 13.3, -O0 (device code -O0)
+# NVIDIA GeForce RTX 3070 Laptop GPU, runtime 13030, built with nvcc 13.3
+ok   run-time args: 753664000 random/special argument sets x 14 intrinsics match the reference
+ok   22 constant-argument cases x 10 intrinsics (and the same shifts at run time) match the reference
+ok   __ldg: 30 overloads return the stored bytes
+ok   __activemask: 0 of 64 lanes missing from their own mask (lane 0 mask 0x49249249, lane 1 0x000000B6, lane 9 0x49249249)
+# failing groups: 0

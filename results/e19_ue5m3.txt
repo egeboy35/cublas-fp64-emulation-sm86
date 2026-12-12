@@ -1,0 +1,24 @@
+# NVIDIA GeForce RTX 3070 Laptop GPU, CUDA runtime 13050
+== decoders
+ok         host and device decoders agree on all 3072 outputs
+ok         ue5m3 -> bf16 vs ue5m3 -> half: all 256 codes agree
+ok         e4m3 -> bf16 (new) vs e4m3 -> half: all 256 codes agree
+ok         e5m2 -> bf16 (new) vs e5m2 -> half: all 256 codes agree
+ok         e2m3 -> bf16 (new) vs e2m3 -> half: all 64 codes agree
+ok         e3m2 -> bf16 (new) vs e3m2 -> half: all 64 codes agree
+ok         e2m1 -> bf16 (new) vs e2m1 -> half: all 16 codes agree
+ue5m3 decode table: 255 finite codes, 1 NaN codes, min positive 7.62939453e-06 (2^-17), max 114688 (code 0xFE), top ulp 8192, codes strictly increasing with value
+== half -> ue5m3, all 65536 inputs
+ok   device half -> ue5m3                all 524288 conversions match (8 rounding/saturation combinations)
+ok   host   half -> ue5m3                all 524288 conversions match (8 rounding/saturation combinations)
+== bf16 -> ue5m3, all 65536 inputs
+ok   device bf16 -> ue5m3                all 524288 conversions match (8 rounding/saturation combinations)
+ok   host   bf16 -> ue5m3                all 524288 conversions match (8 rounding/saturation combinations)
+== double -> ue5m3, midpoints, neighbours and random
+ok   device double -> ue5m3              all 16057032 conversions match (8 rounding/saturation combinations)
+ok   host   double -> ue5m3              all 16057032 conversions match (8 rounding/saturation combinations)
+== float -> ue5m3, all 2^32 inputs
+ok   device float -> ue5m3               all 34359738368 conversions match (8 rounding/saturation combinations)
+ok   device float2 -> ue5m3x2 (high lane) all 34359738368 conversions match (8 rounding/saturation combinations)
+ok   host   float -> ue5m3               all 6198921872 conversions match (8 rounding/saturation combinations)
+# failing lines: 0

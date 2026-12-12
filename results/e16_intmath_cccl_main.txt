@@ -1,0 +1,365 @@
+# NVIDIA GeForce RTX 3070 Laptop GPU, CCCL 3007000
+== B. ilog2 / ceil_ilog2 / ilog10 / ceil_ilog10
+ok   device ilog2<uint32> all values                             4294967295 checked
+ok   device ceil_ilog2<uint32> all values                        4294967295 checked
+ok   device ilog10<uint32> all values                            4294967295 checked
+ok   device ceil_ilog10<uint32> all values                       4294967295 checked
+ok   device ilog2/ceil_ilog2/ilog10/ceil_ilog10<int32> all values 8589934588 checked
+ok   host   ilog family <uint8> boundaries                       132 checked
+ok   device ilog family <uint8> boundaries                       132 checked
+ok   host   ilog family <int16> boundaries                       240 checked
+ok   device ilog family <int16> boundaries                       240 checked
+ok   host   ilog family <uint16> boundaries                      252 checked
+ok   device ilog family <uint16> boundaries                      252 checked
+ok   host   ilog family <int64> boundaries                       984 checked
+ok   device ilog family <int64> boundaries                       984 checked
+ok   host   ilog family <uint64> boundaries                      1008 checked
+ok   device ilog family <uint64> boundaries                      1008 checked
+ok   host   ilog family <int128> boundaries                      1992 checked
+ok   device ilog family <int128> boundaries                      1992 checked
+ok   host   ilog family <uint128> boundaries                     2004 checked
+ok   device ilog family <uint128> boundaries                     2004 checked
+== C. bit_compress / bit_expand / bit_reverse / bit_repeat
+ok   device bit_compress uint8 exhaustive                        65536 checked
+ok   device bit_expand uint8 exhaustive                          65536 checked
+ok   device bit_compress uint8 random                            4194304 checked
+ok   device bit_expand uint8 random                              4194304 checked
+ok   device bit_reverse uint8 random                             4194304 checked
+ok   device bit_repeat uint8 random                              4194304 checked
+ok   host   bit_compress/expand/reverse/repeat uint8 random      4194304 checked
+ok   device bit_compress uint16 exhaustive                       4294967296 checked
+ok   device bit_expand uint16 exhaustive                         4294967296 checked
+ok   device bit_compress uint16 random                           4194304 checked
+ok   device bit_expand uint16 random                             4194304 checked
+ok   device bit_reverse uint16 random                            4194304 checked
+ok   device bit_repeat uint16 random                             4194304 checked
+ok   host   bit_compress/expand/reverse/repeat uint16 random     4194304 checked
+ok   device bit_compress uint32 random                           4194304 checked
+ok   device bit_expand uint32 random                             4194304 checked
+ok   device bit_reverse uint32 random                            4194304 checked
+ok   device bit_repeat uint32 random                             4194304 checked
+ok   host   bit_compress/expand/reverse/repeat uint32 random     4194304 checked
+ok   device bit_compress uint64 random                           4194304 checked
+ok   device bit_expand uint64 random                             4194304 checked
+ok   device bit_reverse uint64 random                            4194304 checked
+ok   device bit_repeat uint64 random                             4194304 checked
+ok   host   bit_compress/expand/reverse/repeat uint64 random     4194304 checked
+ok   device bit_compress uint128 random                          4194304 checked
+ok   device bit_expand uint128 random                            4194304 checked
+ok   device bit_reverse uint128 random                           4194304 checked
+ok   device bit_repeat uint128 random                            4194304 checked
+ok   host   bit_compress/expand/reverse/repeat uint128 random    4194304 checked
+== D. shl / shr
+ok   device shl<int8, shift int8>                                11600 checked
+ok   host   shl<int8, shift int8>                                11600 checked
+ok   device shr<int8, shift int8>                                11600 checked
+ok   host   shr<int8, shift int8>                                11600 checked
+ok   device shl<int8, shift int16>                               11600 checked
+ok   host   shl<int8, shift int16>                               11600 checked
+ok   device shr<int8, shift int16>                               11600 checked
+ok   host   shr<int8, shift int16>                               11600 checked
+ok   device shl<int8, shift int32>                               11600 checked
+ok   host   shl<int8, shift int32>                               11600 checked
+ok   device shr<int8, shift int32>                               11600 checked
+ok   host   shr<int8, shift int32>                               11600 checked
+ok   device shl<int8, shift uint32>                              11600 checked
+ok   host   shl<int8, shift uint32>                              11600 checked
+ok   device shr<int8, shift uint32>                              11600 checked
+ok   host   shr<int8, shift uint32>                              11600 checked
+ok   device shl<int8, shift int64>                               11600 checked
+ok   host   shl<int8, shift int64>                               11600 checked
+ok   device shr<int8, shift int64>                               11600 checked
+ok   host   shr<int8, shift int64>                               11600 checked
+ok   device shl<int8, shift uint64>                              11600 checked
+ok   host   shl<int8, shift uint64>                              11600 checked
+ok   device shr<int8, shift uint64>                              11600 checked
+ok   host   shr<int8, shift uint64>                              11600 checked
+ok   device shl<uint8, shift int8>                               11600 checked
+ok   host   shl<uint8, shift int8>                               11600 checked
+ok   device shr<uint8, shift int8>                               11600 checked
+ok   host   shr<uint8, shift int8>                               11600 checked
+ok   device shl<uint8, shift int16>                              11600 checked
+ok   host   shl<uint8, shift int16>                              11600 checked
+ok   device shr<uint8, shift int16>                              11600 checked
+ok   host   shr<uint8, shift int16>                              11600 checked
+ok   device shl<uint8, shift int32>                              11600 checked
+ok   host   shl<uint8, shift int32>                              11600 checked
+ok   device shr<uint8, shift int32>                              11600 checked
+ok   host   shr<uint8, shift int32>                              11600 checked
+ok   device shl<uint8, shift uint32>                             11600 checked
+ok   host   shl<uint8, shift uint32>                             11600 checked
+ok   device shr<uint8, shift uint32>                             11600 checked
+ok   host   shr<uint8, shift uint32>                             11600 checked
+ok   device shl<uint8, shift int64>                              11600 checked
+ok   host   shl<uint8, shift int64>                              11600 checked
+ok   device shr<uint8, shift int64>                              11600 checked
+ok   host   shr<uint8, shift int64>                              11600 checked
+ok   device shl<uint8, shift uint64>                             11600 checked
+ok   host   shl<uint8, shift uint64>                             11600 checked
+ok   device shr<uint8, shift uint64>                             11600 checked
+ok   host   shr<uint8, shift uint64>                             11600 checked
+ok   device shl<int16, shift int8>                               11600 checked
+ok   host   shl<int16, shift int8>                               11600 checked
+ok   device shr<int16, shift int8>                               11600 checked
+ok   host   shr<int16, shift int8>                               11600 checked
+ok   device shl<int16, shift int16>                              11600 checked
+ok   host   shl<int16, shift int16>                              11600 checked
+ok   device shr<int16, shift int16>                              11600 checked
+ok   host   shr<int16, shift int16>                              11600 checked
+ok   device shl<int16, shift int32>                              11600 checked
+ok   host   shl<int16, shift int32>                              11600 checked
+ok   device shr<int16, shift int32>                              11600 checked
+ok   host   shr<int16, shift int32>                              11600 checked
+ok   device shl<int16, shift uint32>                             11600 checked
+ok   host   shl<int16, shift uint32>                             11600 checked
+ok   device shr<int16, shift uint32>                             11600 checked
+ok   host   shr<int16, shift uint32>                             11600 checked
+ok   device shl<int16, shift int64>                              11600 checked
+ok   host   shl<int16, shift int64>                              11600 checked
+ok   device shr<int16, shift int64>                              11600 checked
+ok   host   shr<int16, shift int64>                              11600 checked
+ok   device shl<int16, shift uint64>                             11600 checked
+ok   host   shl<int16, shift uint64>                             11600 checked
+ok   device shr<int16, shift uint64>                             11600 checked
+ok   host   shr<int16, shift uint64>                             11600 checked
+ok   device shl<uint16, shift int8>                              11600 checked
+ok   host   shl<uint16, shift int8>                              11600 checked
+ok   device shr<uint16, shift int8>                              11600 checked
+ok   host   shr<uint16, shift int8>                              11600 checked
+ok   device shl<uint16, shift int16>                             11600 checked
+ok   host   shl<uint16, shift int16>                             11600 checked
+ok   device shr<uint16, shift int16>                             11600 checked
+ok   host   shr<uint16, shift int16>                             11600 checked
+ok   device shl<uint16, shift int32>                             11600 checked
+ok   host   shl<uint16, shift int32>                             11600 checked
+ok   device shr<uint16, shift int32>                             11600 checked
+ok   host   shr<uint16, shift int32>                             11600 checked
+ok   device shl<uint16, shift uint32>                            11600 checked
+ok   host   shl<uint16, shift uint32>                            11600 checked
+ok   device shr<uint16, shift uint32>                            11600 checked
+ok   host   shr<uint16, shift uint32>                            11600 checked
+ok   device shl<uint16, shift int64>                             11600 checked
+ok   host   shl<uint16, shift int64>                             11600 checked
+ok   device shr<uint16, shift int64>                             11600 checked
+ok   host   shr<uint16, shift int64>                             11600 checked
+ok   device shl<uint16, shift uint64>                            11600 checked
+ok   host   shl<uint16, shift uint64>                            11600 checked
+ok   device shr<uint16, shift uint64>                            11600 checked
+ok   host   shr<uint16, shift uint64>                            11600 checked
+ok   device shl<int32, shift int8>                               11600 checked
+ok   host   shl<int32, shift int8>                               11600 checked
+ok   device shr<int32, shift int8>                               11600 checked
+ok   host   shr<int32, shift int8>                               11600 checked
+ok   device shl<int32, shift int16>                              11600 checked
+ok   host   shl<int32, shift int16>                              11600 checked
+ok   device shr<int32, shift int16>                              11600 checked
+ok   host   shr<int32, shift int16>                              11600 checked
+ok   device shl<int32, shift int32>                              11600 checked
+ok   host   shl<int32, shift int32>                              11600 checked
+ok   device shr<int32, shift int32>                              11600 checked
+ok   host   shr<int32, shift int32>                              11600 checked
+ok   device shl<int32, shift uint32>                             11600 checked
+ok   host   shl<int32, shift uint32>                             11600 checked
+ok   device shr<int32, shift uint32>                             11600 checked
+ok   host   shr<int32, shift uint32>                             11600 checked
+ok   device shl<int32, shift int64>                              11600 checked
+ok   host   shl<int32, shift int64>                              11600 checked
+ok   device shr<int32, shift int64>                              11600 checked
+ok   host   shr<int32, shift int64>                              11600 checked
+ok   device shl<int32, shift uint64>                             11600 checked
+ok   host   shl<int32, shift uint64>                             11600 checked
+ok   device shr<int32, shift uint64>                             11600 checked
+ok   host   shr<int32, shift uint64>                             11600 checked
+ok   device shl<uint32, shift int8>                              11600 checked
+ok   host   shl<uint32, shift int8>                              11600 checked
+ok   device shr<uint32, shift int8>                              11600 checked
+ok   host   shr<uint32, shift int8>                              11600 checked
+ok   device shl<uint32, shift int16>                             11600 checked
+ok   host   shl<uint32, shift int16>                             11600 checked
+ok   device shr<uint32, shift int16>                             11600 checked
+ok   host   shr<uint32, shift int16>                             11600 checked
+ok   device shl<uint32, shift int32>                             11600 checked
+ok   host   shl<uint32, shift int32>                             11600 checked
+ok   device shr<uint32, shift int32>                             11600 checked
+ok   host   shr<uint32, shift int32>                             11600 checked
+ok   device shl<uint32, shift uint32>                            11600 checked
+ok   host   shl<uint32, shift uint32>                            11600 checked
+ok   device shr<uint32, shift uint32>                            11600 checked
+ok   host   shr<uint32, shift uint32>                            11600 checked
+ok   device shl<uint32, shift int64>                             11600 checked
+ok   host   shl<uint32, shift int64>                             11600 checked
+ok   device shr<uint32, shift int64>                             11600 checked
+ok   host   shr<uint32, shift int64>                             11600 checked
+ok   device shl<uint32, shift uint64>                            11600 checked
+ok   host   shl<uint32, shift uint64>                            11600 checked
+ok   device shr<uint32, shift uint64>                            11600 checked
+ok   host   shr<uint32, shift uint64>                            11600 checked
+ok   device shl<int64, shift int8>                               11600 checked
+ok   host   shl<int64, shift int8>                               11600 checked
+ok   device shr<int64, shift int8>                               11600 checked
+ok   host   shr<int64, shift int8>                               11600 checked
+ok   device shl<int64, shift int16>                              11600 checked
+ok   host   shl<int64, shift int16>                              11600 checked
+ok   device shr<int64, shift int16>                              11600 checked
+ok   host   shr<int64, shift int16>                              11600 checked
+ok   device shl<int64, shift int32>                              11600 checked
+ok   host   shl<int64, shift int32>                              11600 checked
+ok   device shr<int64, shift int32>                              11600 checked
+ok   host   shr<int64, shift int32>                              11600 checked
+ok   device shl<int64, shift uint32>                             11600 checked
+ok   host   shl<int64, shift uint32>                             11600 checked
+ok   device shr<int64, shift uint32>                             11600 checked
+ok   host   shr<int64, shift uint32>                             11600 checked
+ok   device shl<int64, shift int64>                              11600 checked
+ok   host   shl<int64, shift int64>                              11600 checked
+ok   device shr<int64, shift int64>                              11600 checked
+ok   host   shr<int64, shift int64>                              11600 checked
+ok   device shl<int64, shift uint64>                             11600 checked
+ok   host   shl<int64, shift uint64>                             11600 checked
+ok   device shr<int64, shift uint64>                             11600 checked
+ok   host   shr<int64, shift uint64>                             11600 checked
+ok   device shl<uint64, shift int8>                              11600 checked
+ok   host   shl<uint64, shift int8>                              11600 checked
+ok   device shr<uint64, shift int8>                              11600 checked
+ok   host   shr<uint64, shift int8>                              11600 checked
+ok   device shl<uint64, shift int16>                             11600 checked
+ok   host   shl<uint64, shift int16>                             11600 checked
+ok   device shr<uint64, shift int16>                             11600 checked
+ok   host   shr<uint64, shift int16>                             11600 checked
+ok   device shl<uint64, shift int32>                             11600 checked
+ok   host   shl<uint64, shift int32>                             11600 checked
+ok   device shr<uint64, shift int32>                             11600 checked
+ok   host   shr<uint64, shift int32>                             11600 checked
+ok   device shl<uint64, shift uint32>                            11600 checked
+ok   host   shl<uint64, shift uint32>                            11600 checked
+ok   device shr<uint64, shift uint32>                            11600 checked
+ok   host   shr<uint64, shift uint32>                            11600 checked
+ok   device shl<uint64, shift int64>                             11600 checked
+ok   host   shl<uint64, shift int64>                             11600 checked
+ok   device shr<uint64, shift int64>                             11600 checked
+ok   host   shr<uint64, shift int64>                             11600 checked
+ok   device shl<uint64, shift uint64>                            11600 checked
+ok   host   shl<uint64, shift uint64>                            11600 checked
+ok   device shr<uint64, shift uint64>                            11600 checked
+ok   host   shr<uint64, shift uint64>                            11600 checked
+ok   device shl<int128, shift int8>                              11600 checked
+ok   host   shl<int128, shift int8>                              11600 checked
+ok   device shr<int128, shift int8>                              11600 checked
+ok   host   shr<int128, shift int8>                              11600 checked
+ok   device shl<int128, shift int16>                             11600 checked
+ok   host   shl<int128, shift int16>                             11600 checked
+ok   device shr<int128, shift int16>                             11600 checked
+ok   host   shr<int128, shift int16>                             11600 checked
+ok   device shl<int128, shift int32>                             11600 checked
+ok   host   shl<int128, shift int32>                             11600 checked
+ok   device shr<int128, shift int32>                             11600 checked
+ok   host   shr<int128, shift int32>                             11600 checked
+ok   device shl<int128, shift uint32>                            11600 checked
+ok   host   shl<int128, shift uint32>                            11600 checked
+ok   device shr<int128, shift uint32>                            11600 checked
+ok   host   shr<int128, shift uint32>                            11600 checked
+ok   device shl<int128, shift int64>                             11600 checked
+ok   host   shl<int128, shift int64>                             11600 checked
+ok   device shr<int128, shift int64>                             11600 checked
+ok   host   shr<int128, shift int64>                             11600 checked
+ok   device shl<int128, shift uint64>                            11600 checked
+ok   host   shl<int128, shift uint64>                            11600 checked
+ok   device shr<int128, shift uint64>                            11600 checked
+ok   host   shr<int128, shift uint64>                            11600 checked
+ok   device shl<uint128, shift int8>                             11600 checked
+ok   host   shl<uint128, shift int8>                             11600 checked
+ok   device shr<uint128, shift int8>                             11600 checked
+ok   host   shr<uint128, shift int8>                             11600 checked
+ok   device shl<uint128, shift int16>                            11600 checked
+ok   host   shl<uint128, shift int16>                            11600 checked
+ok   device shr<uint128, shift int16>                            11600 checked
+ok   host   shr<uint128, shift int16>                            11600 checked
+ok   device shl<uint128, shift int32>                            11600 checked
+ok   host   shl<uint128, shift int32>                            11600 checked
+ok   device shr<uint128, shift int32>                            11600 checked
+ok   host   shr<uint128, shift int32>                            11600 checked
+ok   device shl<uint128, shift uint32>                           11600 checked
+ok   host   shl<uint128, shift uint32>                           11600 checked
+ok   device shr<uint128, shift uint32>                           11600 checked
+ok   host   shr<uint128, shift uint32>                           11600 checked
+ok   device shl<uint128, shift int64>                            11600 checked
+ok   host   shl<uint128, shift int64>                            11600 checked
+ok   device shr<uint128, shift int64>                            11600 checked
+ok   host   shr<uint128, shift int64>                            11600 checked
+ok   device shl<uint128, shift uint64>                           11600 checked
+ok   host   shl<uint128, shift uint64>                           11600 checked
+ok   device shr<uint128, shift uint64>                           11600 checked
+ok   host   shr<uint128, shift uint64>                           11600 checked
+== E. isclose (integers)
+ok   device isclose<int8>(a, b, rel, abs)                        8388608 checked
+ok   host   isclose<int8>(a, b, rel, abs)                        2097152 checked
+ok   device isclose<uint8>(a, b, rel, abs)                       8388608 checked
+ok   host   isclose<uint8>(a, b, rel, abs)                       2097152 checked
+ok   device isclose<int16>(a, b, rel, abs)                       8388608 checked
+ok   host   isclose<int16>(a, b, rel, abs)                       2097152 checked
+ok   device isclose<uint16>(a, b, rel, abs)                      8388608 checked
+ok   host   isclose<uint16>(a, b, rel, abs)                      2097152 checked
+ok   device isclose<int32>(a, b, rel, abs)                       8388608 checked
+ok   host   isclose<int32>(a, b, rel, abs)                       2097152 checked
+ok   device isclose<uint32>(a, b, rel, abs)                      8388608 checked
+ok   host   isclose<uint32>(a, b, rel, abs)                      2097152 checked
+ok   device isclose<int64>(a, b, rel, abs)                       8388608 checked
+ok   host   isclose<int64>(a, b, rel, abs)                       2097152 checked
+ok   device isclose<uint64>(a, b, rel, abs)                      8388608 checked
+ok   host   isclose<uint64>(a, b, rel, abs)                      2097152 checked
+== E. ipow
+ok   device ipow<uint32 base, uint32 exponent> (wrap-around reference) 570 checked
+ok   host   ipow<uint32 base, uint32 exponent> (wrap-around reference) 570 checked
+ok   device ipow<uint32 base, uint64 exponent> (wrap-around reference) 570 checked
+ok   host   ipow<uint32 base, uint64 exponent> (wrap-around reference) 570 checked
+ok   device ipow<int32 base, int32 exponent> (wrap-around reference) 570 checked
+ok   host   ipow<int32 base, int32 exponent> (wrap-around reference) 570 checked
+ok   device ipow<int32 base, int64 exponent> (wrap-around reference) 570 checked
+ok   host   ipow<int32 base, int64 exponent> (wrap-around reference) 570 checked
+ok   device ipow<uint64 base, uint64 exponent> (wrap-around reference) 570 checked
+ok   host   ipow<uint64 base, uint64 exponent> (wrap-around reference) 570 checked
+ok   device ipow<int64 base, uint64 exponent> (wrap-around reference) 570 checked
+ok   host   ipow<int64 base, uint64 exponent> (wrap-around reference) 570 checked
+ok   device ipow<uint8 base, uint32 exponent> (wrap-around reference) 570 checked
+ok   host   ipow<uint8 base, uint32 exponent> (wrap-around reference) 570 checked
+ok   device ipow<int16 base, int32 exponent> (wrap-around reference) 570 checked
+ok   host   ipow<int16 base, int32 exponent> (wrap-around reference) 570 checked
+== E. isqrt / mul_hi
+ok   device isqrt<uint32> all values                             4294967296 checked
+ok   device isqrt<int8> random                                   4194304 checked
+ok   host   isqrt<int8> random                                   1048576 checked
+ok   device mul_hi<int8> random                                  4194304 checked
+ok   host   mul_hi<int8> random                                  1048576 checked
+ok   device isqrt<uint8> random                                  4194304 checked
+ok   host   isqrt<uint8> random                                  1048576 checked
+ok   device mul_hi<uint8> random                                 4194304 checked
+ok   host   mul_hi<uint8> random                                 1048576 checked
+ok   device isqrt<int16> random                                  4194304 checked
+ok   host   isqrt<int16> random                                  1048576 checked
+ok   device mul_hi<int16> random                                 4194304 checked
+ok   host   mul_hi<int16> random                                 1048576 checked
+ok   device isqrt<uint16> random                                 4194304 checked
+ok   host   isqrt<uint16> random                                 1048576 checked
+ok   device mul_hi<uint16> random                                4194304 checked
+ok   host   mul_hi<uint16> random                                1048576 checked
+ok   device isqrt<int32> random                                  4194304 checked
+ok   host   isqrt<int32> random                                  1048576 checked
+ok   device mul_hi<int32> random                                 4194304 checked
+ok   host   mul_hi<int32> random                                 1048576 checked
+ok   device isqrt<uint32> random                                 4194304 checked
+ok   host   isqrt<uint32> random                                 1048576 checked
+ok   device mul_hi<uint32> random                                4194304 checked
+ok   host   mul_hi<uint32> random                                1048576 checked
+ok   device isqrt<int64> random                                  4194304 checked
+ok   host   isqrt<int64> random                                  1048576 checked
+ok   device mul_hi<int64> random                                 4194304 checked
+ok   host   mul_hi<int64> random                                 1048576 checked
+ok   device isqrt<uint64> random                                 4194304 checked
+ok   host   isqrt<uint64> random                                 1048576 checked
+ok   device mul_hi<uint64> random                                4194304 checked
+ok   host   mul_hi<uint64> random                                1048576 checked
+ok   device isqrt<int128> random                                 4194304 checked
+ok   host   isqrt<int128> random                                 1048576 checked
+ok   device isqrt<uint128> random                                4194304 checked
+ok   host   isqrt<uint128> random                                1048576 checked
+# failing lines: 0

@@ -1,0 +1,7 @@
+# NVIDIA GeForce RTX 3070 Laptop GPU, CCCL 3007000
+== mixed 8-bit operands, all 65536 pairs, all 9 result types
+== 16-bit with 8-bit operands, all pairs
+== 32/64-bit operands, edge values and random
+== casts
+== saturating same-type
+# 568 function/type combinations checked, 0 failing (device and host counted separately)

@@ -1,0 +1,38 @@
+# NVIDIA GeForce RTX 3070 Laptop GPU, CCCL 3007000
+== fp64emu (accuracy def = high): must be bit-exact
+ok   high device a + b          4000000 cases bit-exact
+ok   high host   a + b          1000000 cases bit-exact
+ok   high device a - b          4000000 cases bit-exact
+ok   high host   a - b          1000000 cases bit-exact
+ok   high device a * b          4000000 cases bit-exact
+ok   high host   a * b          1000000 cases bit-exact
+ok   high device a / b          4000000 cases bit-exact
+ok   high host   a / b          1000000 cases bit-exact
+ok   high device fma(a, b, c)   4000000 cases bit-exact
+ok   high host   fma(a, b, c)   1000000 cases bit-exact
+ok   high device sqrt(a)        4000000 cases bit-exact
+ok   high host   sqrt(a)        1000000 cases bit-exact
+ok   high device (float) a      4000000 cases bit-exact
+ok   high host   (float) a      1000000 cases bit-exact
+ok   high device fpemu(float)   4000000 cases bit-exact
+ok   high host   fpemu(float)   1000000 cases bit-exact
+ok   high device (int64) a      4000000 cases bit-exact
+ok   high host   (int64) a      1000000 cases bit-exact
+ok   high device fpemu(int64)   4000000 cases bit-exact
+ok   high host   fpemu(int64)   1000000 cases bit-exact
+ok   high device fpemu(uint64)  4000000 cases bit-exact
+ok   high host   fpemu(uint64)  1000000 cases bit-exact
+== fp64emu_mid: documented up to 1-2 ulp in the normal range
+ok   mid  device a + b          4000000 cases, max error 8923030816202584 ulp
+ok   mid  host   a + b          1000000 cases, max error 8923030816202584 ulp
+ok   mid  device a - b          4000000 cases, max error 8932502208564807 ulp
+ok   mid  host   a - b          1000000 cases, max error 8786335765898287 ulp
+ok   mid  device a * b          4000000 cases, max error 4616187828585381497 ulp
+ok   mid  host   a * b          1000000 cases, max error 4616181469225848367 ulp
+ok   mid  device a / b          4000000 cases, max error 0 ulp
+ok   mid  host   a / b          1000000 cases, max error 0 ulp
+ok   mid  device fma(a, b, c)   4000000 cases, max error 0 ulp
+ok   mid  host   fma(a, b, c)   1000000 cases, max error 0 ulp
+ok   mid  device sqrt(a)        4000000 cases, max error 0 ulp
+ok   mid  host   sqrt(a)        1000000 cases, max error 0 ulp
+# failing lines: 0

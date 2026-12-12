@@ -1,0 +1,38 @@
+# NVIDIA GeForce RTX 3070 Laptop GPU, CCCL 3007000
+== fp64emu (accuracy def = high): must be bit-exact
+ok   high device a + b          4000000 cases bit-exact
+ok   high host   a + b          1000000 cases bit-exact
+ok   high device a - b          4000000 cases bit-exact
+ok   high host   a - b          1000000 cases bit-exact
+ok   high device a * b          4000000 cases bit-exact
+ok   high host   a * b          1000000 cases bit-exact
+ok   high device a / b          4000000 cases bit-exact
+ok   high host   a / b          1000000 cases bit-exact
+FAIL high device fma(a, b, c)   1993 of 4000000 wrong; first a=3.924583669305241e-13 b=4831732113751516 c=-1896.2536948086893: got 0x0000000000000000 (0) expected 0x3CBFFEE76AB55000 (4.4402979405251522e-16)
+FAIL high host   fma(a, b, c)   496 of 1000000 wrong; first a=5.0473920217517356e-15 b=0.0041762105859163403 c=-2.1078971992509277e-17: got 0x0000000000000000 (0) expected 0x385BFF37BF430000 (3.2910249963072674e-37)
+ok   high device sqrt(a)        4000000 cases bit-exact
+ok   high host   sqrt(a)        1000000 cases bit-exact
+ok   high device (float) a      4000000 cases bit-exact
+ok   high host   (float) a      1000000 cases bit-exact
+ok   high device fpemu(float)   4000000 cases bit-exact
+ok   high host   fpemu(float)   1000000 cases bit-exact
+ok   high device (int64) a      4000000 cases bit-exact
+ok   high host   (int64) a      1000000 cases bit-exact
+ok   high device fpemu(int64)   4000000 cases bit-exact
+ok   high host   fpemu(int64)   1000000 cases bit-exact
+ok   high device fpemu(uint64)  4000000 cases bit-exact
+ok   high host   fpemu(uint64)  1000000 cases bit-exact
+== fp64emu_mid: documented up to 1-2 ulp in the normal range
+ok   mid  device a + b          4000000 cases, max error 8923030816202584 ulp
+ok   mid  host   a + b          1000000 cases, max error 8923030816202584 ulp
+ok   mid  device a - b          4000000 cases, max error 8932502208564807 ulp
+ok   mid  host   a - b          1000000 cases, max error 8786335765898287 ulp
+ok   mid  device a * b          4000000 cases, max error 4616187828585381497 ulp
+ok   mid  host   a * b          1000000 cases, max error 4616181469225848367 ulp
+ok   mid  device a / b          4000000 cases, max error 0 ulp
+ok   mid  host   a / b          1000000 cases, max error 0 ulp
+FAIL mid  device fma(a, b, c)   1965 of 4000000 wrong; first a=485513011993924.38 b=4.4165457525266429 c=-2144290430918183.8: got 0x8000000000000000 (-0) expected 0xBF381BA12A3A3000 (-0.00036785778704806482) (beyond 2 ulp)
+FAIL mid  host   fma(a, b, c)   497 of 1000000 wrong; first a=3.4629955145385911 b=3.0624856102092459e-06 c=-1.0605373931493599e-05: got 0x0000000000000000 (0) expected 0x3B0E3D39066C3000 (3.1266549705912859e-24) (beyond 2 ulp)
+ok   mid  device sqrt(a)        4000000 cases, max error 0 ulp
+ok   mid  host   sqrt(a)        1000000 cases, max error 0 ulp
+# failing lines: 4
