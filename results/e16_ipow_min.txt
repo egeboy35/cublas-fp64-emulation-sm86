@@ -1,0 +1,76 @@
+== CUDA 13.5 (bundled CCCL)
+host   ipow(2u, 31u)          = 0 (expected 2147483648)
+host   ipow(0x80000000u, 1u)  = 0 (expected 2147483648)
+host   ipow(-2, 31)           = 0 (expected -2147483648)
+host   ipow(uint8_t{2}, 7)    = 0 (expected 128)
+host   ipow(2ull, 63ull)      = 0 (expected 9223372036854775808)
+host   ipow(2u, 30u)          = 1073741824 (expected 1073741824)
+device 0 0 0 0 0 1073741824
+== CUDA 13.3 (bundled CCCL)
+host   ipow(2u, 31u)          = 0 (expected 2147483648)
+host   ipow(0x80000000u, 1u)  = 0 (expected 2147483648)
+host   ipow(-2, 31)           = 0 (expected -2147483648)
+host   ipow(uint8_t{2}, 7)    = 0 (expected 128)
+host   ipow(2ull, 63ull)      = 0 (expected 9223372036854775808)
+host   ipow(2u, 30u)          = 1073741824 (expected 1073741824)
+device 0 0 0 0 0 1073741824
+== CCCL main 4733e10
+host   ipow(2u, 31u)          = 2147483648 (expected 2147483648)
+host   ipow(0x80000000u, 1u)  = 2147483648 (expected 2147483648)
+host   ipow(-2, 31)           = -2147483648 (expected -2147483648)
+host   ipow(uint8_t{2}, 7)    = 128 (expected 128)
+host   ipow(2ull, 63ull)      = 9223372036854775808 (expected 9223372036854775808)
+host   ipow(2u, 30u)          = 1073741824 (expected 1073741824)
+device 2147483648 2147483648 -2147483648 128 9223372036854775808 1073741824
+== ipow.h main vs 3.5.0
+5a6,10
+>   // Bound the exponent before narrowing or multiplying it.
+>   if (::cuda::std::cmp_greater(__e, ::cuda::std::numeric_limits<_Tp>::digits))
+>   {
+>     return _Tp{0};
+>   }
+8c13
+<   return (__shift >= __lz) ? _Tp{0} : (_Tp{__b} << __shift);
+---
+>   return (__shift > __lz) ? _Tp{0} : (_Tp{__b} << __shift);
+21,22c26,29
+<   auto __x = __b;
+<   auto __y = _Tp{1};
+---
+>   // Keep multiplication unsigned even when _Tp is subject to integral promotion.
+>   using _Up = ::cuda::std::common_type_t<_Tp, unsigned>;
+>   auto __x  = static_cast<_Up>(__b);
+>   auto __y  = _Up{1};
+34c41
+<   return __x * __y;
+---
+>   return static_cast<_Tp>(__x * __y);
+51c58
+<   if (__e == _Ep{0} || __b == _Tp{1})
+---
+>   if (__e == _Ep{0})
+55c62
+<   else if (::cuda::std::cmp_less(__e, _Ep{0}) || __b == _Tp{0})
+---
+>   if (::cuda::std::cmp_less(__e, _Ep{0}) || __b == _Tp{0})
+57c64,69
+<     return _Tp{0};
+---
+>     return (__b == _Tp{1}) ? _Tp{1} : _Tp{0};
+>   }
+>   const auto __abs = ::cuda::uabs(__b);
+>   if (__abs == 1)
+>   {
+>     return (__e % 2 == 0) ? _Tp{1} : __b;
+59c71
+<   auto __res = ::cuda::__cccl_ipow_impl(::cuda::uabs(__b), ::cuda::std::__to_unsigned_like(__e));
+---
+>   auto __res = ::cuda::__cccl_ipow_impl(__abs, ::cuda::std::__to_unsigned_like(__e));
+64c76
+<       __res = cuda::neg(__res);
+---
+>       __res = ::cuda::neg(__res);
+== ipow.h in 13.3
+43:  const auto __shift = static_cast<int>(__e - 1) * ::cuda::ilog2(__b);
+44:  const auto __lz    = ::cuda::std::countl_zero(__b);
+45:  return (__shift >= __lz) ? _Tp{0} : (_Tp{__b} << __shift);

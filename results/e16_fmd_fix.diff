@@ -1,0 +1,4 @@
+124c124
+<     using __ucommon_t      = ::cuda::std::make_unsigned_t<__common_t>;
+---
+>     using __ucommon_t      = ::cuda::std::make_unsigned_t<_Tp>;

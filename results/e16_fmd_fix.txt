@@ -1,0 +1,57 @@
+124c124
+<     using __ucommon_t      = ::cuda::std::make_unsigned_t<__common_t>;
+---
+>     using __ucommon_t      = ::cuda::std::make_unsigned_t<_Tp>;
+host   uint8 200 / fast_mod_div<uint16>(3) = 66, % = 2   (expected 66, 2)
+host   uint8 200 / fast_mod_div<uint16>(7) = 28, % = 4   (expected 28, 4)
+host   int8  100 / fast_mod_div<int16>(10) = 10, % = 0   (expected 10, 0)
+host   uint16 200 / fast_mod_div<uint16>(3) = 66             (expected 66, same types work)
+host   uint8 200 / fast_mod_div<uint8>(3) = 66              (expected 66, same types work)
+device uint8 200 / fast_mod_div<uint16>(3) = 66, % = 2   (expected 66, 2)
+# NVIDIA GeForce RTX 3070 Laptop GPU, CCCL 3007000
+== A. fast_mod_div: same-type, all divisors x all dividends
+ok   device fast_mod_div<uint8>, dividend uint8                  65280 checked
+ok   host   fast_mod_div<uint8>, dividend uint8                  65280 checked
+ok   device fast_mod_div<int8>, dividend int8                    16256 checked
+ok   host   fast_mod_div<int8>, dividend int8                    16256 checked
+ok   device fast_mod_div<uint16>, dividend uint16                4294901760 checked
+ok   host   fast_mod_div<uint16>, dividend uint16                27131904 checked
+ok   device fast_mod_div<int16>, dividend int16                  1073709056 checked
+ok   host   fast_mod_div<int16>, dividend int16                  13500416 checked
+== A. fast_mod_div: dividend type narrower than divisor type
+ok   device fast_mod_div<uint16>, dividend uint8                 16776960 checked
+ok   host   fast_mod_div<uint16>, dividend uint8                 16776960 checked
+ok   device fast_mod_div<int16>, dividend int8                   4194176 checked
+ok   host   fast_mod_div<int16>, dividend int8                   4194176 checked
+ok   device fast_mod_div<int16>, dividend uint8                  8388352 checked
+ok   host   fast_mod_div<int16>, dividend uint8                  8388352 checked
+ok   device fast_mod_div<uint16>, dividend int8                  8388480 checked
+ok   host   fast_mod_div<uint16>, dividend int8                  8388480 checked
+ok   device fast_mod_div<uint8>, dividend int8                   32640 checked
+ok   host   fast_mod_div<uint8>, dividend int8                   32640 checked
+ok   device fast_mod_div<uint32>, dividend uint16 (d<=65536)     4294967296 checked
+ok   host   fast_mod_div<uint32>, dividend uint16 (d<=65536)     27131904 checked
+ok   device fast_mod_div<int32>, dividend int16 (d<=65536)       2147483648 checked
+ok   host   fast_mod_div<int32>, dividend int16 (d<=65536)       13565952 checked
+ok   device fast_mod_div<uint32>, dividend uint8 (d<=65536)      16777216 checked
+ok   host   fast_mod_div<uint32>, dividend uint8 (d<=65536)      16777216 checked
+== A. fast_mod_div: 32-bit, every dividend for ~80 divisors
+ok   device fast_mod_div<uint32>, dividend uint32                377957122048 checked
+ok   device fast_mod_div<int32>, dividend int32                  178241142784 checked
+ok   device fast_mod_div<uint32>, dividend int32                 188978561024 checked
+== A. fast_mod_div: random pairs
+ok   device fast_mod_div<uint32>, dividend uint32                67108864 checked
+ok   host   fast_mod_div<uint32>, dividend uint32                1048576 checked
+ok   device fast_mod_div<uint64>, dividend uint64                67108864 checked
+ok   host   fast_mod_div<uint64>, dividend uint64                1048576 checked
+ok   device fast_mod_div<int64>, dividend int64                  67108864 checked
+ok   host   fast_mod_div<int64>, dividend int64                  1048576 checked
+ok   device fast_mod_div<uint64>, dividend uint32                67108864 checked
+ok   host   fast_mod_div<uint64>, dividend uint32                1048576 checked
+ok   device fast_mod_div<int64>, dividend int32                  67108864 checked
+ok   host   fast_mod_div<int64>, dividend int32                  1048576 checked
+ok   device fast_mod_div<uint64>, dividend int64                 67108864 checked
+ok   host   fast_mod_div<uint64>, dividend int64                 1048576 checked
+ok   device fast_mod_div<int64>, dividend uint32                 67108864 checked
+ok   host   fast_mod_div<int64>, dividend uint32                 1048576 checked
+# failing lines: 0
