@@ -1,0 +1,52 @@
+== CCCL main
+ok   __dadd_rn   6000000 cases bit-exact against the native intrinsic
+ok   __dadd_rz   6000000 cases bit-exact against the native intrinsic
+ok   __dadd_ru   6000000 cases bit-exact against the native intrinsic
+ok   __dadd_rd   6000000 cases bit-exact against the native intrinsic
+ok   __dsub_rn   6000000 cases bit-exact against the native intrinsic
+ok   __dsub_rz   6000000 cases bit-exact against the native intrinsic
+ok   __dsub_ru   6000000 cases bit-exact against the native intrinsic
+ok   __dsub_rd   6000000 cases bit-exact against the native intrinsic
+ok   __dmul_rn   6000000 cases bit-exact against the native intrinsic
+ok   __dmul_rz   6000000 cases bit-exact against the native intrinsic
+ok   __dmul_ru   6000000 cases bit-exact against the native intrinsic
+ok   __dmul_rd   6000000 cases bit-exact against the native intrinsic
+ok   __ddiv_rn   6000000 cases bit-exact against the native intrinsic
+ok   __ddiv_rz   6000000 cases bit-exact against the native intrinsic
+ok   __ddiv_ru   6000000 cases bit-exact against the native intrinsic
+ok   __ddiv_rd   6000000 cases bit-exact against the native intrinsic
+ok   __dsqrt_rn  6000000 cases bit-exact against the native intrinsic
+ok   __dsqrt_rz  6000000 cases bit-exact against the native intrinsic
+ok   __dsqrt_ru  6000000 cases bit-exact against the native intrinsic
+ok   __dsqrt_rd  6000000 cases bit-exact against the native intrinsic
+FAIL __fma_rn    2388 of 6000000 wrong; first a=139.78467460431108 b=8.1271058433651099e-10 c=-1.136044845789587e-07: got -0 (0x8000000000000000) expected -1.5492657856764213e-26 (0xBA932DD1BAE15000)
+FAIL __fma_rz    2388 of 6000000 wrong; first a=139.78467460431108 b=8.1271058433651099e-10 c=-1.136044845789587e-07: got -0 (0x8000000000000000) expected -1.5492657856764213e-26 (0xBA932DD1BAE15000)
+FAIL __fma_ru    2388 of 6000000 wrong; first a=139.78467460431108 b=8.1271058433651099e-10 c=-1.136044845789587e-07: got -0 (0x8000000000000000) expected -1.5492657856764213e-26 (0xBA932DD1BAE15000)
+FAIL __fma_rd    2388 of 6000000 wrong; first a=139.78467460431108 b=8.1271058433651099e-10 c=-1.136044845789587e-07: got -5.9604644775390638e-08 (0xBE70000000000001) expected -1.5492657856764213e-26 (0xBA932DD1BAE15000)
+# failing: 4 of 24
+== CCCL fix
+ok   __dadd_rn   6000000 cases bit-exact against the native intrinsic
+ok   __dadd_rz   6000000 cases bit-exact against the native intrinsic
+ok   __dadd_ru   6000000 cases bit-exact against the native intrinsic
+ok   __dadd_rd   6000000 cases bit-exact against the native intrinsic
+ok   __dsub_rn   6000000 cases bit-exact against the native intrinsic
+ok   __dsub_rz   6000000 cases bit-exact against the native intrinsic
+ok   __dsub_ru   6000000 cases bit-exact against the native intrinsic
+ok   __dsub_rd   6000000 cases bit-exact against the native intrinsic
+ok   __dmul_rn   6000000 cases bit-exact against the native intrinsic
+ok   __dmul_rz   6000000 cases bit-exact against the native intrinsic
+ok   __dmul_ru   6000000 cases bit-exact against the native intrinsic
+ok   __dmul_rd   6000000 cases bit-exact against the native intrinsic
+ok   __ddiv_rn   6000000 cases bit-exact against the native intrinsic
+ok   __ddiv_rz   6000000 cases bit-exact against the native intrinsic
+ok   __ddiv_ru   6000000 cases bit-exact against the native intrinsic
+ok   __ddiv_rd   6000000 cases bit-exact against the native intrinsic
+ok   __dsqrt_rn  6000000 cases bit-exact against the native intrinsic
+ok   __dsqrt_rz  6000000 cases bit-exact against the native intrinsic
+ok   __dsqrt_ru  6000000 cases bit-exact against the native intrinsic
+ok   __dsqrt_rd  6000000 cases bit-exact against the native intrinsic
+ok   __fma_rn    6000000 cases bit-exact against the native intrinsic
+ok   __fma_rz    6000000 cases bit-exact against the native intrinsic
+ok   __fma_ru    6000000 cases bit-exact against the native intrinsic
+ok   __fma_rd    6000000 cases bit-exact against the native intrinsic
+# failing: 0 of 24
