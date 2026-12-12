@@ -1,0 +1,21 @@
+== device, non-CAS steps
+int8   std::atomic      step2:n/a(0,0) step3:n/a(0,0) step4:n/a(0,0) step0:ok(-128,0) raw=0x00000080
+int8   cuda::atomic     step2:ok(-128,5) step3:ok(-128,-128) step4:ok(127,127) step0:ok(-128,0) raw=0x00000080
+int8   std::atomic_ref  step2:n/a(0,0) step3:n/a(0,0) step4:n/a(0,0) step0:ok(-128,0) raw=0x00000000
+int8   cuda::atomic_ref step2:ok(-128,5) step3:ok(-128,-128) step4:ok(127,127) step0:ok(-128,0) raw=0x00000000
+uint8  std::atomic      step2:n/a(0,0) step3:n/a(0,0) step4:n/a(0,0) step0:ok(0,0) raw=0x00000100
+uint8  cuda::atomic     step2:ok(0,5) step3:ok(0,0) step4:ok(255,255) step0:ok(0,0) raw=0x00000100
+uint8  std::atomic_ref  step2:n/a(0,0) step3:n/a(0,0) step4:n/a(0,0) step0:ok(0,0) raw=0x00000000
+uint8  cuda::atomic_ref step2:ok(0,5) step3:ok(0,0) step4:ok(255,255) step0:ok(0,0) raw=0x00000000
+int16  std::atomic      step2:n/a(0,0) step3:n/a(0,0) step4:n/a(0,0) step0:ok(-32768,0) raw=0x00008000
+int16  cuda::atomic     step2:ok(-32768,5) step3:ok(-32768,-32768) step4:ok(32767,32767) step0:ok(-32768,0) raw=0x00008000
+int16  std::atomic_ref  step2:n/a(0,0) step3:n/a(0,0) step4:n/a(0,0) step0:ok(-32768,0) raw=0x00000000
+int16  cuda::atomic_ref step2:ok(-32768,5) step3:ok(-32768,-32768) step4:ok(32767,32767) step0:ok(-32768,0) raw=0x00000000
+uint16 std::atomic      step2:n/a(0,0) step3:n/a(0,0) step4:n/a(0,0) step0:ok(0,0) raw=0x00010000
+uint16 cuda::atomic     step2:ok(0,5) step3:ok(0,0) step4:ok(65535,65535) step0:ok(0,0) raw=0x00010000
+uint16 std::atomic_ref  step2:n/a(0,0) step3:n/a(0,0) step4:n/a(0,0) step0:ok(0,0) raw=0x00000000
+uint16 cuda::atomic_ref step2:ok(0,5) step3:ok(0,0) step4:ok(65535,65535) step0:ok(0,0) raw=0x00000000
+char   std::atomic      step2:n/a(0,0) step3:n/a(0,0) step4:n/a(0,0) step0:ok(-128,0) raw=0x00000080
+char   cuda::atomic     step2:ok(-128,5) step3:ok(-128,-128) step4:ok(127,127) step0:ok(-128,0) raw=0x00000080
+char   std::atomic_ref  step2:n/a(0,0) step3:n/a(0,0) step4:n/a(0,0) step0:ok(-128,0) raw=0x00000000
+char   cuda::atomic_ref step2:ok(-128,5) step3:ok(-128,-128) step4:ok(127,127) step0:ok(-128,0) raw=0x00000000

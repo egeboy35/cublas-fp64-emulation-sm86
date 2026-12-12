@@ -1,0 +1,50 @@
+int8   std::atomic      strong CAS after 127+1     HANG (killed after 5 s)
+int8   std::atomic      weak CAS x2 after 127+1    WRONG out=-128,0 raw_storage_after_max+1=0x00000080 sizeof=4
+int8   std::atomic      strong CAS after 100+100   HANG (killed after 5 s)
+int8   cuda::atomic     strong CAS after 127+1     HANG (killed after 5 s)
+int8   cuda::atomic     fetch_max after 127+1      WRONG out=-128,-128 raw_storage_after_max+1=0x00000080 sizeof=4
+int8   cuda::atomic     fetch_min after 127+1      WRONG out=-128,5 raw_storage_after_max+1=0x00000080 sizeof=4
+int8   cuda::atomic     fetch_max after -128-1     WRONG out=127,5 raw_storage_after_max+1=0x00000080 sizeof=4
+int8   cuda::atomic     weak CAS x2 after 127+1    WRONG out=-128,0 raw_storage_after_max+1=0x00000080 sizeof=4
+int8   cuda::atomic     strong CAS after 100+100   HANG (killed after 5 s)
+uint8  cuda::atomic     fetch_max after 127+1      WRONG out=0,0 raw_storage_after_max+1=0x00000100 sizeof=4
+uint8  cuda::atomic     fetch_min after 127+1      WRONG out=0,5 raw_storage_after_max+1=0x00000100 sizeof=4
+int16  std::atomic      strong CAS after 127+1     HANG (killed after 5 s)
+int16  std::atomic      weak CAS x2 after 127+1    WRONG out=-32768,0 raw_storage_after_max+1=0x00008000 sizeof=4
+int16  cuda::atomic     strong CAS after 127+1     HANG (killed after 5 s)
+int16  cuda::atomic     fetch_max after 127+1      WRONG out=-32768,-32768 raw_storage_after_max+1=0x00008000 sizeof=4
+int16  cuda::atomic     fetch_min after 127+1      WRONG out=-32768,5 raw_storage_after_max+1=0x00008000 sizeof=4
+int16  cuda::atomic     fetch_max after -128-1     WRONG out=32767,5 raw_storage_after_max+1=0x00008000 sizeof=4
+int16  cuda::atomic     weak CAS x2 after 127+1    WRONG out=-32768,0 raw_storage_after_max+1=0x00008000 sizeof=4
+uint16 cuda::atomic     fetch_max after 127+1      WRONG out=0,0 raw_storage_after_max+1=0x00010000 sizeof=4
+uint16 cuda::atomic     fetch_min after 127+1      WRONG out=0,5 raw_storage_after_max+1=0x00010000 sizeof=4
+char   std::atomic      strong CAS after 127+1     HANG (killed after 5 s)
+char   std::atomic      weak CAS x2 after 127+1    WRONG out=-128,0 raw_storage_after_max+1=0x00000080 sizeof=4
+char   std::atomic      strong CAS after 100+100   HANG (killed after 5 s)
+char   cuda::atomic     strong CAS after 127+1     HANG (killed after 5 s)
+char   cuda::atomic     fetch_max after 127+1      WRONG out=-128,-128 raw_storage_after_max+1=0x00000080 sizeof=4
+char   cuda::atomic     fetch_min after 127+1      WRONG out=-128,5 raw_storage_after_max+1=0x00000080 sizeof=4
+char   cuda::atomic     fetch_max after -128-1     WRONG out=127,5 raw_storage_after_max+1=0x00000080 sizeof=4
+char   cuda::atomic     weak CAS x2 after 127+1    WRONG out=-128,0 raw_storage_after_max+1=0x00000080 sizeof=4
+char   cuda::atomic     strong CAS after 100+100   HANG (killed after 5 s)
+== device, non-CAS steps
+int8   std::atomic      step2:n/a(0,0) step3:n/a(0,0) step4:n/a(0,0) step0:ok(-128,0) raw=0x00000080
+int8   cuda::atomic     step2:WRONG(-128,-128) step3:WRONG(-128,5) step4:WRONG(127,5) step0:ok(-128,0) raw=0x00000080
+int8   std::atomic_ref  step2:n/a(0,0) step3:n/a(0,0) step4:n/a(0,0) step0:ok(-128,0) raw=0x00000000
+int8   cuda::atomic_ref step2:ok(-128,5) step3:ok(-128,-128) step4:ok(127,127) step0:ok(-128,0) raw=0x00000000
+uint8  std::atomic      step2:n/a(0,0) step3:n/a(0,0) step4:n/a(0,0) step0:ok(0,0) raw=0x00000100
+uint8  cuda::atomic     step2:WRONG(0,0) step3:WRONG(0,5) step4:ok(255,255) step0:ok(0,0) raw=0x00000100
+uint8  std::atomic_ref  step2:n/a(0,0) step3:n/a(0,0) step4:n/a(0,0) step0:ok(0,0) raw=0x00000000
+uint8  cuda::atomic_ref step2:ok(0,5) step3:ok(0,0) step4:ok(255,255) step0:ok(0,0) raw=0x00000000
+int16  std::atomic      step2:n/a(0,0) step3:n/a(0,0) step4:n/a(0,0) step0:ok(-32768,0) raw=0x00008000
+int16  cuda::atomic     step2:WRONG(-32768,-32768) step3:WRONG(-32768,5) step4:WRONG(32767,5) step0:ok(-32768,0) raw=0x00008000
+int16  std::atomic_ref  step2:n/a(0,0) step3:n/a(0,0) step4:n/a(0,0) step0:ok(-32768,0) raw=0x00000000
+int16  cuda::atomic_ref step2:ok(-32768,5) step3:ok(-32768,-32768) step4:ok(32767,32767) step0:ok(-32768,0) raw=0x00000000
+uint16 std::atomic      step2:n/a(0,0) step3:n/a(0,0) step4:n/a(0,0) step0:ok(0,0) raw=0x00010000
+uint16 cuda::atomic     step2:WRONG(0,0) step3:WRONG(0,5) step4:ok(65535,65535) step0:ok(0,0) raw=0x00010000
+uint16 std::atomic_ref  step2:n/a(0,0) step3:n/a(0,0) step4:n/a(0,0) step0:ok(0,0) raw=0x00000000
+uint16 cuda::atomic_ref step2:ok(0,5) step3:ok(0,0) step4:ok(65535,65535) step0:ok(0,0) raw=0x00000000
+char   std::atomic      step2:n/a(0,0) step3:n/a(0,0) step4:n/a(0,0) step0:ok(-128,0) raw=0x00000080
+char   cuda::atomic     step2:WRONG(-128,-128) step3:WRONG(-128,5) step4:WRONG(127,5) step0:ok(-128,0) raw=0x00000080
+char   std::atomic_ref  step2:n/a(0,0) step3:n/a(0,0) step4:n/a(0,0) step0:ok(-128,0) raw=0x00000000
+char   cuda::atomic_ref step2:ok(-128,5) step3:ok(-128,-128) step4:ok(127,127) step0:ok(-128,0) raw=0x00000000

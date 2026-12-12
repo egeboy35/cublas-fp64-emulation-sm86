@@ -1,0 +1,64 @@
+u8   cub Transform 1-in   runs=9994 fails=0
+u8   cub Transform 2-in   runs=9994 fails=0
+u8   cub Transform 2-out  runs=9994 fails=0
+u8   cub TransformIf      runs=9994 fails=0
+u8   cub Fill             runs=9994 fails=0
+u8   cub Generate         runs=9994 fails=0
+u8   thrust::copy         runs=9994 fails=0
+u8   thrust::transform    runs=9994 fails=0
+u16  cub Transform 1-in   runs=9984 fails=0
+u16  cub Transform 2-in   runs=9984 fails=0
+u16  cub Transform 2-out  runs=9984 fails=0
+u16  cub TransformIf      runs=9984 fails=0
+u16  cub Fill             runs=9984 fails=0
+u16  cub Generate         runs=9984 fails=0
+u16  thrust::copy         runs=9984 fails=0
+u16  thrust::transform    runs=9984 fails=0
+u32  cub Transform 1-in   runs=9984 fails=0
+u32  cub Transform 2-in   runs=9984 fails=0
+u32  cub Transform 2-out  runs=9984 fails=0
+u32  cub TransformIf      runs=9984 fails=0
+u32  cub Fill             runs=9984 fails=0
+u32  cub Generate         runs=9984 fails=0
+u32  thrust::copy         runs=9984 fails=0
+u32  thrust::transform    runs=9984 fails=0
+u64  cub Transform 1-in   runs=9984 fails=0
+u64  cub Transform 2-in   runs=9984 fails=0
+u64  cub Transform 2-out  runs=9984 fails=0
+u64  cub TransformIf      runs=9984 fails=0
+u64  cub Fill             runs=9984 fails=0
+u64  cub Generate         runs=9984 fails=0
+u64  thrust::copy         runs=9984 fails=0
+u64  thrust::transform    runs=9984 fails=0
+B3   cub Transform 1-in   runs=9984 fails=0
+B3   cub Transform 2-in   runs=9984 fails=0
+B3   cub Transform 2-out  runs=9984 fails=0
+B3   cub TransformIf      runs=9984 fails=0
+B3   cub Fill             runs=9984 fails=0
+B3   cub Generate         runs=9984 fails=0
+B3   thrust::copy         runs=9984 fails=0
+B3   thrust::transform    runs=9984 fails=0
+B6   cub Transform 1-in   runs=9984 fails=0
+B6   cub Transform 2-in   runs=9984 fails=0
+B6   cub Transform 2-out  runs=9984 fails=0
+B6   cub TransformIf      runs=9984 fails=0
+B6   cub Fill             runs=9984 fails=0
+B6   cub Generate         runs=9984 fails=0
+B6   thrust::copy         runs=9984 fails=0
+B6   thrust::transform    runs=9984 fails=0
+B12  cub Transform 1-in   runs=9994 fails=0
+B12  cub Transform 2-in   runs=9994 fails=0
+B12  cub Transform 2-out  runs=9994 fails=0
+B12  cub TransformIf      runs=9994 fails=0
+B12  cub Fill             runs=9994 fails=0
+B12  cub Generate         runs=9994 fails=0
+B12  thrust::copy         runs=9994 fails=0
+B12  thrust::transform    runs=9994 fails=0
+B16  cub Transform 1-in   runs=9984 fails=0
+B16  cub Transform 2-in   runs=9984 fails=0
+B16  cub Transform 2-out  runs=9984 fails=0
+B16  cub TransformIf      runs=9984 fails=0
+B16  cub Fill             runs=9984 fails=0
+B16  cub Generate         runs=9984 fails=0
+B16  thrust::copy         runs=9984 fails=0
+B16  thrust::transform    runs=9984 fails=0

@@ -1,0 +1,22 @@
+N = 2148532301 (INT_MAX + 1048654)
+PASS ArgMax, first max at 2^31+5, tie at N-3        index=2147483653 (want 2147483653) value=255
+PASS ArgMax, first max at 123, ties after 2^31      index=123 (want 123) value=255
+PASS ArgMax, single max at N-1                      index=2148532300 (want 2148532300) value=255
+PASS ArgMin, first min at 2^31-1, tie at 2^31+1     index=2147483647 (want 2147483647) value=0
+PASS ArgMin, single min at 2^31                     index=2147483648 (want 2147483648) value=7
+PASS DeviceReduce::Max (all 100 except one 7)       max=100
+PASS DeviceReduce::Min (min 7 at 2^31)              min=7
+PASS DeviceReduce::Reduce to uint64                 got=273938532735 want=273938532735
+PASS DeviceScan::InclusiveSum uint8                 bad=0 first_bad_index=0
+PASS DeviceScan::ExclusiveScan uint8 init 7         bad=0 first_bad_index=0
+PASS DeviceAdjacentDifference::SubtractLeftCopy     bad=0 first_bad_index=0
+PASS DeviceTransform::Transform uint8 +1            bad=0 first_bad_index=0
+PASS DeviceHistogram::HistogramEven 256 bins        bad bins=0 first=0 got=0
+PASS DeviceRadixSort::SortKeys uint8                unsorted=0 first=0 histogram mismatches=0
+PASS DevicePartition::If x<128                      selected=1074262563 want=1074262563 misplaced=0
+PASS DeviceSelect::If sparse (1 per 1000)           selected=2148532 want=2148532 wrong=0
+PASS DeviceRunLengthEncode::Encode runs of 1000     runs=2148533 want=2148533 wrong=0
+PASS DeviceSelect::Unique runs of 1000              unique=2148533 want=2148533 wrong=0
+PASS thrust::find, first match at 2^31+17           pos=2147483665 want=2147483665
+PASS thrust::count == 2                             count=2
+0 failures

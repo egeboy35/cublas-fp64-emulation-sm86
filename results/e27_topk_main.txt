@@ -1,0 +1,6 @@
+float  done: runs=2000 fails=0
+int32  done: runs=4000 fails=0
+uint8  done: runs=6000 fails=0
+double done: runs=8000 fails=0
+u64    done: runs=10000 fails=0
+total runs=10000 fails=0
