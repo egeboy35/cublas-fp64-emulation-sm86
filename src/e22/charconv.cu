@@ -116,12 +116,18 @@ void test_type(const char* name)
   if (L::is_signed) vals.push_back(T(-1));
   for (int b = 2; b <= 36; ++b) // powers of each base and their neighbours
   {
-    __int128 p = 1;
-    while (p <= (__int128) L::max())
+    unsigned __int128 p = 1;
+    const unsigned __int128 mx = (unsigned __int128) L::max();
+    while (true)
     {
-      for (__int128 d : {p - 1, p, p + 1, -p, -p + 1, -p - 1})
-        if (d >= (__int128) L::min() && d <= (__int128) L::max()) vals.push_back((T) d);
-      p *= b;
+      for (unsigned __int128 d : {p - 1, p, p + 1})
+      {
+        if (d > mx) continue;
+        vals.push_back((T) d);
+        if (L::is_signed) vals.push_back((T) (T(0) - (T) d));
+      }
+      if (p > mx / (unsigned) b) break; // the next power would not fit
+      p *= (unsigned) b;
     }
   }
   for (int i = 0; i < 300; ++i) vals.push_back((T) rng());
@@ -134,8 +140,10 @@ void test_type(const char* name)
       char tmp[BUF];
       const auto ref = ref_to_chars(tmp, tmp + BUF, v, b);
       const int need = (int) (ref.ptr - tmp);
+      const bool wide = sizeof(T) > 8; // keep the 128-bit job count (and memory) bounded
       for (int len = 0; len <= need + 1; ++len)
-        if (len == need || len == need + 1 || len == 0 || len == need - 1 || (len < need && (rng() % 4) == 0)) tj.push_back({(unsigned __int128) v, b, len});
+        if (len == need || len == need + 1 || len == 0 || len == need - 1 || (!wide && len < need && (rng() % 4) == 0))
+          tj.push_back({(unsigned __int128) v, b, len});
     }
   }
   TJob* dj; TRes* dr;
