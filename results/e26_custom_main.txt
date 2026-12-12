@@ -1,0 +1,12 @@
+# CCCL 3007000
+ok   fp64_custom< 5,10>: 1048585 inputs, device 0 wrong, host 0 wrong, vs native 0 differ, rounding past the largest finite: 0 not inf
+ok   fp64_custom< 8, 7>: 1048585 inputs, device 0 wrong, host 0 wrong, vs native 0 differ, rounding past the largest finite: 0 not inf
+ok   fp64_custom< 8,23>: 1048585 inputs, device 0 wrong, host 0 wrong, vs native 0 differ, rounding past the largest finite: 0 not inf
+ok   fp64_custom< 4, 3>: 1048585 inputs, device 0 wrong, host 0 wrong, vs native 0 differ, rounding past the largest finite: 0 not inf
+ok   fp64_custom< 5, 2>: 1048585 inputs, device 0 wrong, host 0 wrong, vs native 0 differ, rounding past the largest finite: 0 not inf
+ok   fp64_custom< 2, 1>: 1048585 inputs, device 0 wrong, host 0 wrong, vs native 0 differ, rounding past the largest finite: 0 not inf
+ok   fp64_custom< 6, 0>: 1048585 inputs, device 0 wrong, host 0 wrong, vs native 0 differ, rounding past the largest finite: 0 not inf
+ok   fp64_custom<11,10>: 1048585 inputs, device 0 wrong, host 0 wrong, vs native 0 differ, rounding past the largest finite: 0 not inf
+ok   fp64_custom<11, 0>: 1048585 inputs, device 0 wrong, host 0 wrong, vs native 0 differ, rounding past the largest finite: 0 not inf
+ok   fp64_custom< 3,52>: 1048585 inputs, device 0 wrong, host 0 wrong, vs native 0 differ, rounding past the largest finite: 0 not inf
+# failing formats: 0

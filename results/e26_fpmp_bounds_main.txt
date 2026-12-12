@@ -1,0 +1,110 @@
+# CCCL 3007000; bounds from fpmp_error_bounds.rst, with a little slack where the page says 'to first order'
+ok   fp32mp2_low  device x + y      max rel 3.26e+08 u2 (bound 0), max abs     2.35 (bound 4), same-sign rel   2.35 (bound 3.1), 0 over of 1048576
+ok   fp32mp2_low  host   x + y      max rel 9.47e+07 u2 (bound 0), max abs     1.71 (bound 4), same-sign rel   1.71 (bound 3.1), 0 over of 65536
+ok   fp32mp2_low  device x - y      max rel 7.79e+08 u2 (bound 0), max abs     2.45 (bound 4), same-sign rel   2.45 (bound 3.1), 0 over of 1048576
+ok   fp32mp2_low  host   x - y      max rel 2.28e+08 u2 (bound 0), max abs     1.69 (bound 4), same-sign rel   1.69 (bound 3.1), 0 over of 65536
+ok   fp32mp2_low  device x * y      max rel     3.13 u2 (bound 6.05), max abs     3.13 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp32mp2_low  host   x * y      max rel     2.96 u2 (bound 6.05), max abs     2.96 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp32mp2_low  device fma(x,y,z) max rel 1.22e+20 u2 (bound 0), max abs     4.16 (bound 9.3), same-sign rel   3.99 (bound 0), 0 over of 1048576
+ok   fp32mp2_low  host   fma(x,y,z) max rel 2.75e+19 u2 (bound 0), max abs     3.14 (bound 9.3), same-sign rel   3.14 (bound 0), 0 over of 65536
+ok   fp32mp2_low  device x / y      max rel     11.1 u2 (bound 0), max abs     11.1 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp32mp2_low  host   x / y      max rel     8.21 u2 (bound 0), max abs     8.21 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp32mp2_low  device sqrt(x)    max rel     2.43 u2 (bound 0), max abs     2.43 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp32mp2_low  host   sqrt(x)    max rel     2.43 u2 (bound 0), max abs     2.43 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp32mp2_low  device x + c      max rel     1.92 u2 (bound 2.01), max abs        1 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp32mp2_low  host   x + c      max rel     1.89 u2 (bound 2.01), max abs        1 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp32mp2_low  device x * c      max rel     1.73 u2 (bound 2.1), max abs     1.73 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp32mp2_low  host   x * c      max rel     1.54 u2 (bound 2.1), max abs     1.54 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp32mp2_low  device x / c      max rel      8.8 u2 (bound 0), max abs      8.8 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp32mp2_low  host   x / c      max rel     5.77 u2 (bound 0), max abs     5.77 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp32mp2_mid  device x + y      max rel 8.35e+08 u2 (bound 0), max abs     2.38 (bound 4), same-sign rel   2.38 (bound 3.1), 0 over of 1048576
+ok   fp32mp2_mid  host   x + y      max rel 8.35e+08 u2 (bound 0), max abs     1.51 (bound 4), same-sign rel   1.51 (bound 3.1), 0 over of 65536
+ok   fp32mp2_mid  device x - y      max rel 1.68e+09 u2 (bound 0), max abs     2.07 (bound 4), same-sign rel      2 (bound 3.1), 0 over of 1048576
+ok   fp32mp2_mid  host   x - y      max rel 4.84e+08 u2 (bound 0), max abs     1.87 (bound 4), same-sign rel   1.87 (bound 3.1), 0 over of 65536
+ok   fp32mp2_mid  device x * y      max rel     4.12 u2 (bound 6.2), max abs     4.12 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp32mp2_mid  host   x * y      max rel     3.65 u2 (bound 6.2), max abs     3.65 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp32mp2_mid  device fma(x,y,z) max rel 8.45e+19 u2 (bound 0), max abs     3.68 (bound 9.3), same-sign rel   3.68 (bound 0), 0 over of 1048576
+ok   fp32mp2_mid  host   fma(x,y,z) max rel 2.11e+19 u2 (bound 0), max abs     3.31 (bound 9.3), same-sign rel   3.25 (bound 0), 0 over of 65536
+ok   fp32mp2_mid  device x / y      max rel     6.33 u2 (bound 0), max abs     6.33 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp32mp2_mid  host   x / y      max rel     5.15 u2 (bound 0), max abs     5.15 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp32mp2_mid  device sqrt(x)    max rel     2.43 u2 (bound 0), max abs     2.43 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp32mp2_mid  host   sqrt(x)    max rel     2.22 u2 (bound 0), max abs     2.22 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp32mp2_mid  device x + c      max rel     1.97 u2 (bound 2.01), max abs        1 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp32mp2_mid  host   x + c      max rel     1.58 u2 (bound 2.01), max abs        1 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp32mp2_mid  device x * c      max rel     1.73 u2 (bound 2.1), max abs     1.73 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp32mp2_mid  host   x * c      max rel     1.69 u2 (bound 2.1), max abs     1.69 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp32mp2_mid  device x / c      max rel     2.67 u2 (bound 0), max abs     2.67 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp32mp2_mid  host   x / c      max rel     2.29 u2 (bound 0), max abs     2.29 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp32mp2_high device x + y      max rel     2.33 u2 (bound 3.01), max abs     1.75 (bound 0), same-sign rel   1.75 (bound 0), 0 over of 1048576
+ok   fp32mp2_high host   x + y      max rel     2.07 u2 (bound 3.01), max abs     1.47 (bound 0), same-sign rel   1.47 (bound 0), 0 over of 65536
+ok   fp32mp2_high device x - y      max rel     2.19 u2 (bound 3.01), max abs     1.75 (bound 0), same-sign rel   1.75 (bound 0), 0 over of 1048576
+ok   fp32mp2_high host   x - y      max rel     1.99 u2 (bound 3.01), max abs     1.72 (bound 0), same-sign rel   1.46 (bound 0), 0 over of 65536
+ok   fp32mp2_high device x * y      max rel     3.48 u2 (bound 5.2), max abs     3.48 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp32mp2_high host   x * y      max rel     3.23 u2 (bound 5.2), max abs     3.23 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp32mp2_high device fma(x,y,z) max rel 2.35e+18 u2 (bound 0), max abs     2.93 (bound 6.05), same-sign rel   2.93 (bound 0), 0 over of 1048576
+ok   fp32mp2_high host   fma(x,y,z) max rel 5.59e+16 u2 (bound 0), max abs     2.72 (bound 6.05), same-sign rel   2.72 (bound 0), 0 over of 65536
+ok   fp32mp2_high device x / y      max rel     6.41 u2 (bound 0), max abs     6.41 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp32mp2_high host   x / y      max rel     5.69 u2 (bound 0), max abs     5.69 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp32mp2_high device sqrt(x)    max rel     1.22 u2 (bound 0), max abs     1.22 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp32mp2_high host   sqrt(x)    max rel     1.15 u2 (bound 0), max abs     1.15 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp32mp2_high device x + c      max rel     1.93 u2 (bound 2.01), max abs        1 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp32mp2_high host   x + c      max rel     1.57 u2 (bound 2.01), max abs        1 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp32mp2_high device x * c      max rel     1.67 u2 (bound 2.1), max abs     1.67 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp32mp2_high host   x * c      max rel     1.66 u2 (bound 2.1), max abs     1.66 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp32mp2_high device x / c      max rel     2.84 u2 (bound 0), max abs     2.84 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp32mp2_high host   x / c      max rel     2.41 u2 (bound 0), max abs     2.41 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp64mp2_low  device x + y      max rel 1.53e+17 u2 (bound 0), max abs     1.69 (bound 4), same-sign rel   1.69 (bound 3.1), 0 over of 1048576
+ok   fp64mp2_low  host   x + y      max rel 2.51e+16 u2 (bound 0), max abs     1.45 (bound 4), same-sign rel   1.45 (bound 3.1), 0 over of 65536
+ok   fp64mp2_low  device x - y      max rel 6.69e+16 u2 (bound 0), max abs     1.67 (bound 4), same-sign rel   1.58 (bound 3.1), 0 over of 1048576
+ok   fp64mp2_low  host   x - y      max rel 2.82e+16 u2 (bound 0), max abs     1.46 (bound 4), same-sign rel   1.46 (bound 3.1), 0 over of 65536
+ok   fp64mp2_low  device x * y      max rel     3.29 u2 (bound 6.05), max abs     3.29 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp64mp2_low  host   x * y      max rel     2.95 u2 (bound 6.05), max abs     2.95 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp64mp2_low  device fma(x,y,z) max rel      inf u2 (bound 0), max abs     3.36 (bound 9.3), same-sign rel   3.36 (bound 0), 0 over of 1048576
+ok   fp64mp2_low  host   fma(x,y,z) max rel      inf u2 (bound 0), max abs     3.26 (bound 9.3), same-sign rel   3.18 (bound 0), 0 over of 65536
+ok   fp64mp2_low  device x / y      max rel     8.76 u2 (bound 0), max abs     8.76 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp64mp2_low  host   x / y      max rel     7.51 u2 (bound 0), max abs     7.51 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp64mp2_low  device sqrt(x)    max rel     2.41 u2 (bound 0), max abs     2.41 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp64mp2_low  host   sqrt(x)    max rel     2.14 u2 (bound 0), max abs     2.14 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp64mp2_low  device x + c      max rel     1.75 u2 (bound 2.01), max abs        1 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp64mp2_low  host   x + c      max rel     1.29 u2 (bound 2.01), max abs    0.997 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp64mp2_low  device x * c      max rel     1.81 u2 (bound 2.1), max abs     1.81 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp64mp2_low  host   x * c      max rel     1.42 u2 (bound 2.1), max abs     1.42 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp64mp2_low  device x / c      max rel     5.83 u2 (bound 0), max abs     5.83 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp64mp2_low  host   x / c      max rel     5.49 u2 (bound 0), max abs     5.49 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp64mp2_mid  device x + y      max rel 9.89e+16 u2 (bound 0), max abs      1.9 (bound 4), same-sign rel    1.9 (bound 3.1), 0 over of 1048576
+ok   fp64mp2_mid  host   x + y      max rel 2.26e+16 u2 (bound 0), max abs     1.49 (bound 4), same-sign rel   1.49 (bound 3.1), 0 over of 65536
+ok   fp64mp2_mid  device x - y      max rel 3.51e+17 u2 (bound 0), max abs     1.97 (bound 4), same-sign rel   1.97 (bound 3.1), 0 over of 1048576
+ok   fp64mp2_mid  host   x - y      max rel 2.12e+16 u2 (bound 0), max abs     1.64 (bound 4), same-sign rel   1.64 (bound 3.1), 0 over of 65536
+ok   fp64mp2_mid  device x * y      max rel     3.94 u2 (bound 6.2), max abs     3.94 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp64mp2_mid  host   x * y      max rel     3.63 u2 (bound 6.2), max abs     3.63 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp64mp2_mid  device fma(x,y,z) max rel      inf u2 (bound 0), max abs     3.46 (bound 9.3), same-sign rel   3.31 (bound 0), 0 over of 1048576
+ok   fp64mp2_mid  host   fma(x,y,z) max rel      inf u2 (bound 0), max abs     2.87 (bound 9.3), same-sign rel   2.73 (bound 0), 0 over of 65536
+ok   fp64mp2_mid  device x / y      max rel     5.91 u2 (bound 0), max abs     5.91 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp64mp2_mid  host   x / y      max rel     5.51 u2 (bound 0), max abs     5.51 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp64mp2_mid  device sqrt(x)    max rel     2.42 u2 (bound 0), max abs     2.42 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp64mp2_mid  host   sqrt(x)    max rel      2.2 u2 (bound 0), max abs      2.2 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp64mp2_mid  device x + c      max rel     1.65 u2 (bound 2.01), max abs        1 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp64mp2_mid  host   x + c      max rel     1.29 u2 (bound 2.01), max abs    0.999 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp64mp2_mid  device x * c      max rel     1.74 u2 (bound 2.1), max abs     1.74 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp64mp2_mid  host   x * c      max rel     1.46 u2 (bound 2.1), max abs     1.46 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp64mp2_mid  device x / c      max rel     2.69 u2 (bound 0), max abs     2.69 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp64mp2_mid  host   x / c      max rel     2.47 u2 (bound 0), max abs     2.47 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp64mp2_high device x + y      max rel     1.93 u2 (bound 3.01), max abs     1.85 (bound 0), same-sign rel   1.85 (bound 0), 0 over of 1048576
+ok   fp64mp2_high host   x + y      max rel     1.47 u2 (bound 3.01), max abs     1.47 (bound 0), same-sign rel   1.47 (bound 0), 0 over of 65536
+ok   fp64mp2_high device x - y      max rel     1.96 u2 (bound 3.01), max abs      1.5 (bound 0), same-sign rel    1.5 (bound 0), 0 over of 1048576
+ok   fp64mp2_high host   x - y      max rel     1.72 u2 (bound 3.01), max abs     1.46 (bound 0), same-sign rel   1.46 (bound 0), 0 over of 65536
+ok   fp64mp2_high device x * y      max rel     3.35 u2 (bound 5.2), max abs     3.35 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp64mp2_high host   x * y      max rel     3.21 u2 (bound 5.2), max abs     3.21 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp64mp2_high device fma(x,y,z) max rel      inf u2 (bound 0), max abs     2.26 (bound 6.05), same-sign rel   2.26 (bound 0), 0 over of 1048576
+ok   fp64mp2_high host   fma(x,y,z) max rel      inf u2 (bound 0), max abs     1.94 (bound 6.05), same-sign rel   1.94 (bound 0), 0 over of 65536
+ok   fp64mp2_high device x / y      max rel     6.36 u2 (bound 0), max abs     6.36 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp64mp2_high host   x / y      max rel     5.55 u2 (bound 0), max abs     5.55 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp64mp2_high device sqrt(x)    max rel     1.72 u2 (bound 0), max abs     1.72 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp64mp2_high host   sqrt(x)    max rel    0.499 u2 (bound 0), max abs    0.499 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp64mp2_high device x + c      max rel     1.52 u2 (bound 2.01), max abs        1 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp64mp2_high host   x + c      max rel     1.05 u2 (bound 2.01), max abs    0.998 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp64mp2_high device x * c      max rel     1.71 u2 (bound 2.1), max abs     1.71 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp64mp2_high host   x * c      max rel     1.55 u2 (bound 2.1), max abs     1.55 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+ok   fp64mp2_high device x / c      max rel      2.6 u2 (bound 0), max abs      2.6 (bound 0), same-sign rel      0 (bound 0), 0 over of 1048576
+ok   fp64mp2_high host   x / c      max rel     2.36 u2 (bound 0), max abs     2.36 (bound 0), same-sign rel      0 (bound 0), 0 over of 65536
+# failing (type, op, device/host) lines: 0

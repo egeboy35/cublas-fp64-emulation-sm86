@@ -1,0 +1,9 @@
+# CCCL 3007000, host __float128
+ok   __float128 remainder                host 0 wrong of 2097348
+ok   __float128 remquo                   host 0 wrong of 2097348
+ok   __float128 nextafter                host 0 wrong of 2097348
+ok   __float128 frexp                    host 0 wrong of 2097348
+ok   __float128 fdim                     host 0 wrong of 2097348
+ok   __float128 __remquo_fp128_impl      host 0 wrong of 2097348
+ok   __float128 __nextafter_fp128_impl   host 0 wrong of 2097348
+# failing groups: 0

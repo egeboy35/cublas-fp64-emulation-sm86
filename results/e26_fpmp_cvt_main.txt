@@ -1,0 +1,5 @@
+# CCCL 3007000
+ok   fp32mp2_high from double: device 0, host 0 wrong; to double: device 0, host 0 wrong (2097152 inputs; 0 documented corners)
+ok   fp32mp2      from double: device 0, host 0 wrong; to double: device 0, host 0 wrong (2097152 inputs; 70012 documented corners)
+ok   fp32mp2_low  from double: device 0, host 0 wrong; to double: device 0, host 0 wrong (2097152 inputs; 70390 documented corners)
+# failing levels: 0
