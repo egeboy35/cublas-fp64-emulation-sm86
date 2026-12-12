@@ -1,0 +1,5 @@
+# CCCL 3007000
+ok   cuda::sincos<double>: host vs glibc: 0 beyond 2 ulp (worst 0 at x=-0x1.c6413a6e1466cp+8); device vs ::sin/::cos: 0 beyond 2 ulp (worst 0 at x=-0x1.c6413a6e1466cp+8)
+     host worst: sincos -> (-0x1.e9eef18ab46adp-1, -0x1.296244942cce5p-2), glibc (-0x1.e9eef18ab46adp-1, -0x1.296244942cce5p-2)
+ok   cuda::sincos<float>: host vs glibc: 0 beyond 2 ulp (worst 0 at x=0x1.3b70fep+2); device vs ::sin/::cos: 0 beyond 2 ulp (worst 0 at x=0x1.3b70fep+2)
+     host worst: sincos -> (-0x1.f40f78p-1, 0x1.b7b38ap-3), glibc (-0x1.f40f78p-1, 0x1.b7b38ap-3)

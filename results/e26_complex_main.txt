@@ -1,0 +1,56 @@
+# CCCL 3007000, host cuda::std::complex vs libstdc++ std::complex
+ok   complex<double> *     class 0, beyond 16 ulp 0 (worst 0), device vs host beyond 8 ulp 0
+FAIL complex<double> /     class 3925, beyond 16 ulp 0 (worst 4), device vs host beyond 8 ulp 0
+     class: a=(0x1.fffffffffffffp+1023,0x1.a80cb6d820ff9p+0) b=(0x1p+1,0x1.8db8f6b6e6f36p+906) -> cuda (0x1.a83f6bad96a53p-789,-inf) std (0x1.a83f6bad96a53p-789,-0x1.498e7036d2571p+117)
+ok   complex<double> abs   class 0, beyond 16 ulp 0 (worst 0), device vs host beyond 8 ulp 0
+ok   complex<double> arg   class 0, beyond 16 ulp 0 (worst 0), device vs host beyond 8 ulp 0
+FAIL complex<double> exp   class 0, beyond 16 ulp 76370 (worst 1e+03), device vs host beyond 8 ulp 0
+     worst: a=(-0x1.5f53d6e187416p+9,0x1.9725a715ba868p+9) b=(-0x1.ba8e439fd292dp+6,0x1.9b903ec71cabcp-2) -> cuda (-0x1.fa749012462f7p-1015,-0x1.6ad644344d581p-1015) std (-0x1.fa749012466e2p-1015,-0x1.6ad644344d85p-1015)
+ok   complex<double> log   class 0, beyond 16 ulp 0 (worst 2), device vs host beyond 8 ulp 0
+ok   complex<double> log10 class 0, beyond 16 ulp 0 (worst 3), device vs host beyond 8 ulp 0
+ok   complex<double> sqrt  class 0, beyond 16 ulp 0 (worst 3), device vs host beyond 8 ulp 0
+ok   complex<double> sin   class 0, beyond 16 ulp 0 (worst 2), device vs host beyond 8 ulp 0
+ok   complex<double> cos   class 0, beyond 16 ulp 0 (worst 2), device vs host beyond 8 ulp 0
+ok   complex<double> tan   class 0, beyond 16 ulp 0 (worst 6), device vs host beyond 8 ulp 0
+ok   complex<double> sinh  class 0, beyond 16 ulp 0 (worst 2), device vs host beyond 8 ulp 0
+ok   complex<double> cosh  class 0, beyond 16 ulp 0 (worst 2), device vs host beyond 8 ulp 0
+ok   complex<double> tanh  class 0, beyond 16 ulp 0 (worst 7), device vs host beyond 8 ulp 0
+ok   complex<double> asin  class 0, beyond 16 ulp 0 (worst 4), device vs host beyond 8 ulp 0
+ok   complex<double> acos  class 0, beyond 16 ulp 0 (worst 3), device vs host beyond 8 ulp 0
+ok   complex<double> atan  class 0, beyond 16 ulp 0 (worst 5), device vs host beyond 8 ulp 0
+ok   complex<double> asinh class 0, beyond 16 ulp 0 (worst 4), device vs host beyond 8 ulp 0
+ok   complex<double> acosh class 0, beyond 16 ulp 0 (worst 3), device vs host beyond 8 ulp 0
+ok   complex<double> atanh class 0, beyond 16 ulp 0 (worst 5), device vs host beyond 8 ulp 0
+FAIL complex<double> pow   class 2, beyond 16 ulp 112772 (worst 1.9e+16), device vs host beyond 8 ulp 18722
+     class: a=(0x1.fffffffffffffp+1023,-0x1.c1446042088ebp-553) b=(0x1p+0,0x1.581335519d76p-683) -> cuda (inf,0x1.dcfd4143f53f3p+350) std (0x1.fffffffffff2bp+1023,0x1.dcfd4143f5039p+350)
+     worst: a=(0x1.4613d5f93cdfcp+1,0x0p+0) b=(0x1p+0,0x1.a2e5de2cab8c4p+415) -> cuda (0x1.4613a4615a371p+1,-0x1.67ae28a2fae88p-8) std (-0x1.a9517ccd90a9p+0,-0x1.ee60fb945a1dp+0)
+ok   complex<double> proj  class 0, beyond 16 ulp 0 (worst 0), device vs host beyond 8 ulp 0
+FAIL complex<double> polar class 239031, beyond 16 ulp 0 (worst 0), device vs host beyond 8 ulp 0
+     class: a=(-0x1.97ef4976549d9p+7,-0x0p+0) b=(-0x1.02fb861b4a2b3p-2,-0x1.f882b33e65906p+6) -> cuda (nan,nan) std (-0x1.97ef4976549d9p+7,0x0p+0)
+ok   complex<float> *     class 0, beyond 16 ulp 0 (worst 0), device vs host beyond 8 ulp 0
+FAIL complex<float> /     class 3780, beyond 16 ulp 0 (worst 4), device vs host beyond 8 ulp 0
+     class: a=(0x1.fffffep+127,-0x1.53ac1ep+8) b=(-0x1.ce20ccp+29,0x1.b3832ep-106) -> cuda (-inf,0x1.785226p-22) std (-0x1.1ba08p+98,0x1.785226p-22)
+ok   complex<float> abs   class 0, beyond 16 ulp 0 (worst 0), device vs host beyond 8 ulp 0
+ok   complex<float> arg   class 0, beyond 16 ulp 0 (worst 0), device vs host beyond 8 ulp 0
+ok   complex<float> exp   class 0, beyond 16 ulp 0 (worst 2), device vs host beyond 8 ulp 0
+ok   complex<float> log   class 0, beyond 16 ulp 0 (worst 3), device vs host beyond 8 ulp 0
+ok   complex<float> log10 class 0, beyond 16 ulp 0 (worst 4), device vs host beyond 8 ulp 0
+ok   complex<float> sqrt  class 0, beyond 16 ulp 0 (worst 3), device vs host beyond 8 ulp 0
+ok   complex<float> sin   class 0, beyond 16 ulp 0 (worst 3), device vs host beyond 8 ulp 0
+ok   complex<float> cos   class 0, beyond 16 ulp 0 (worst 3), device vs host beyond 8 ulp 0
+ok   complex<float> tan   class 0, beyond 16 ulp 0 (worst 5), device vs host beyond 8 ulp 0
+ok   complex<float> sinh  class 0, beyond 16 ulp 0 (worst 3), device vs host beyond 8 ulp 0
+ok   complex<float> cosh  class 0, beyond 16 ulp 0 (worst 3), device vs host beyond 8 ulp 0
+ok   complex<float> tanh  class 0, beyond 16 ulp 0 (worst 5), device vs host beyond 8 ulp 0
+ok   complex<float> asin  class 0, beyond 16 ulp 0 (worst 4), device vs host beyond 8 ulp 0
+ok   complex<float> acos  class 0, beyond 16 ulp 0 (worst 3), device vs host beyond 8 ulp 0
+ok   complex<float> atan  class 0, beyond 16 ulp 0 (worst 6), device vs host beyond 8 ulp 0
+ok   complex<float> asinh class 0, beyond 16 ulp 0 (worst 4), device vs host beyond 8 ulp 0
+ok   complex<float> acosh class 0, beyond 16 ulp 0 (worst 3), device vs host beyond 8 ulp 0
+ok   complex<float> atanh class 0, beyond 16 ulp 0 (worst 5), device vs host beyond 8 ulp 0
+FAIL complex<float> pow   class 0, beyond 16 ulp 5718 (worst 3.32e+07), device vs host beyond 8 ulp 1690
+     worst: a=(0x1.11f432p+0,0x1p-126) b=(0x1p+0,0x1.ec7c0ap+66) -> cuda (-0x1.11ff6p-3,-0x1.0fcdf4p+0) std (0x1.1b2754p-1,0x1.d512p-1)
+ok   complex<float> proj  class 0, beyond 16 ulp 0 (worst 0), device vs host beyond 8 ulp 0
+FAIL complex<float> polar class 237098, beyond 16 ulp 0 (worst 0), device vs host beyond 8 ulp 0
+     class: a=(-0x1.114932p-9,0x1.d751b2p+0) b=(0x1.da0fcp+2,-0x1.d29206p+2) -> cuda (nan,nan) std (0x1.23e2bp-11,-0x1.075d12p-9)
+# failing (type, function): 7

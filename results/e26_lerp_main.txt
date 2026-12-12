@@ -1,0 +1,7 @@
+# CCCL 3007000
+FAIL lerp<double>: 2097152 cases; guarantees 0/0/0/0/0, device != host 107577, differs from libstdc++ 141272
+     vs libstdc++: a=0x1.d2e00e3ece506p-11 b=0x0p+0 t=0x1.0000000000001p+0 -> -0x1p-62, std -0x1.d2e00e3ece506p-63
+     device: a=0x1.d2e00e3ece506p-11 b=0x0p+0 t=0x1.0000000000001p+0 -> device -0x1.d2e00e3ece506p-63 host -0x1p-62
+FAIL lerp<float>: 2097152 cases; guarantees 0/0/0/0/0, device != host 85671, differs from libstdc++ 140917
+     vs libstdc++: a=inf b=0x1p-1 t=0x1.7458eap-27 -> -nan, std 0x1p-1
+     device: a=0x1.59b9f8p-13 b=0x1.e37198p-35 t=0x1.000002p+0 -> device 0x1.532308p-35 host 0x1.8p-35

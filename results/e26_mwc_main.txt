@@ -1,0 +1,4 @@
+# CCCL 3007000
+ok   mwc64x32  discard vs stepping 0, split 0, period 0, I/O 0, device 0 failures
+ok   mwc128x32 discard vs stepping 0, split 0, period 0, I/O 0, device 0 failures
+# failing engines: 0
