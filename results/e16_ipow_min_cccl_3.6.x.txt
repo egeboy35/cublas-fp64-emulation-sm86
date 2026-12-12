@@ -1,0 +1,7 @@
+host   ipow(2u, 31u)          = 2147483648 (expected 2147483648)
+host   ipow(0x80000000u, 1u)  = 2147483648 (expected 2147483648)
+host   ipow(-2, 31)           = -2147483648 (expected -2147483648)
+host   ipow(uint8_t{2}, 7)    = 128 (expected 128)
+host   ipow(2ull, 63ull)      = 9223372036854775808 (expected 9223372036854775808)
+host   ipow(2u, 30u)          = 1073741824 (expected 1073741824)
+device 2147483648 2147483648 -2147483648 128 9223372036854775808 1073741824

@@ -1,0 +1,6 @@
+host   uint8 200 / fast_mod_div<uint16>(3) = 0, % = 200   (expected 66, 2)
+host   uint8 200 / fast_mod_div<uint16>(7) = 0, % = 200   (expected 28, 4)
+host   int8  100 / fast_mod_div<int16>(10) = 0, % = 100   (expected 10, 0)
+host   uint16 200 / fast_mod_div<uint16>(3) = 66             (expected 66, same types work)
+host   uint8 200 / fast_mod_div<uint8>(3) = 66              (expected 66, same types work)
+device uint8 200 / fast_mod_div<uint16>(3) = 0, % = 200   (expected 66, 2)

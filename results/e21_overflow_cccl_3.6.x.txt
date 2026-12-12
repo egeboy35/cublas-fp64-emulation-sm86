@@ -1,0 +1,32 @@
+# NVIDIA GeForce RTX 3070 Laptop GPU, CCCL 3006000
+== mixed 8-bit operands, all 65536 pairs, all 9 result types
+FAIL device add_overflow<int8>(int8, uint8)                    8128 wrong flag/value, 0 non-wrapped values on overflow; first (-80, 224) -> value -112 overflow 0, expected value -112 overflow 1
+FAIL device add_overflow<int8>(uint8, int8)                    8128 wrong flag/value, 0 non-wrapped values on overflow; first (140, -12) -> value -128 overflow 0, expected value -128 overflow 1
+== 16-bit with 8-bit operands, all pairs
+FAIL device add_overflow<int8>(int16, uint8)                   8128 wrong flag/value, 0 non-wrapped values on overflow; first (-127, 255) -> value -128 overflow 0, expected value -128 overflow 1
+FAIL device add_overflow<int8>(uint8, int16)                   8128 wrong flag/value, 0 non-wrapped values on overflow; first (132, -4) -> value -128 overflow 0, expected value -128 overflow 1
+FAIL device add_overflow<int8>(uint16, int8)                   8363968 wrong flag/value, 0 non-wrapped values on overflow; first (140, -12) -> value -128 overflow 0, expected value -128 overflow 1
+FAIL device add_overflow<int8>(int16, uint16)                  1606402048 wrong flag/value, 0 non-wrapped values on overflow; first (-32768, 35840) -> value 0 overflow 0, expected value 0 overflow 1
+== 32/64-bit operands, edge values and random
+FAIL device add_overflow<int8>(int32, uint32)                  87565 wrong flag/value, 0 non-wrapped values on overflow; first (-32767, 1745405) -> value -2 overflow 0, expected value -2 overflow 1
+FAIL device add_overflow<int8>(uint32, int32)                  87565 wrong flag/value, 0 non-wrapped values on overflow; first (32769, -30551) -> value -86 overflow 0, expected value -86 overflow 1
+FAIL device sub_overflow<int8>(uint32, int32)                  21 wrong flag/value, 0 non-wrapped values on overflow; first (2147483648, -2147483648) -> value 0 overflow 0, expected value 0 overflow 1
+FAIL device add_overflow<int8>(int64, uint64)                  99225 wrong flag/value, 0 non-wrapped values on overflow; first (-255, 32767) -> value 0 overflow 0, expected value 0 overflow 1
+FAIL device add_overflow<uint32>(int64, uint64)                71296 wrong flag/value, 0 non-wrapped values on overflow; first (-2, 4611686018427387904) -> value 4294967294 overflow 0, expected value 4294967294 overflow 1
+FAIL device add_overflow<int64>(int64, uint64)                 3070 wrong flag/value, 0 non-wrapped values on overflow; first (-2, -1) -> value -3 overflow 0, expected value -3 overflow 1
+FAIL device add_overflow<int8>(uint64, int64)                  99225 wrong flag/value, 0 non-wrapped values on overflow; first (65535, -23) -> value -24 overflow 0, expected value -24 overflow 1
+FAIL device add_overflow<uint32>(uint64, int64)                71296 wrong flag/value, 0 non-wrapped values on overflow; first (9223372036854775807, -49905712065029) -> value 1807914490 overflow 0, expected value 1807914490 overflow 1
+FAIL device add_overflow<int64>(uint64, int64)                 3070 wrong flag/value, 0 non-wrapped values on overflow; first (-2, -48259045666) -> value -48259045668 overflow 0, expected value -48259045668 overflow 1
+FAIL device sub_overflow<int8>(uint64, int64)                  21 wrong flag/value, 0 non-wrapped values on overflow; first (-1, -128) -> value 127 overflow 0, expected value 127 overflow 1
+FAIL device sub_overflow<uint32>(uint64, int64)                17 wrong flag/value, 0 non-wrapped values on overflow; first (-9223372036854775807, -9223372036854775807) -> value 0 overflow 0, expected value 0 overflow 1
+FAIL device sub_overflow<int64>(uint64, int64)                 39 wrong flag/value, 0 non-wrapped values on overflow; first (-9223372036854775807, -9223372036854775808) -> value 1 overflow 0, expected value 1 overflow 1
+FAIL device add_overflow<int8>(uint32, int64)                  49078 wrong flag/value, 0 non-wrapped values on overflow; first (65535, -23) -> value -24 overflow 0, expected value -24 overflow 1
+FAIL device add_overflow<int8>(int64, uint32)                  49078 wrong flag/value, 0 non-wrapped values on overflow; first (-128, 1382736) -> value -48 overflow 0, expected value -48 overflow 1
+FAIL device add_overflow<int8>(int16, uint32)                  10979732 wrong flag/value, 0 non-wrapped values on overflow; first (-32756, 708276866) -> value -114 overflow 0, expected value -114 overflow 1
+FAIL device add_overflow<int8>(uint8, int64)                   3745 wrong flag/value, 0 non-wrapped values on overflow; first (132, -1) -> value -125 overflow 0, expected value -125 overflow 1
+FAIL device add_overflow<int8>(int8, uint64)                   70113 wrong flag/value, 0 non-wrapped values on overflow; first (-100, 11351570) -> value -82 overflow 0, expected value -82 overflow 1
+FAIL device add_overflow<uint32>(int8, uint64)                 37377 wrong flag/value, 0 non-wrapped values on overflow; first (-125, 13640455749) -> value 755553736 overflow 0, expected value 755553736 overflow 1
+FAIL device add_overflow<int64>(int8, uint64)                  1281 wrong flag/value, 0 non-wrapped values on overflow; first (-99, -524293564383318154) -> value -524293564383318253 overflow 0, expected value -524293564383318253 overflow 1
+== casts
+== saturating same-type
+# 568 function/type combinations checked, 25 failing (device and host counted separately)

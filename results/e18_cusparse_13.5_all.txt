@@ -1,0 +1,45 @@
+# NVIDIA GeForce RTX 3070 Laptop GPU, cuSPARSE 12908
+== A. SpGEAM
+SpGEAM random cases: 1074 (float) plus double/int64 subset, failing so far: 0
+ok   SpGEAM A - A (exact cancellation)         m=2000    n=2000    nnzA=35804    nnzB=35804    alpha=1 beta=-1: nnzC 35804 (ref 35804), rowptr diff 0, col diff 0, value diff 0
+ok   SpGEAM A + A                              m=2000    n=2000    nnzA=35804    nnzB=35804    alpha=1 beta=1: nnzC 35804 (ref 35804), rowptr diff 0, col diff 0, value diff 0
+ok   SpGEAM empty + empty                      m=500     n=500     nnzA=0        nnzB=0        alpha=1 beta=1: nnzC 0 (ref 0), rowptr diff 0, col diff 0, value diff 0
+ok   SpGEAM A + empty                          m=500     n=500     nnzA=5057     nnzB=0        alpha=1 beta=1: nnzC 5057 (ref 5057), rowptr diff 0, col diff 0, value diff 0
+ok   SpGEAM A with Inf/NaN, alpha=1 beta=1     m=300     n=300     nnzA=4500     nnzB=4430     alpha=1 beta=1: nnzC 8703 (ref 8703), rowptr diff 0, col diff 0, value diff 0
+ok   SpGEAM A with Inf/NaN, alpha=0 beta=1     m=300     n=300     nnzA=4500     nnzB=4430     alpha=0 beta=1: nnzC 4430 (ref 4430), rowptr diff 0, col diff 0, value diff 0
+ok   SpGEAM double, exponents in [-300, 300]   m=3000    n=3000    nnzA=90031    nnzB=89277    alpha=1 beta=1: nnzC 178424 (ref 178424), rowptr diff 0, col diff 0, value diff 0
+== B. determinism (documented bit-wise deterministic: SpMV CSR_ALG2, COO_ALG2; SpMM COO_ALG2, CSR_ALG3)
+SpMV CSR_ALG1      float  m=60000 nnz=2177626: 40 of 40 runs differ bit-wise from run 0 (up to 190 elements)
+SpMV CSR_ALG2      float  m=60000 nnz=2177626: 0 of 40 runs differ bit-wise from run 0 (up to 0 elements)
+SpMV COO_ALG1      float  m=60000 nnz=2177626: 40 of 40 runs differ bit-wise from run 0 (up to 122 elements)
+SpMV COO_ALG2      float  m=60000 nnz=2177626: 0 of 40 runs differ bit-wise from run 0 (up to 0 elements)
+SpMV CSR_ALG2      double m=60000 nnz=2240766: 0 of 40 runs differ bit-wise from run 0 (up to 0 elements)
+SpMV COO_ALG2      double m=60000 nnz=2240766: 0 of 40 runs differ bit-wise from run 0 (up to 0 elements)
+SpMM CSR_ALG2      float  m=20000 nnz=408297 ncols=8: 20 of 20 runs differ bit-wise from run 0 (up to 1585 elements)
+SpMM CSR_ALG3      float  m=20000 nnz=408297 ncols=8: 0 of 20 runs differ bit-wise from run 0 (up to 0 elements)
+SpMM COO_ALG1      float  m=20000 nnz=408297 ncols=8: 20 of 20 runs differ bit-wise from run 0 (up to 1628 elements)
+SpMM COO_ALG2      float  m=20000 nnz=408297 ncols=8: 0 of 20 runs differ bit-wise from run 0 (up to 0 elements)
+SpMM CSR_ALG3      float  m=20000 nnz=408297 ncols=33: 0 of 20 runs differ bit-wise from run 0 (up to 0 elements)
+SpMM COO_ALG2      float  m=20000 nnz=408297 ncols=33: 0 of 20 runs differ bit-wise from run 0 (up to 0 elements)
+== C. SpMV edge semantics
+SpMV CSR_ALG1      beta=0, y=NaN on input                               status 0   NaN outputs 0/5000, y[0]=2.2197, y[last]=0.714378   (expected: no NaN, y not read)
+SpMV CSR_ALG1      nnz=0 matrix, beta=0, y=NaN on input                 status 0   NaN outputs 0/5000, y[0]=0, y[last]=0   (expected: no NaN, y=0)
+SpMV CSR_ALG1      nnz=0 matrix, beta=1, y=5                            status 0   NaN outputs 0/5000, y[0]=5, y[last]=5   (expected: y=5)
+SpMV CSR_ALG1      alpha=0, A has Inf, beta=1, y=2                      status 0   NaN outputs 0/5000, y[0]=2, y[last]=2   (expected: BLAS: y=2, IEEE: NaN rows)
+SpMV CSR_ALG1      alpha=0, x has NaN, beta=1, y=2                      status 0   NaN outputs 0/5000, y[0]=2, y[last]=2   (expected: BLAS: y=2, IEEE: NaN rows)
+SpMV CSR_ALG2      beta=0, y=NaN on input                               status 0   NaN outputs 0/5000, y[0]=2.2197, y[last]=0.714378   (expected: no NaN, y not read)
+SpMV CSR_ALG2      nnz=0 matrix, beta=0, y=NaN on input                 status 0   NaN outputs 0/5000, y[0]=0, y[last]=0   (expected: no NaN, y=0)
+SpMV CSR_ALG2      nnz=0 matrix, beta=1, y=5                            status 0   NaN outputs 0/5000, y[0]=5, y[last]=5   (expected: y=5)
+SpMV CSR_ALG2      alpha=0, A has Inf, beta=1, y=2                      status 0   NaN outputs 0/5000, y[0]=2, y[last]=2   (expected: BLAS: y=2, IEEE: NaN rows)
+SpMV CSR_ALG2      alpha=0, x has NaN, beta=1, y=2                      status 0   NaN outputs 0/5000, y[0]=2, y[last]=2   (expected: BLAS: y=2, IEEE: NaN rows)
+SpMV COO_ALG1      beta=0, y=NaN on input                               status 0   NaN outputs 0/5000, y[0]=2.2197, y[last]=0.714378   (expected: no NaN, y not read)
+SpMV COO_ALG1      nnz=0 matrix, beta=0, y=NaN on input                 status 0   NaN outputs 0/5000, y[0]=0, y[last]=0   (expected: no NaN, y=0)
+SpMV COO_ALG1      nnz=0 matrix, beta=1, y=5                            status 0   NaN outputs 0/5000, y[0]=5, y[last]=5   (expected: y=5)
+SpMV COO_ALG1      alpha=0, A has Inf, beta=1, y=2                      status 0   NaN outputs 0/5000, y[0]=2, y[last]=2   (expected: BLAS: y=2, IEEE: NaN rows)
+SpMV COO_ALG1      alpha=0, x has NaN, beta=1, y=2                      status 0   NaN outputs 0/5000, y[0]=2, y[last]=2   (expected: BLAS: y=2, IEEE: NaN rows)
+SpMV COO_ALG2      beta=0, y=NaN on input                               status 0   NaN outputs 0/5000, y[0]=2.2197, y[last]=0.714378   (expected: no NaN, y not read)
+SpMV COO_ALG2      nnz=0 matrix, beta=0, y=NaN on input                 status 0   NaN outputs 0/5000, y[0]=0, y[last]=0   (expected: no NaN, y=0)
+SpMV COO_ALG2      nnz=0 matrix, beta=1, y=5                            status 0   NaN outputs 0/5000, y[0]=5, y[last]=5   (expected: y=5)
+SpMV COO_ALG2      alpha=0, A has Inf, beta=1, y=2                      status 0   NaN outputs 0/5000, y[0]=2, y[last]=2   (expected: BLAS: y=2, IEEE: NaN rows)
+SpMV COO_ALG2      alpha=0, x has NaN, beta=1, y=2                      status 0   NaN outputs 0/5000, y[0]=2, y[last]=2   (expected: BLAS: y=2, IEEE: NaN rows)
+# failing checks: 0

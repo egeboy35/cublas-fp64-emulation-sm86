@@ -1,0 +1,26 @@
+# NVIDIA GeForce RTX 3070 Laptop GPU, CCCL 3006000, reference libstdc++ 20260321
+ok   to_chars<int8>: 112545 cases, host 0 wrong, device 0 wrong
+ok   from_chars<int8>: 118370 cases, host 0 wrong, device 0 wrong
+ok   to_chars<uint8>: 77679 cases, host 0 wrong, device 0 wrong
+ok   from_chars<uint8>: 104965 cases, host 0 wrong, device 0 wrong
+ok   to_chars<int16>: 196622 cases, host 0 wrong, device 0 wrong
+ok   from_chars<int16>: 186410 cases, host 0 wrong, device 0 wrong
+ok   to_chars<uint16>: 125068 cases, host 0 wrong, device 0 wrong
+ok   from_chars<uint16>: 150115 cases, host 0 wrong, device 0 wrong
+ok   to_chars<int32>: 394108 cases, host 0 wrong, device 0 wrong
+ok   from_chars<int32>: 323330 cases, host 0 wrong, device 0 wrong
+ok   to_chars<uint32>: 227640 cases, host 0 wrong, device 0 wrong
+ok   from_chars<uint32>: 234115 cases, host 0 wrong, device 0 wrong
+ok   to_chars<long>: 905990 cases, host 0 wrong, device 0 wrong
+ok   from_chars<long>: 586902 cases, host 0 wrong, device 0 wrong
+ok   to_chars<ulong>: 493077 cases, host 0 wrong, device 0 wrong
+ok   from_chars<ulong>: 397390 cases, host 0 wrong, device 0 wrong
+ok   to_chars<int64>: 905990 cases, host 0 wrong, device 0 wrong
+ok   from_chars<int64>: 586902 cases, host 0 wrong, device 0 wrong
+ok   to_chars<uint64>: 493077 cases, host 0 wrong, device 0 wrong
+ok   from_chars<uint64>: 397390 cases, host 0 wrong, device 0 wrong
+ok   to_chars<int128>: 1133965 cases, host 0 wrong, device 0 wrong
+ok   from_chars<int128>: 1065314 cases, host 0 wrong, device 0 wrong
+ok   to_chars<uint128>: 588945 cases, host 0 wrong, device 0 wrong
+ok   from_chars<uint128>: 696105 cases, host 0 wrong, device 0 wrong
+# failing groups: 0 (own reference disagreed with libstdc++ in 0 cases)
