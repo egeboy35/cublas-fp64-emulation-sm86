@@ -1,0 +1,4 @@
+float  fetch_max: 0 of 100 cases differ from the rule
+float  fetch_min: 0 of 100 cases differ from the rule
+double fetch_max: 0 of 100 cases differ from the rule
+double fetch_min: 0 of 100 cases differ from the rule

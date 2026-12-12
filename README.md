@@ -10,7 +10,12 @@ Tests of the CUDA 13.5 toolkit and of the cuBLAS that ships with CUDA 13.5.1, on
 | CCCL 3.5 `run_to_run`: the default float `ExclusiveSum` gave a different result in 1000 of 1000 runs on the same input; `run_to_run` gave identical bits every time, with no measurable cost. | [E3](#e3-cccl-35-reproducible-float-scan) |
 | cuBLAS 13.11 (CUDA 13.5.1): FP64 emulation with a fixed mantissa width turns +Inf/-Inf into NaN; cuBLAS 13.6 is correct. Reported to NVIDIA as bug 7236709. | [Part 1, finding 1](#1-fixed-mantissa-emulation-returns-nan-for-infinite-results-cublas-1311) |
 | The default `PERFORMANT` strategy never selects emulation on sm_86, while `EAGER` is 5.5 to 12.4x faster at n=4096. NVIDIA replied on the forum that the cuBLAS heuristics are too conservative on sm_86; filed as bug 7237239. | [Part 1, finding 2](#2-performant-never-selects-emulation-on-sm_86), [forum thread](https://forums.developer.nvidia.com/t/cublas-fp64-emulation-performant-never-selects-emulation-on-a-geforce-rtx-3070-laptop-sm-86-intended/392028) |
-| `cuda::fast_mod_div` returns wrong quotients for mixed 8/16-bit types, and `cuda::fma` on the new `cuda::fp64emu` returns 0 for `fma(a, b, -(a*b))`. Both reported, with fix PRs [#13219](https://github.com/NVIDIA/cccl/pull/13219) and [#13220](https://github.com/NVIDIA/cccl/pull/13220). | [Part 4](#part-4-third-pass-cuda-135-cccl-350-and-cccl-main) |
+| CCCL: 8 and 16-bit `cuda::std::atomic` / `cuda::atomic` hang in `compare_exchange_strong` after a wrapping `fetch_add` (`int8_t` 127 + 1), and `fetch_max` / `fetch_min` return wrong values. CUDA 13.5, `branch/3.6.x` and `main`. | issue [#13233](https://github.com/NVIDIA/cccl/issues/13233), fix PR [#13234](https://github.com/NVIDIA/cccl/pull/13234) |
+| CCCL: `cuda::std::exp(complex<double>)` is off by about 1000 ulps for large real parts (wrong low part of ln 2); the fix brings it to 2 ulps. | issue [#13229](https://github.com/NVIDIA/cccl/issues/13229), fix PR [#13230](https://github.com/NVIDIA/cccl/pull/13230) |
+| CCCL: `cuda::std::nextafter` and `nexttoward` for `__half` and `__nv_bfloat16` never move (`nextafter(1, 2)` returns 1). | issue [#13231](https://github.com/NVIDIA/cccl/issues/13231), fix PR [#13232](https://github.com/NVIDIA/cccl/pull/13232) |
+| CCCL: `cuda::fma` on the new `cuda::fp64emu` returns 0 for `fma(a, b, -(a*b))`. | issue [#13218](https://github.com/NVIDIA/cccl/issues/13218), fix PR [#13220](https://github.com/NVIDIA/cccl/pull/13220) |
+| CCCL: `cuda::fast_mod_div` returns wrong quotients for mixed 8/16-bit types. | issue [#13217](https://github.com/NVIDIA/cccl/issues/13217), **fixed** by the maintainer in [#13221](https://github.com/NVIDIA/cccl/pull/13221) (merged, marked for the 3.6 backport) |
+| CCCL 3.6: the `add_overflow` / `sub_overflow` fix from `main` was missing on `branch/3.6.x`; after my note the maintainer opened a backport. | [comment](https://github.com/NVIDIA/cccl/pull/12995#issuecomment-7641171840), backport PR [#13225](https://github.com/NVIDIA/cccl/pull/13225) |
 
 All numbers come from a single laptop GPU. See [Setup](#setup) for versions and clocks.
 
@@ -240,13 +245,14 @@ in `main` are reported as new bugs.
 ## Bugs in CCCL 3.5.0 (CUDA 13.5) that are already fixed in CCCL `main`
 
 These were not filed as new issues. One of them is still on `branch/3.6.x`, so I asked for a backport
-[on the PR that fixed it](https://github.com/NVIDIA/cccl/pull/12995#issuecomment-7641171840).
+[on the PR that fixed it](https://github.com/NVIDIA/cccl/pull/12995#issuecomment-7641171840); the maintainer
+opened backport PR [#13225](https://github.com/NVIDIA/cccl/pull/13225).
 
 | Function | Wrong result in 3.5.0 | `branch/3.6.x` (3.6.0) | `main` |
 |---|---|---|---|
 | `cuda::ipow` | `ipow(2u, 31u) == 0`, `ipow(-2, 31) == 0`, `ipow(0x80000000u, 1u) == 0` | fixed (backport #12354) | fixed (#12324) |
-| `cuda::add_overflow` (device code only) | misses the overflow with mixed signedness, e.g. `add_overflow<int8_t>(int8_t{-120}, uint8_t{248})` or `add_overflow<int64_t>(int64_t{-2}, UINT64_MAX)` | **still wrong**: 21 failing type combinations | fixed (#12995) |
-| `cuda::sub_overflow` (device code only) | misses a few overflows with mixed 32/64-bit types | **still wrong**: 4 failing type combinations | fixed (#12995) |
+| `cuda::add_overflow` (device code only) | misses the overflow with mixed signedness, e.g. `add_overflow<int8_t>(int8_t{-120}, uint8_t{248})` or `add_overflow<int64_t>(int64_t{-2}, UINT64_MAX)` | **still wrong**: 21 failing type combinations (backport PR #13225 open) | fixed (#12995) |
+| `cuda::sub_overflow` (device code only) | misses a few overflows with mixed 32/64-bit types | **still wrong**: 4 failing type combinations (backport PR #13225 open) | fixed (#12995) |
 | `cuda::div_overflow` | reports an overflow when the quotient is 0 and the result type is unsigned, e.g. `div_overflow<unsigned>(-1, 2u)` | fixed | fixed (#11658) |
 | `cuda::std::from_chars` | accepts some out-of-range input with success, e.g. `"2559"` parses to `uint8_t` 255 | fixed | fixed (#10854) |
 
@@ -274,3 +280,4 @@ Output for `branch/3.6.x`: `results/*_cccl_3.6.x.txt`. Output for `main`: `resul
 | CUB / Thrust with 2,148,532,301 real `uint8` items (more than `INT_MAX`) | `ArgMax`/`ArgMin` indices and ties beyond 2^31, `Reduce`, `InclusiveSum`, `ExclusiveScan`, `AdjacentDifference`, `Transform`, `HistogramEven`, `RadixSort`, `Partition`, `Select::If`, `RunLengthEncode`, `Unique`, `thrust::find`/`count` | correct (`results/e27_largen_main.txt`) |
 | `thrust::set_union/intersection/difference/symmetric_difference` (keys and `_by_key`), new CUB implementation in `main` | 5 key types, `less` and `greater`, 20 size and duplicate patterns up to 3.5M items, which duplicates are emitted checked through unique values, against `std::set_*` | correct (1600 runs, `results/e27_setops_main.txt`) |
 | `cub::DeviceTopK` `Max`/`Min` `Keys`/`Pairs` | 5 key types, 15 sizes up to 3M, k from 1 to n + 5, 5 key patterns with heavy ties | correct (10000 runs, `results/e27_topk_main.txt`) |
+| `cuda::atomic_ref<float/double>` `fetch_max` / `fetch_min` | 10 x 10 pairs of negative values, signed zeros, infinities and NaN, host vs device global vs device shared, against the rule `less(old, v) ? v : old` | consistent and correct (`results/e27_atomic_fminmax_main.txt`) |
