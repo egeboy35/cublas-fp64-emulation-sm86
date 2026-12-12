@@ -10,7 +10,7 @@ Tests of the CUDA 13.5 toolkit and of the cuBLAS that ships with CUDA 13.5.1, on
 | CCCL 3.5 `run_to_run`: the default float `ExclusiveSum` gave a different result in 1000 of 1000 runs on the same input; `run_to_run` gave identical bits every time, with no measurable cost. | [E3](#e3-cccl-35-reproducible-float-scan) |
 | cuBLAS 13.11 (CUDA 13.5.1): FP64 emulation with a fixed mantissa width turns +Inf/-Inf into NaN; cuBLAS 13.6 is correct. Reported to NVIDIA as bug 7236709. | [Part 1, finding 1](#1-fixed-mantissa-emulation-returns-nan-for-infinite-results-cublas-1311) |
 | The default `PERFORMANT` strategy never selects emulation on sm_86, while `EAGER` is 5.5 to 12.4x faster at n=4096. NVIDIA replied on the forum that the cuBLAS heuristics are too conservative on sm_86; filed as bug 7237239. | [Part 1, finding 2](#2-performant-never-selects-emulation-on-sm_86), [forum thread](https://forums.developer.nvidia.com/t/cublas-fp64-emulation-performant-never-selects-emulation-on-a-geforce-rtx-3070-laptop-sm-86-intended/392028) |
-| `cuda::fast_mod_div` returns wrong quotients for mixed 8/16-bit types, and `cuda::fma` on the new `cuda::fp64emu` returns 0 for `fma(a, b, -(a*b))`. Both reported with a verified one-line fix. | [Part 4](#part-4-third-pass-cuda-135-cccl-350-and-cccl-main) |
+| `cuda::fast_mod_div` returns wrong quotients for mixed 8/16-bit types, and `cuda::fma` on the new `cuda::fp64emu` returns 0 for `fma(a, b, -(a*b))`. Both reported, with fix PRs [#13219](https://github.com/NVIDIA/cccl/pull/13219) and [#13220](https://github.com/NVIDIA/cccl/pull/13220). | [Part 4](#part-4-third-pass-cuda-135-cccl-350-and-cccl-main) |
 
 All numbers come from a single laptop GPU. See [Setup](#setup) for versions and clocks.
 
@@ -222,29 +222,33 @@ cuSPARSE 13.5 and Nsight Compute 2026.4 were not tested. Compute Sanitizer needs
 
 # Part 4: third pass (CUDA 13.5, CCCL 3.5.0 and CCCL main)
 
-libcu++ functions were tested against both the CCCL 3.5.0 headers that ship with CUDA 13.5 and CCCL `main`
-at 4733e10 (3.7.0), so that only problems still present in `main` are reported.
+libcu++ functions were tested against the CCCL 3.5.0 headers that ship with CUDA 13.5, CCCL `main`
+at 4733e10 (3.7.0), and `branch/3.6.x` at 3192556d31 (the upcoming 3.6.0), so that only problems still present
+in `main` are reported as new bugs.
 
 ## Reported
 
 | Issue | Where | Minimal reproducer |
 |---|---|---|
-| `cuda::fast_mod_div<T>` returns a wrong quotient and remainder when the divisor type and the dividend type are different 8-bit or 16-bit types, e.g. `uint8_t{200} / fast_mod_div<uint16_t>(3)` is 0. The documented constraint allows these types. Same in CCCL 3.3.4, 3.5.0 and `main`, host and device. Cause: the multiply-high runs in the promoted common type (`int`). A one-line fix passes the exhaustive test (`results/e16_fmd_fix.txt`). | [NVIDIA/cccl#13217](https://github.com/NVIDIA/cccl/issues/13217) | `src/e16/fmd_min.cu` |
-| `cuda::fma` on `cuda::fp64emu` (software FP64 emulation, new in CCCL `main`, documented as correctly rounded) returns 0 whenever the exact result is 62 or more binades below the product, e.g. `fma(a, b, -(a*b))`, the error-free product used by double-double arithmetic. `__fma_rn/rz/ru/rd` too. Cause: `countl_zero(m[0] + 64)` instead of `countl_zero(m[0]) + 63` in the normalization; with that change every test passes. | [NVIDIA/cccl#13218](https://github.com/NVIDIA/cccl/issues/13218) | `src/e23/fma_min.cu` |
+| `cuda::fast_mod_div<T>` returns a wrong quotient and remainder when the divisor type and the dividend type are different 8-bit or 16-bit types, e.g. `uint8_t{200} / fast_mod_div<uint16_t>(3)` is 0. The documented constraint allows these types. Same in CCCL 3.3.4, 3.5.0, `branch/3.6.x` and `main`, host and device. Cause: the multiply-high runs in the promoted common type (`int`). A one-line fix passes the exhaustive test (`results/e16_fmd_fix.txt`). | issue [NVIDIA/cccl#13217](https://github.com/NVIDIA/cccl/issues/13217), fix with a regression test in PR [#13219](https://github.com/NVIDIA/cccl/pull/13219) | `src/e16/fmd_min.cu` |
+| `cuda::fma` on `cuda::fp64emu` (software FP64 emulation, new in CCCL 3.6, documented as correctly rounded) returns 0 whenever the exact result is 62 or more binades below the product, e.g. `fma(a, b, -(a*b))`, the error-free product used by double-double arithmetic. `__fma_rn/rz/ru/rd` too. Same on `branch/3.6.x`. Cause: `countl_zero(m[0] + 64)` instead of `countl_zero(m[0]) + 63` in the normalization; with that change every test passes, including all 26 fpemu unit tests and exact cancellations. | issue [NVIDIA/cccl#13218](https://github.com/NVIDIA/cccl/issues/13218), fix with a new unit test in PR [#13220](https://github.com/NVIDIA/cccl/pull/13220) | `src/e23/fma_min.cu` |
 | `PERFORMANT` never selects FP64 emulation on sm_86 (Part 1, finding 2). NVIDIA answered on the forum that the cuBLAS heuristics are too conservative on sm_86 and asked for a bug. | NVIDIA bug 7237239 | `src/dgemm_plain.cu`, `src/emu_check2.cu` |
 
-## Bugs in CCCL 3.5.0 (CUDA 13.5) that are already fixed in CCCL `main` (not reported)
+## Bugs in CCCL 3.5.0 (CUDA 13.5) that are already fixed in CCCL `main`
 
-| Function | Wrong result in 3.5.0 | `main` |
-|---|---|---|
-| `cuda::ipow` | `ipow(2u, 31u) == 0`, `ipow(-2, 31) == 0`, `ipow(0x80000000u, 1u) == 0` | fixed (#12322) |
-| `cuda::add_overflow` (device code only) | misses the overflow when one operand is a negative signed value, the other is unsigned and the result type is narrower, e.g. `add_overflow<int8_t>(int8_t{-120}, uint8_t{248})` | fixed |
-| `cuda::sub_overflow` (device code only) | misses a few overflows with mixed 32/64-bit types | fixed |
-| `cuda::div_overflow` | reports an overflow when the quotient is 0 and the result type is unsigned, e.g. `div_overflow<unsigned>(-1, 2u)` | fixed |
-| `cuda::std::from_chars` | accepts some out-of-range input with success, e.g. `"2559"` parses to `uint8_t` 255 | fixed |
+These were not filed as new issues. One of them is still on `branch/3.6.x`, so I asked for a backport
+[on the PR that fixed it](https://github.com/NVIDIA/cccl/pull/12995#issuecomment-7641171840).
+
+| Function | Wrong result in 3.5.0 | `branch/3.6.x` (3.6.0) | `main` |
+|---|---|---|---|
+| `cuda::ipow` | `ipow(2u, 31u) == 0`, `ipow(-2, 31) == 0`, `ipow(0x80000000u, 1u) == 0` | fixed (backport #12354) | fixed (#12324) |
+| `cuda::add_overflow` (device code only) | misses the overflow with mixed signedness, e.g. `add_overflow<int8_t>(int8_t{-120}, uint8_t{248})` or `add_overflow<int64_t>(int64_t{-2}, UINT64_MAX)` | **still wrong**: 21 failing type combinations | fixed (#12995) |
+| `cuda::sub_overflow` (device code only) | misses a few overflows with mixed 32/64-bit types | **still wrong**: 4 failing type combinations | fixed (#12995) |
+| `cuda::div_overflow` | reports an overflow when the quotient is 0 and the result type is unsigned, e.g. `div_overflow<unsigned>(-1, 2u)` | fixed | fixed (#11658) |
+| `cuda::std::from_chars` | accepts some out-of-range input with success, e.g. `"2559"` parses to `uint8_t` 255 | fixed | fixed (#10854) |
 
 Output for 3.5.0: `results/e16_intmath_rest.txt`, `results/e16_ipow_min.txt`, `results/e21_overflow.txt`, `results/e22_charconv.txt`.
-Output for `main`: `results/*_cccl_main.txt`.
+Output for `branch/3.6.x`: `results/*_cccl_3.6.x.txt`. Output for `main`: `results/*_cccl_main.txt`.
 
 ## Checked, no problem found
 
@@ -254,7 +258,7 @@ Output for `main`: `results/*_cccl_main.txt`.
 | `bit_compress`, `bit_expand`, `bit_repeat`, `bit_reverse`, `shl`, `shr` (new in 3.5) | all 2^32 `uint16` (value, mask) pairs, random 32 to 128-bit, every shift from -140 to 140 and the extremes for 10 value types x 6 shift types, host and device | correct |
 | `cuda::isclose` (integers), `isqrt`, `mul_hi` | random and edge values, all 2^32 `uint32` for `isqrt` | correct |
 | `cub::DeviceFind::LowerBoundSortedValues` / `UpperBoundSortedValues` (new in 3.5) | 6555 cases: duplicates, constant ranges, values outside the range, 7 key types, `greater`, mixed offset types, 40M x 40M | correct (`results/e17_find_sorted.txt`) |
-| cuSPARSE 12.8.2 (CUDA 13.3; CUDA 13.5's cuSPARSE is not installed here) | `SpGEAM` against a host reference (1074+ cases), the documented bit-wise determinism of SpMV `CSR_ALG2`/`COO_ALG2` and SpMM `CSR_ALG3`/`COO_ALG2`, `beta = 0` with NaN in y, `alpha = 0` with Inf in A, `nnz = 0` | correct; the documented non-deterministic algorithms do vary (`results/e18_*`) |
+| cuSPARSE 12.9.8 (CUDA 13.5) and 12.8.2 (CUDA 13.3) | `SpGEAM` against a host reference (1074+ cases), the documented bit-wise determinism of SpMV `CSR_ALG2`/`COO_ALG2` and SpMM `CSR_ALG3`/`COO_ALG2`, `beta = 0` with NaN in y, `alpha = 0` with Inf in A, `nnz = 0` | correct in both; the documented non-deterministic algorithms do vary (`results/e18_cusparse_13.5_all.txt`, `results/e18_cusparse_13.3_all.txt`) |
 | fp8 `ue5m3` (new in CUDA 13.5) and the new fp8/fp6/fp4 to `bf16` conversions | all 2^32 floats, all half and bf16 values, double midpoints, 4 rounding modes x 2 saturation modes, host and device | correct (`results/e19_ue5m3.txt`) |
 | `__funnelshift_*`, `__dp4a`, `__dp2a_*`, `__ldg`, `__activemask` (reimplemented in CUDA 13.5) | 754M random argument sets, constant arguments, nvcc 13.3 and 13.5, -O0 and -O3 | correct (`results/e20_intrinsics.txt`) |
 | `cuda::{add,sub,mul,div}_overflow`, `overflow_cast`, saturating variants (CCCL `main`) | 568 type combinations, all 8-bit pairs, edge and random wider values, host and device | correct in `main` |
