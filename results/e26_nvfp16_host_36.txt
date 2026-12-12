@@ -1,0 +1,4 @@
+__half         nextafter bad=380932  nexttoward bad=380932  (nexttoward returns x unchanged in 380920 of 380924 cases)
+__half         nexttoward(1, 2.0L) = 0x3c00
+__nv_bfloat16  nextafter bad=391684  nexttoward bad=391684  (nexttoward returns x unchanged in 391672 of 391676 cases)
+__nv_bfloat16  nexttoward(1, 2.0L) = 0x3f80

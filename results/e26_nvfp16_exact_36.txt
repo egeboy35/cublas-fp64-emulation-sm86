@@ -1,0 +1,6 @@
+__half         nextafter host bad=380932 (e.g. x=0x0000 y=0x7c00)  device bad=380932 (e.g. x=0x0000 y=0x7c00)
+__half         non-NaN x, y != x: host 380920 of 380924 return x unchanged, device 380920 of 380924
+__half         nextafter(1, 2) = 0x3c00 (expected 0x3c01)
+__nv_bfloat16  nextafter host bad=391684 (e.g. x=0x0000 y=0x7f80)  device bad=391684 (e.g. x=0x0000 y=0x7f80)
+__nv_bfloat16  non-NaN x, y != x: host 391672 of 391676 return x unchanged, device 391672 of 391676
+__nv_bfloat16  nextafter(1, 2) = 0x3f80 (expected 0x3f81)
