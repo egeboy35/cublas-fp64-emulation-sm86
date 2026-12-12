@@ -1,0 +1,92 @@
+# NVIDIA GeForce RTX 3070 Laptop GPU, CCCL 3007000
+ok   high    device a + b        normal-range  1998894 cases, max 0 ulp (bound 0), 0 over, 0 at 1 ulp; specials 256, 0 wrong
+ok   high    host   a + b        normal-range   199893 cases, max 0 ulp (bound 0), 0 over, 0 at 1 ulp; specials 256, 0 wrong
+ok   high    device a - b        normal-range  1998921 cases, max 0 ulp (bound 0), 0 over, 0 at 1 ulp; specials 256, 0 wrong
+ok   high    host   a - b        normal-range   199895 cases, max 0 ulp (bound 0), 0 over, 0 at 1 ulp; specials 256, 0 wrong
+ok   high    device a * b        normal-range  1937716 cases, max 0 ulp (bound 0), 0 over, 0 at 1 ulp; specials 256, 0 wrong
+ok   high    host   a * b        normal-range   193787 cases, max 0 ulp (bound 0), 0 over, 0 at 1 ulp; specials 256, 0 wrong
+ok   high    device a / b        normal-range  1937579 cases, max 0 ulp (bound 0), 0 over, 0 at 1 ulp; specials 256, 0 wrong
+ok   high    host   a / b        normal-range   193779 cases, max 0 ulp (bound 0), 0 over, 0 at 1 ulp; specials 256, 0 wrong
+ok   high    device fma(a, b, c) normal-range  1936931 cases, max 0 ulp (bound 0), 0 over, 0 at 1 ulp; specials 4096, 0 wrong
+ok   high    host   fma(a, b, c) normal-range   193729 cases, max 0 ulp (bound 0), 0 over, 0 at 1 ulp; specials 4096, 0 wrong
+ok   high    device sqrt(a)      normal-range  2000000 cases, max 0 ulp (bound 0), 0 over, 0 at 1 ulp; specials 16, 0 wrong
+ok   high    host   sqrt(a)      normal-range   200000 cases, max 0 ulp (bound 0), 0 over, 0 at 1 ulp; specials 16, 0 wrong
+ok   mid     device a + b        normal-range  1999002 cases, max 1 ulp (bound 2), 0 over, 519087 at 1 ulp
+ok   mid     host   a + b        normal-range   199898 cases, max 1 ulp (bound 2), 0 over, 51879 at 1 ulp
+ok   mid     device a - b        normal-range  1998871 cases, max 1 ulp (bound 2), 0 over, 519402 at 1 ulp
+ok   mid     host   a - b        normal-range   199899 cases, max 1 ulp (bound 2), 0 over, 52118 at 1 ulp
+ok   mid     device a * b        normal-range  1937185 cases, max 1 ulp (bound 2), 0 over, 973729 at 1 ulp
+ok   mid     host   a * b        normal-range   193585 cases, max 1 ulp (bound 2), 0 over, 98258 at 1 ulp
+ok   mid     device a / b        normal-range  1937595 cases, max 0 ulp (bound 2), 0 over, 0 at 1 ulp
+ok   mid     host   a / b        normal-range   193690 cases, max 0 ulp (bound 2), 0 over, 0 at 1 ulp
+ok   mid     device fma(a, b, c) normal-range  1936465 cases, max 0 ulp (bound 2), 0 over, 0 at 1 ulp
+ok   mid     host   fma(a, b, c) normal-range   193624 cases, max 0 ulp (bound 2), 0 over, 0 at 1 ulp
+ok   mid     device sqrt(a)      normal-range  2000000 cases, max 0 ulp (bound 2), 0 over, 0 at 1 ulp
+ok   mid     host   sqrt(a)      normal-range   200000 cases, max 0 ulp (bound 2), 0 over, 0 at 1 ulp
+FAIL low     device a + b        normal-range  1998878 cases, max 18446744073709551615 ulp (bound 67108864), 1794765 over, 0 at 1 ulp
+     first over: a=-0x1.f6c4774babf4ap-369 b=0x1.f710908d586d4p-369 c=-0x1.fa066a66f5833p-487 -> 0x1.3068p-379, ref 0x1.306506b1e28p-379
+FAIL low     host   a + b        normal-range   199889 cases, max 18446744073709551615 ulp (bound 67108864), 179380 over, 0 at 1 ulp
+     first over: a=-0x1.f6c4774babf4ap-369 b=0x1.f710908d586d4p-369 c=-0x1.fa066a66f5833p-487 -> 0x1.3068p-379, ref 0x1.306506b1e28p-379
+FAIL low     device a - b        normal-range  1998931 cases, max 18446744073709551615 ulp (bound 67108864), 1793721 over, 0 at 1 ulp
+     first over: a=-0x1.e18517518782bp+112 b=-0x1.eae42ae30d7edp+112 c=-0x1.0836d9fd44019p+5 -> 0x1.2be28p+107, ref 0x1.2be27230bf84p+107
+FAIL low     host   a - b        normal-range   199891 cases, max 18446744073709551615 ulp (bound 67108864), 179394 over, 0 at 1 ulp
+     first over: a=-0x1.e18517518782bp+112 b=-0x1.eae42ae30d7edp+112 c=-0x1.0836d9fd44019p+5 -> 0x1.2be28p+107, ref 0x1.2be27230bf84p+107
+FAIL low     device a * b        normal-range  1937774 cases, max 1790772636 ulp (bound 67108864), 1863773 over, 0 at 1 ulp
+     first over: a=0x1.114880fc41dp-90 b=-0x1.f368aa52ecebfp-102 c=-0x1.b348f37cd9019p-79 -> -0x1.0a9006p-191, ref -0x1.0a90075963476p-191
+FAIL low     host   a * b        normal-range   193905 cases, max 1751637637 ulp (bound 67108864), 186438 over, 0 at 1 ulp
+     first over: a=0x1.114880fc41dp-90 b=-0x1.f368aa52ecebfp-102 c=-0x1.b348f37cd9019p-79 -> -0x1.0a9006p-191, ref -0x1.0a90075963476p-191
+ok   low     device a / b        normal-range  1937031 cases, max 0 ulp (bound 67108864), 0 over, 0 at 1 ulp
+ok   low     host   a / b        normal-range   193634 cases, max 0 ulp (bound 67108864), 0 over, 0 at 1 ulp
+ok   low     device fma(a, b, c) normal-range  1937411 cases, max 0 ulp (bound 67108864), 0 over, 0 at 1 ulp
+ok   low     host   fma(a, b, c) normal-range   193653 cases, max 0 ulp (bound 67108864), 0 over, 0 at 1 ulp
+ok   low     device sqrt(a)      normal-range  2000000 cases, max 0 ulp (bound 67108864), 0 over, 0 at 1 ulp
+ok   low     host   sqrt(a)      normal-range   200000 cases, max 0 ulp (bound 67108864), 0 over, 0 at 1 ulp
+ok   u-high  device a + b        normal-range  1998915 cases, max 0 ulp (bound 1), 0 over, 0 at 1 ulp; specials 256, 0 wrong
+ok   u-high  host   a + b        normal-range   199906 cases, max 0 ulp (bound 1), 0 over, 0 at 1 ulp; specials 256, 0 wrong
+ok   u-high  device a - b        normal-range  1998859 cases, max 0 ulp (bound 1), 0 over, 0 at 1 ulp; specials 256, 0 wrong
+ok   u-high  host   a - b        normal-range   199875 cases, max 0 ulp (bound 1), 0 over, 0 at 1 ulp; specials 256, 0 wrong
+ok   u-high  device a * b        normal-range  1937915 cases, max 0 ulp (bound 1), 0 over, 0 at 1 ulp; specials 256, 0 wrong
+ok   u-high  host   a * b        normal-range   193726 cases, max 0 ulp (bound 1), 0 over, 0 at 1 ulp; specials 256, 0 wrong
+ok   u-high  device a / b        normal-range  1937182 cases, max 0 ulp (bound 1), 0 over, 0 at 1 ulp; specials 256, 0 wrong
+ok   u-high  host   a / b        normal-range   193680 cases, max 0 ulp (bound 1), 0 over, 0 at 1 ulp; specials 256, 0 wrong
+ok   u-high  device fma(a, b, c) normal-range  1937240 cases, max 0 ulp (bound 1), 0 over, 0 at 1 ulp; specials 4096, 0 wrong
+ok   u-high  host   fma(a, b, c) normal-range   193811 cases, max 0 ulp (bound 1), 0 over, 0 at 1 ulp; specials 4096, 0 wrong
+ok   u-high  device sqrt(a)      normal-range  2000000 cases, max 0 ulp (bound 1), 0 over, 0 at 1 ulp; specials 16, 0 wrong
+ok   u-high  host   sqrt(a)      normal-range   200000 cases, max 0 ulp (bound 1), 0 over, 0 at 1 ulp; specials 16, 0 wrong
+ok   u-mid   device a + b        normal-range  1998891 cases, max 1 ulp (bound 2), 0 over, 304 at 1 ulp; specials 256, 0 wrong
+ok   u-mid   host   a + b        normal-range   199896 cases, max 1 ulp (bound 2), 0 over, 22 at 1 ulp; specials 256, 0 wrong
+ok   u-mid   device a - b        normal-range  1998918 cases, max 1 ulp (bound 2), 0 over, 347 at 1 ulp; specials 256, 0 wrong
+ok   u-mid   host   a - b        normal-range   199893 cases, max 1 ulp (bound 2), 0 over, 34 at 1 ulp; specials 256, 0 wrong
+ok   u-mid   device a * b        normal-range  1937630 cases, max 1 ulp (bound 2), 0 over, 15744 at 1 ulp; specials 256, 0 wrong
+ok   u-mid   host   a * b        normal-range   193670 cases, max 1 ulp (bound 2), 0 over, 2633 at 1 ulp; specials 256, 0 wrong
+ok   u-mid   device a / b        normal-range  1937708 cases, max 0 ulp (bound 2), 0 over, 0 at 1 ulp; specials 256, 0 wrong
+ok   u-mid   host   a / b        normal-range   193857 cases, max 0 ulp (bound 2), 0 over, 0 at 1 ulp; specials 256, 0 wrong
+ok   u-mid   device fma(a, b, c) normal-range  1936958 cases, max 0 ulp (bound 2), 0 over, 0 at 1 ulp; specials 4096, 0 wrong
+ok   u-mid   host   fma(a, b, c) normal-range   193778 cases, max 0 ulp (bound 2), 0 over, 0 at 1 ulp; specials 4096, 0 wrong
+ok   u-mid   device sqrt(a)      normal-range  2000000 cases, max 0 ulp (bound 2), 0 over, 0 at 1 ulp; specials 16, 0 wrong
+ok   u-mid   host   sqrt(a)      normal-range   200000 cases, max 0 ulp (bound 2), 0 over, 0 at 1 ulp; specials 16, 0 wrong
+FAIL u-low   device a + b        normal-range  1998941 cases, max 18446744073709551615 ulp (bound 67108864), 1794277 over, 0 at 1 ulp; specials 256, 57 wrong
+     first over: a=0x1.4ecf3880fa92ep-215 b=0x1.ff0851ed437b5p-36 c=-0x1.ba339f45b1c66p-559 -> 0x1.ff085p-36, ref 0x1.ff0851ed437b5p-36
+     first special: a=0x0p+0 b=0x0.fffffffffffffp-1022 c=0x0p+0 -> 0x0.ffffffp-1022, ref 0x0.fffffffffffffp-1022
+FAIL u-low   host   a + b        normal-range   199885 cases, max 18446744073709551615 ulp (bound 67108864), 179379 over, 0 at 1 ulp; specials 256, 57 wrong
+     first over: a=0x1.4ecf3880fa92ep-215 b=0x1.ff0851ed437b5p-36 c=-0x1.ba339f45b1c66p-559 -> 0x1.ff085p-36, ref 0x1.ff0851ed437b5p-36
+     first special: a=0x0p+0 b=0x0.fffffffffffffp-1022 c=0x0p+0 -> 0x0.ffffffp-1022, ref 0x0.fffffffffffffp-1022
+FAIL u-low   device a - b        normal-range  1998928 cases, max 18446744073709551615 ulp (bound 67108864), 1794143 over, 0 at 1 ulp; specials 256, 57 wrong
+     first over: a=-0x1.191651fb2fd5bp-78 b=-0x1.191651fb7e60cp-78 c=0x1.dbeb6a91783a9p-138 -> 0x0p+0, ref 0x1.3a2c4p-112
+     first special: a=0x0p+0 b=0x0.fffffffffffffp-1022 c=0x0p+0 -> -0x0.ffffffp-1022, ref -0x0.fffffffffffffp-1022
+FAIL u-low   host   a - b        normal-range   199900 cases, max 18446744073709551615 ulp (bound 67108864), 179344 over, 0 at 1 ulp; specials 256, 57 wrong
+     first over: a=-0x1.191651fb2fd5bp-78 b=-0x1.191651fb7e60cp-78 c=0x1.dbeb6a91783a9p-138 -> 0x0p+0, ref 0x1.3a2c4p-112
+     first special: a=0x0p+0 b=0x0.fffffffffffffp-1022 c=0x0p+0 -> -0x0.ffffffp-1022, ref -0x0.fffffffffffffp-1022
+FAIL u-low   device a * b        normal-range  1937418 cases, max 1823348032 ulp (bound 67108864), 1862990 over, 0 at 1 ulp; specials 256, 38 wrong
+     first over: a=0x1.b6170c01cb088p-86 b=-0x1.34a163c7a8084p-101 c=0x1.6a1dc4e7e25b5p+17 -> -0x1.0813f4p-186, ref -0x1.0813f4d8a5419p-186
+     first special: a=0x0.0000000000001p-1022 b=0x1.fffffffffffffp+1023 c=0x0p+0 -> 0x1.fffffep-51, ref 0x1.fffffffffffffp-51
+FAIL u-low   host   a * b        normal-range   193729 cases, max 1785468531 ulp (bound 67108864), 186232 over, 0 at 1 ulp; specials 256, 38 wrong
+     first over: a=0x1.b6170c01cb088p-86 b=-0x1.34a163c7a8084p-101 c=0x1.6a1dc4e7e25b5p+17 -> -0x1.0813f4p-186, ref -0x1.0813f4d8a5419p-186
+     first special: a=0x0.0000000000001p-1022 b=0x1.fffffffffffffp+1023 c=0x0p+0 -> 0x1.fffffep-51, ref 0x1.fffffffffffffp-51
+ok   u-low   device a / b        normal-range  1937249 cases, max 0 ulp (bound 67108864), 0 over, 0 at 1 ulp; specials 256, 0 wrong
+ok   u-low   host   a / b        normal-range   193746 cases, max 0 ulp (bound 67108864), 0 over, 0 at 1 ulp; specials 256, 0 wrong
+ok   u-low   device fma(a, b, c) normal-range  1937378 cases, max 0 ulp (bound 67108864), 0 over, 0 at 1 ulp; specials 4096, 0 wrong
+ok   u-low   host   fma(a, b, c) normal-range   193716 cases, max 0 ulp (bound 67108864), 0 over, 0 at 1 ulp; specials 4096, 0 wrong
+ok   u-low   device sqrt(a)      normal-range  2000000 cases, max 0 ulp (bound 67108864), 0 over, 0 at 1 ulp; specials 16, 0 wrong
+ok   u-low   host   sqrt(a)      normal-range   200000 cases, max 0 ulp (bound 67108864), 0 over, 0 at 1 ulp; specials 16, 0 wrong
+# failing (level, op, device/host) lines: 12

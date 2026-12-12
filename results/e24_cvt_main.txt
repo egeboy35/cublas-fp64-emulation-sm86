@@ -1,0 +1,8 @@
+# NVIDIA GeForce RTX 3070 Laptop GPU, CCCL 3007000
+ok   high   defined results: 0 ops wrong
+ok   mid    defined results: 0 ops wrong
+ok   low    defined results: 0 ops wrong
+ok   u-high defined results: 0 ops wrong
+ok   u-mid  defined results: 0 ops wrong
+ok   u-low  defined results: 0 ops wrong
+# failing (type, op) pairs: 0
