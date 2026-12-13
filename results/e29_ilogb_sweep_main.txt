@@ -1,0 +1,2 @@
+subnormals: float host wrong 16777214 (e.g. 0x00000001), device wrong 16777214 (e.g. 0x00000a70) | double host wrong 16777216 (e.g. 0x800dfb46a4859eb6), device wrong 16777216 (e.g. 0x00000900fd77ff11)
+random    : float host wrong 65814 (e.g. 0x007967a3), device wrong 65814 (e.g. 0x80392ee5) | double host wrong 8248 (e.g. 0x000ef9a7fed268b9), device wrong 8248 (e.g. 0x800e859aa27a0576)

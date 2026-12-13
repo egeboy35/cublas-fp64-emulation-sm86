@@ -1,0 +1,6 @@
+float  exponents [-149, 127], 4194304 triples: host inf 9229, >2 ulp 3, max 2.44 ulp | device inf 9229, >2 ulp 3, max 2.44 ulp
+float  exponents [60, 64], 4194304 triples: host inf 509366, >2 ulp 0, max 1.36 ulp | device inf 509366, >2 ulp 0, max 1.21 ulp
+float  exponents [-66, -60], 4194304 triples: host inf 0, >2 ulp 152, max 3.02 ulp | device inf 0, >2 ulp 152, max 3.02 ulp
+double exponents [-1074, 1023], 4194304 triples: host inf 1249, >2 ulp 10160, max 37.54 ulp | device inf 1249, >2 ulp 10160, max 37.54 ulp
+double exponents [508, 512], 4194304 triples: host inf 507485, >2 ulp 0, max 1.42 ulp | device inf 507485, >2 ulp 0, max 1.24 ulp
+double exponents [-514, -508], 4194304 triples: host inf 0, >2 ulp 550, max 2.96 ulp | device inf 0, >2 ulp 550, max 2.96 ulp

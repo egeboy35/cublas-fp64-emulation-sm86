@@ -1,0 +1,13 @@
+float  hypot(1.1e+19, 1.1e+19, 1.1e+19): host 1.90525596e+19, device 1.90525596e+19, exact 1.90525596e+19
+float  hypot(1.8e+19, 1.8e+19, 1.8e+19): host 3.11769161e+19, device 3.11769161e+19, exact 3.11769161e+19
+float  hypot(1.8e+19, 1.8e+19, 0): host 2.54558448e+19, device 2.54558448e+19, exact 2.54558448e+19
+float  hypot(1e+19, 1e+19, 1e+19): host 1.73205077e+19, device 1.73205077e+19, exact 1.73205077e+19
+float  hypot(2e+19, 2e+19, 2e+19): host 3.46410154e+19, device 3.46410154e+19, exact 3.46410154e+19
+double hypot(1e+154, 1e+154, 1e+154): host 1.73205081e+154, device 1.73205081e+154, exact 1.73205081e+154
+double hypot(1.3e+154, 1.3e+154, 0): host 1.83847763e+154, device 1.83847763e+154, exact 1.83847763e+154
+double hypot(1.4e+154, 1.4e+154, 1.4e+154): host 2.42487113e+154, device 2.42487113e+154, exact 2.42487113e+154
+double hypot(4.94066e-324, 0, 0): host 4.94065646e-324, device 4.94065646e-324, exact 4.94065646e-324
+double hypot(9.99989e-321, 9.99989e-321, 9.99989e-321): host 1.73219415e-320, device 1.73219415e-320, exact 1.73219415e-320
+float  hypot(5.42101e-20, 5.42101e-20, 5.42101e-20): host 9.38946737e-20, device 9.38946737e-20, exact 9.38946737e-20
+float  hypot(1.0842e-19, 1.0842e-19, 1.0842e-19): host 1.87789309e-19, device 1.87789321e-19, exact 1.87789309e-19
+float x=y=z in [1e18, 2^64): 0 of 35779733 give inf

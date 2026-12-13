@@ -1,0 +1,2 @@
+subnormals: float host wrong 0 (e.g. 0000000000), device wrong 0 (e.g. 0000000000) | double host wrong 0 (e.g. 000000000000000000), device wrong 0 (e.g. 000000000000000000)
+random    : float host wrong 0 (e.g. 0000000000), device wrong 0 (e.g. 0000000000) | double host wrong 0 (e.g. 000000000000000000), device wrong 0 (e.g. 000000000000000000)

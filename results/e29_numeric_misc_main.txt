@@ -1,0 +1,39 @@
+gcd          (i8, u8): device 0, host 0 wrong of 65536
+gcd          (u8, i8): device 0, host 0 wrong of 65536
+gcd          (i8, i8): device 0, host 0 wrong of 65536
+gcd          (i8, int): device 0, host 0 wrong of 16777216
+gcd          (int, unsigned): device 0, host 0 wrong of 16777216
+gcd          (ll, unsigned): device 0, host 0 wrong of 16777216
+lcm          (i8, u8): device 0, host 0 wrong of 65536
+lcm          (i8, i8): device 0, host 0 wrong of 65536
+lcm          (int, unsigned): device 0, host 0 wrong of 16777216
+midpoint     (i8, i8): device 0, host 0 wrong of 65536
+midpoint     (u8, u8): device 0, host 0 wrong of 65536
+midpoint     (int, int): device 0, host 0 wrong of 16777216
+midpoint     (u32, u32): device 0, host 0 wrong of 16777216
+add_sat      (i8, i8): device 0, host 0 wrong of 65536
+add_sat      (u8, u8): device 0, host 0 wrong of 65536
+add_sat      (int, int): device 0, host 0 wrong of 16777216
+add_sat      (u32, u32): device 0, host 0 wrong of 16777216
+sub_sat      (i8, i8): device 0, host 0 wrong of 65536
+sub_sat      (u8, u8): device 0, host 0 wrong of 65536
+sub_sat      (int, int): device 0, host 0 wrong of 16777216
+sub_sat      (u32, u32): device 0, host 0 wrong of 16777216
+mul_sat      (i8, i8): device 0, host 0 wrong of 65536
+mul_sat      (u8, u8): device 0, host 0 wrong of 65536
+mul_sat      (int, int): device 0, host 0 wrong of 16777216
+mul_sat      (u32, u32): device 0, host 0 wrong of 16777216
+div_sat      (i8, i8): device 0, host 0 wrong of 65536
+div_sat      (u8, u8): device 0, host 0 wrong of 65536
+div_sat      (int, int): device 0, host 0 wrong of 16777216
+div_sat      (u32, u32): device 0, host 0 wrong of 16777216
+saturate_cast(i8, u8): device 0, host 0 wrong of 65536
+saturate_cast(u8, i8): device 0, host 0 wrong of 65536
+saturate_cast(i8, int): device 0, host 0 wrong of 16777216
+saturate_cast(u8, ll): device 0, host 0 wrong of 16777216
+saturate_cast(u32, int): device 0, host 0 wrong of 16777216
+saturate_cast(int, u32): device 0, host 0 wrong of 16777216
+saturate_cast(int, ll): device 0, host 0 wrong of 16777216
+saturate_cast(u16, u64): device 0, host 0 wrong of 16777216
+midpoint(float) host: 0 of 2^22 random pairs not correctly rounded
+midpoint(double) host: 0 of 2^22 random pairs not correctly rounded

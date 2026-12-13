@@ -1,0 +1,12 @@
+float  mul exps [-30,30]: host max      1.0 eps, >16 eps     0, spurious nonfinite     0, zero     0 | device max      1.0 eps, >16 eps     0, nonfinite     0, zero     0
+float  div exps [-30,30]: host max      2.0 eps, >16 eps     0, spurious nonfinite     0, zero     0 | device max      2.0 eps, >16 eps     0, nonfinite     0, zero     0
+float  mul exps [-149,127]: host max      1.0 eps, >16 eps     0, spurious nonfinite     0, zero     0 | device max      1.0 eps, >16 eps     0, nonfinite     0, zero     0
+float  div exps [-149,127]: host max 6429498.8 eps, >16 eps  1100, spurious nonfinite  3254, zero     9 | device max 6429498.8 eps, >16 eps  1100, nonfinite  3254, zero     9
+    host example: (-2.79418914e-42, -4.06376555e-44) / (9.9492191e-43, -6.58610278e-43) = (0, -0)
+    device example: (-2.79418914e-42, -4.06376555e-44) / (9.9492191e-43, -6.58610278e-43) = (-0, -0)
+double mul exps [-60,60]: host max      1.0 eps, >16 eps     0, spurious nonfinite     0, zero     0 | device max      1.0 eps, >16 eps     0, nonfinite     0, zero     0
+double div exps [-60,60]: host max      1.9 eps, >16 eps     0, spurious nonfinite     0, zero     0 | device max      1.9 eps, >16 eps     0, nonfinite     0, zero     0
+double mul exps [-1074,1023]: host max      0.9 eps, >16 eps     0, spurious nonfinite     0, zero     0 | device max      0.9 eps, >16 eps     0, nonfinite     0, zero     0
+double div exps [-1074,1023]: host max 75722362745713.3 eps, >16 eps   117, spurious nonfinite   458, zero     0 | device max 75722362745713.3 eps, >16 eps   117, nonfinite   458, zero     0
+    host example: (-1.4672116e+185, 60.9193094) / (-3.23543875e-312, 8.95870263e-78) = (6.80001468e+78, 1.63775009e+262)
+    device example: (-1.4672116e+185, 60.9193094) / (-3.23543875e-312, 8.95870263e-78) = (6.80001468e+78, 1.63775009e+262)

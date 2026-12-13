@@ -19,6 +19,10 @@ Tests of the CUDA 13.5 toolkit and of the cuBLAS that ships with CUDA 13.5.1, on
 | CCCL: `linear_congruential_engine` with `m == 0` (modulus 2^w) divides by zero in `discard()` and `seed(seed_seq&)`: SIGFPE on the host, a silently wrong stream on the GPU. Two more overflows give wrong values for valid parameters. | issue [#13249](https://github.com/NVIDIA/cccl/issues/13249), fix PR [#13250](https://github.com/NVIDIA/cccl/pull/13250), [Part 5](#part-5-fourth-pass-random-linalg-numeric_limits) |
 | CCCL: `generate_canonical` can return exactly 1.0, so `exponential_distribution<float>` returns `inf` about once in 22 million draws with `philox4x32`. | issue [#13252](https://github.com/NVIDIA/cccl/issues/13252), fix PR [#13253](https://github.com/NVIDIA/cccl/pull/13253) |
 | CCCL: `linalg::conjugated` / `conjugate_transposed` silently do not conjugate `std::complex`, `thrust::complex` or user complex types. | issue [#13258](https://github.com/NVIDIA/cccl/issues/13258), fix PR [#13259](https://github.com/NVIDIA/cccl/pull/13259) |
+| CCCL: `cuda::std::ilogb` returns `INT_MIN` and `logb` a constant for every subnormal `float`, `double`, `__half` and `__nv_bfloat16`, on host and device. Because of it, `complex<float>` division by a subnormal returns 0. | issue [#13264](https://github.com/NVIDIA/cccl/issues/13264), fix PR [#13265](https://github.com/NVIDIA/cccl/pull/13265), [Part 6](#part-6-fifth-pass-cmath-complex-bit-and-numeric) |
+| CCCL: `complex` division overflows to `inf` when the dividend is large: about 3% of random `complex<__half>` divisions, and `complex<float>` cases such as a quotient of 7e14. The fix gives 0 spurious `inf` and at most 2 eps. | issue [#13268](https://github.com/NVIDIA/cccl/issues/13268), fix PR [#13269](https://github.com/NVIDIA/cccl/pull/13269) |
+| CCCL: three argument `cuda::std::hypot` returns `inf` for `float` results near 2e19 (7.1M of the x = y = z inputs in [1e18, 2^64)), and 0 for `double` subnormals. | issue [#13266](https://github.com/NVIDIA/cccl/issues/13266), fix PR [#13267](https://github.com/NVIDIA/cccl/pull/13267) |
+| CCCL: host `cuda::std::fma` for `__half` / `__nv_bfloat16` rounds twice (311 and 17341 wrong results in 20M triples); the device is exact. | issue [#13262](https://github.com/NVIDIA/cccl/issues/13262), fix PR [#13263](https://github.com/NVIDIA/cccl/pull/13263) |
 
 All numbers come from a single laptop GPU. See [Setup](#setup) for versions and clocks.
 
@@ -316,3 +320,33 @@ Already fixed upstream: in CCCL 3.5 (CUDA 13.5) `cuda::std::copy` and `copy_n` i
 | 14 `cuda::std` distributions | chi-square against the exact pmf (binomial up to t = 5e9, poisson up to 1e13, geometric, negative binomial), mean and variance z-scores for the continuous ones, 4M draws each with `philox4x64` | consistent with theory (`results/e28_dist_stats_main*.txt`) |
 | `seed_seq` | `generate` and `param` against libstdc++ for 7 input lengths x 10 output lengths | identical |
 | `submdspan` | 72000 random slice combinations (index, `full_extent`, pair, `strided_slice` with extent 0 and stride above the extent) on rank-3 `layout_left`, `layout_right`, `layout_stride`, every element checked | correct |
+
+# Part 6: fifth pass (`<cmath>`, `<complex>`, `<bit>`, `<numeric>`)
+
+Run on 13 December 2026 against CCCL `main` at b8e7d1d. Exhaustive sweeps where the input space allows it,
+otherwise 2^20 to 2^30 random inputs, always on host and device, against binary128 (`libquadmath`) or naive
+integer references. Each fix PR adds a libcu++ test that passes on host and device in C++17 and C++20 and fails
+with the old header.
+
+## Reported
+
+| Issue | Where | Reproducer |
+|---|---|---|
+| `cuda::std::fma` for `__half` and `__nv_bfloat16` on the host computes in `float` and rounds again: 311 (`__half`) and 17341 (`__nv_bfloat16`) of 20M random triples are wrong, the device gives 0. The PR rounds to odd in `double`, so the result is correctly rounded; 0 and 0 after. In review, CodeRabbit noted that `fma(inf, 1, 1)` raised FE_INVALID in the new helper; fixed. | issue [#13262](https://github.com/NVIDIA/cccl/issues/13262), fix PR [#13263](https://github.com/NVIDIA/cccl/pull/13263) | `src/e29/fma16.cu`, `src/e29/fma16_issue_repro.cpp` |
+| `ilogb` returns `INT_MIN` and `logb` returns `min_exponent - 2` for every subnormal `float`, `double`, `__half`, `__nv_bfloat16` (`ilogb(FLT_TRUE_MIN)` should be -149). All 16,777,214 `float` subnormals are wrong on host and device. On compilers without constexpr `bit_cast`, `logb` also returns 0 for every \|x\| < 1. `complex` division scales by `logb`, so `complex<float>(3e-44, 4e-44) / complex<float>(1e-44, 0)` is (0, 0). | issue [#13264](https://github.com/NVIDIA/cccl/issues/13264), fix PR [#13265](https://github.com/NVIDIA/cccl/pull/13265) | `src/e29/ilogb_issue_repro.cu`, `src/e29/ilogb_sweep.cu`, `src/e29/complex_div_cases.cu` |
+| Three argument `hypot` scales only beyond 2^(max_exponent/2), so three squares just below that overflow: `hypot(1.1e19f, 1.1e19f, 1.1e19f)` and `hypot(1e154, 1e154, 1e154)` are `inf`. The upward scale is too small for `double` subnormals, so `hypot(DBL_TRUE_MIN, 0, 0)` is 0. The code comes from libc++, which has the same thresholds. After the fix: 0 spurious `inf`, at most 1.46 ulp. | issue [#13266](https://github.com/NVIDIA/cccl/issues/13266), fix PR [#13267](https://github.com/NVIDIA/cccl/pull/13267) | `src/e29/hypot3.cu`, `src/e29/hypot3_sweep.cu` |
+| `complex` `operator/` scales only the divisor (C Annex G example), so a large or tiny dividend overflows or turns subnormal. In random sweeps: 3254 spurious `inf` in 2^20 `complex<float>` divisions, 458 for `double`, 30205 (about 3%) for `complex<__half>`, 3910 for `__nv_bfloat16`; worst error 6.4e6 eps (`float`). libstdc++/libgcc get the same inputs right. The PR also scales the dividend: 0 spurious `inf`, at most 2 eps. It also fixes `__constexpr_scalbn`, whose constant evaluation branch was off by a factor of 2 (hidden because the errors cancelled). | issue [#13268](https://github.com/NVIDIA/cccl/issues/13268), fix PR [#13269](https://github.com/NVIDIA/cccl/pull/13269) | `src/e29/complex_divmul.cu`, `src/e29/complex_half.cu`, `src/e29/gcc_cdiv.cpp` |
+
+Also found again: `exp(complex<double>)` loses about \|Re z\|/1.4 ulp (512 eps at Re z = 709). That is #13229, reported in an earlier pass.
+
+## Checked, no problem found
+
+| Area | What was checked | Result |
+|---|---|---|
+| 33 unary `cuda::std` math functions on `__half` and `__nv_bfloat16` | all 65536 inputs each, host and device | within 1 ulp, exact functions exact; only `logb` was wrong (#13264) |
+| `bit_compress`, `bit_expand`, `bit_reverse`, `bit_repeat`, `clmul`, `widening_clmul` | 8 and 16-bit operand pairs exhaustive on the device (2^32), 32, 64 and 128-bit with dense and sparse masks, host and device, against naive bit loops | correct (`results/e29_bits_main.txt`) |
+| 18 `complex<float>` / `complex<double>` functions (`exp` ... `atanh`, `abs`, `arg`) | 2^17 to 2^18 inputs per range against `__complex128`, host and device | at most 3.1 eps, apart from double `exp` (#13229) (`results/e29_complex_main.txt`) |
+| `complex<__half>` / `complex<__nv_bfloat16>` `*`, `abs`, `exp`, `log`, `sqrt` | 2^20 random operands | at most 1.1 eps |
+| `gcd`, `lcm` with mixed signedness, integer and floating `midpoint`, `saturating_add/sub/mul/div/cast` | 8-bit pairs exhaustive, 2^24 random pairs otherwise, host and device | correct (`results/e29_numeric_misc_main.txt`) |
+| `isnan`, `isinf`, `isfinite`, `isnormal`, `fpclassify`, `signbit` for `fp8_e4m3`, `e5m2`, `ue5m3`, `e8m0`, `fp6_e2m3`, `e3m2`, `fp4_e2m1` | every encoding, host and device | correct (`results/e29_fp8_classify_main.txt`) |
+| `fast_mod_div`, `ilog10`, `to_chars` / `from_chars` (integers), `div_overflow`, `mul_overflow`, `lerp` | code review of the algorithms (rounding increments, overflow guards, device PTX paths) | no defect found |

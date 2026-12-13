@@ -1,0 +1,13 @@
+Re z in [ -700,  -699): max error host   506.0 eps, device   506.0 eps
+Re z in [ -500,  -499): max error host   361.7 eps, device   361.6 eps
+Re z in [ -300,  -299): max error host   217.5 eps, device   217.5 eps
+Re z in [ -100,   -99): max error host    73.1 eps, device    73.1 eps
+Re z in [  -10,    -9): max error host     8.1 eps, device     8.1 eps
+Re z in [    1,     2): max error host     2.5 eps, device     2.5 eps
+Re z in [   10,    11): max error host     8.9 eps, device     8.8 eps
+Re z in [  100,   101): max error host    74.0 eps, device    74.0 eps
+Re z in [  300,   301): max error host   218.1 eps, device   218.1 eps
+Re z in [  500,   501): max error host   362.4 eps, device   362.4 eps
+Re z in [  700,   701): max error host   506.6 eps, device   506.6 eps
+Re z in [  709,   710): max error host   512.9 eps, device   512.9 eps
+exp(complex<double>(700, 0)).real() = 1.0142320547351183e+304, std::exp(700.) = 1.0142320547350045e+304

@@ -1,0 +1,24 @@
+half mul  host  : max       1.1 eps, >8 eps      0, spurious inf/nan      0, zero     0
+half mul  device: max       1.1 eps, >8 eps      0, spurious inf/nan      0, zero     0
+half div  host  : max       9.4 eps, >8 eps      2, spurious inf/nan  30205, zero     0  e.g. a=(-19440,-63136) b=(31.1094,380.25) -> (-inf,37.2812)
+half div  device: max       9.4 eps, >8 eps      2, spurious inf/nan  30205, zero     0  e.g. a=(-19440,-63136) b=(31.1094,380.25) -> (-inf,37.2812)
+half abs  host  : max       0.5 eps, >8 eps      0, spurious inf/nan      0, zero     0
+half abs  device: max       0.5 eps, >8 eps      0, spurious inf/nan      0, zero     0
+half exp  host  : max       0.7 eps, >8 eps      0, spurious inf/nan      0, zero     0
+half exp  device: max       0.7 eps, >8 eps      0, spurious inf/nan      0, zero     0
+half log  host  : max       0.5 eps, >8 eps      0, spurious inf/nan      0, zero     0
+half log  device: max       0.5 eps, >8 eps      0, spurious inf/nan      0, zero     0
+half sqrt host  : max       0.5 eps, >8 eps      0, spurious inf/nan      0, zero     0
+half sqrt device: max       0.5 eps, >8 eps      0, spurious inf/nan      0, zero     0
+bf16 mul  host  : max       0.8 eps, >8 eps      0, spurious inf/nan      0, zero     0
+bf16 mul  device: max       0.8 eps, >8 eps      0, spurious inf/nan      0, zero     0
+bf16 div  host  : max       1.5 eps, >8 eps      0, spurious inf/nan   3910, zero     0  e.g. a=(-3.84257e+30,-3.08381e+38) b=(240640,-4.50813e-23) -> (-1.59427e+25,-inf)
+bf16 div  device: max       1.5 eps, >8 eps      0, spurious inf/nan   3910, zero     0  e.g. a=(-3.84257e+30,-3.08381e+38) b=(240640,-4.50813e-23) -> (-1.59427e+25,-inf)
+bf16 abs  host  : max       0.5 eps, >8 eps      0, spurious inf/nan      0, zero     0
+bf16 abs  device: max       0.5 eps, >8 eps      0, spurious inf/nan      0, zero     0
+bf16 exp  host  : max       0.5 eps, >8 eps      0, spurious inf/nan      0, zero     0
+bf16 exp  device: max       0.5 eps, >8 eps      0, spurious inf/nan      0, zero     0
+bf16 log  host  : max       0.5 eps, >8 eps      0, spurious inf/nan      0, zero     0
+bf16 log  device: max       0.5 eps, >8 eps      0, spurious inf/nan      0, zero     0
+bf16 sqrt host  : max       0.5 eps, >8 eps      0, spurious inf/nan      0, zero     0
+bf16 sqrt device: max       0.5 eps, >8 eps      0, spurious inf/nan      0, zero     0

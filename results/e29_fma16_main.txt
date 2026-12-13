@@ -1,0 +1,2 @@
+half: 20000000 triples (18576364 non-NaN), host wrong 0, device wrong 0, host != device 0
+bf16: 20000000 triples (19819502 non-NaN), host wrong 0, device wrong 0, host != device 0

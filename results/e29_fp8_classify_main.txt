@@ -1,0 +1,7 @@
+fp8_e4m3     256 patterns, min() = 0.015625: 0 mismatches (host + device)
+fp8_e5m2     256 patterns, min() = 6.10352e-05: 0 mismatches (host + device)
+fp8_ue5m3    256 patterns, min() = 6.10352e-05: 0 mismatches (host + device)
+fp8_e8m0     256 patterns, min() = 5.87747e-39: 0 mismatches (host + device)
+fp6_e2m3      64 patterns, min() = 1: 0 mismatches (host + device)
+fp6_e3m2      64 patterns, min() = 0.25: 0 mismatches (host + device)
+fp4_e2m1      16 patterns, min() = 1: 0 mismatches (host + device)
