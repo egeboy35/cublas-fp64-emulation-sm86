@@ -1,0 +1,11 @@
+ok      binomial<long long>(1, 0.5)                  chi2          0.8 dof     1 p 3.639e-01
+ok      binomial<long long>(10, 0.01)                chi2          0.6 dof     3 p 8.950e-01
+ok      binomial<long long>(10, 0.99)                chi2          0.6 dof     3 p 8.950e-01
+ok      binomial<long long>(20, 0.5)                 chi2         25.9 dof    18 p 1.016e-01
+ok      binomial<long long>(100, 0.3)                chi2         44.5 dof    40 p 2.871e-01
+ok      binomial<long long>(100, 0.97)               chi2         19.4 dof    13 p 1.109e-01
+ok      binomial<long long>(1000, 0.5)               chi2        120.1 dof   134 p 7.986e-01
+ok      binomial<long long>(1000, 0.002)             chi2         11.5 dof    11 p 4.005e-01
+ok      binomial<long long>(1000000, 0.1)            chi2       2179.6 dof  2133 p 2.364e-01
+ok      binomial<long long>(1000000, 0.9999)         chi2         86.5 dof    86 p 4.637e-01
+ok      binomial<long long>(1073741824, 1e-06)       chi2        282.2 dof   270 p 2.920e-01

@@ -1,0 +1,32 @@
+== generator stuck at max / at min (cuda::std vs libstdc++)
+exponential<float>(1)                        max: cuda 16.6355324     std 16.6355324     | min: cuda -0             std -0            
+exponential<double>(1)                       max: cuda 36.7368006     std 36.7368006     | min: cuda -0             std -0            
+weibull<float>(1,1)                          max: cuda 16.6355324     std 16.6355324     | min: cuda -0             std -0            
+weibull<double>(2,1)                         max: cuda 36.7368006     std 36.7368006     | min: cuda -0             std -0            
+extreme_value<float>                         max: cuda -2.81154084    std -2.81154084    | min: cuda inf            std inf           
+extreme_value<double>                        max: cuda -3.60377899    std -3.60377899    | min: cuda inf            std inf           
+cauchy<float>                                max: cuda -1.50995803e-07 std -1.50995803e-07 | min: cuda 0              std 0             
+cauchy<double>                               max: cuda -5.6655389e-16 std -5.6655389e-16 | min: cuda 0              std 0             
+normal<float>                                (loops: generator is constant)
+lognormal<float>                             (loops: generator is constant)
+gamma<float>(1)                              (loops: generator is constant)
+chi_squared<float>(1)                        (loops: generator is constant)
+student_t<float>(1)                          (loops: generator is constant)
+fisher_f<float>(1,1)                         (loops: generator is constant)
+geometric<int>(0.5)                          (loops: generator is constant)
+poisson<int>(4)                              (loops: generator is constant)
+poisson<int>(1000)                           (loops: generator is constant)
+negative_binomial<int>(1,0.5)                (loops: generator is constant)
+uniform_real<float>(0,1)                     max: cuda 0.99999994     std 0.99999994     | min: cuda 0              std 0             
+== philox4x32(7), non-finite results
+exponential<float>(1)                        0 non-finite in 268435456 draws
+weibull<float>(1,1)                          0 non-finite in 268435456 draws
+extreme_value<float>(0,1)                    9 non-finite in 268435456 draws
+cauchy<float>(0,1)                           0 non-finite in 268435456 draws
+normal<float>(0,1)                           0 non-finite in 268435456 draws
+lognormal<float>(0,1)                        0 non-finite in 268435456 draws
+gamma<float>(0.5)                            0 non-finite in 67108864 draws
+gamma<float>(1)                              0 non-finite in 67108864 draws
+gamma<float>(3)                              0 non-finite in 67108864 draws
+student_t<float>(1)                          0 non-finite in 67108864 draws
+fisher_f<float>(1,1)                         0 non-finite in 67108864 draws

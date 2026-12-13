@@ -1,0 +1,27 @@
+__half: is_specialized=1
+__nv_bfloat16: is_specialized=1
+__nv_fp8_e4m3: is_specialized=1
+  __nv_fp8_e4m3  min_exponent     got -6, derived -5
+  __nv_fp8_e4m3  max_exponent     got 8, derived 9
+  __nv_fp8_e4m3  min_exponent10   got -2, derived -1
+__nv_fp8_e5m2: is_specialized=1
+  __nv_fp8_e5m2  min_exponent     got -15, derived -13
+  __nv_fp8_e5m2  max_exponent     got 15, derived 16
+  __nv_fp8_e5m2  min_exponent10   got -5, derived -4
+__nv_fp8_e8m0: is_specialized=1
+  __nv_fp8_e8m0  round_error()    got 1, derived 0.5
+  __nv_fp8_e8m0  min_exponent     got -127, derived -126
+  __nv_fp8_e8m0  max_exponent     got 127, derived 128
+  __nv_fp8_e8m0  min_exponent10   got -39, derived -38
+__nv_fp8_ue5m3: is_specialized=1
+__nv_fp6_e2m3: is_specialized=1
+  __nv_fp6_e2m3  min_exponent     got 0, derived 1
+  __nv_fp6_e2m3  max_exponent     got 2, derived 3
+__nv_fp6_e3m2: is_specialized=1
+  __nv_fp6_e3m2  min_exponent     got -2, derived -1
+  __nv_fp6_e3m2  max_exponent     got 4, derived 5
+  __nv_fp6_e3m2  min_exponent10   got -1, derived 0
+__nv_fp4_e2m1: is_specialized=1
+  __nv_fp4_e2m1  min_exponent     got 0, derived 1
+  __nv_fp4_e2m1  max_exponent     got 2, derived 3
+17 mismatches

@@ -1,0 +1,60 @@
+FAIL generate_canonical<float,24>, engine at max                result 1 (must be < 1)
+FAIL generate_canonical<double,53>, engine at max               result 1 (must be < 1)
+FAIL uniform_real_distribution<float>(0,1), engine at max       result 1 (must be < 1)
+FAIL uniform_real_distribution<float>(1,2), engine at max       result 2 (must be < 2)
+FAIL generate_canonical<double,53>(64-bit engine at max)        result 1 (must be < 1)
+PASS generate_canonical<double,53>(philox4x64)                  result 0.26316717637520781
+PASS uniform_real_distribution<double>(0,1)(philox4x64)         result 0.26316717637520781
+FAIL generate_canonical<float,24>(philox4x32), 2^30 draws       30 of 2^30 results are exactly 1.0f
+FAIL uniform_real_distribution<float>(1,2)(philox4x32), 2^28 draws 17 of 2^28 results are 2.0f (the open upper bound)
+FAIL std (libstdc++) uniform_real<float>(1,2)(mt19937), 2^28 draws, for comparison 25 of 2^28 results are 2.0f
+PASS LCG minstd_rand0 params (uint32)                           8 seeds x 2000 outputs, discard
+PASS LCG minstd_rand params (uint32)                            8 seeds x 2000 outputs, discard
+FAIL LCG Numerical Recipes, m = 2^32 (uint32)                   killed by signal 4 (Illegal instruction)
+PASS LCG a = c = m-1, m = 2^32-5 (uint32)                       8 seeds x 2000 outputs, discard
+PASS LCG RANDU, m = 2^31 (uint32)                               8 seeds x 2000 outputs, discard
+FAIL LCG MMIX, m = 2^64 (uint64)                                killed by signal 4 (Illegal instruction)
+PASS LCG drand48, m = 2^48 (uint64)                             8 seeds x 2000 outputs, discard
+PASS LCG a = m-1, m = 2^64-59 (uint64)                          8 seeds x 2000 outputs, discard
+PASS LCG a = 3, c = 0, m = 2^64-59 (uint64)                     8 seeds x 2000 outputs, discard
+PASS LCG a = 2^62+1, m = 2^63 (uint64)                          8 seeds x 2000 outputs, discard
+FAIL LCG a, c near m = 1e18+9 (uint64)                          seed 1 output 1: got 366338920820244328 want 208
+FAIL LCG 64-bit with odd c (uint64)                             killed by signal 4 (Illegal instruction)
+FAIL LCG m = 2^16 (uint16)                                      killed by signal 4 (Illegal instruction)
+PASS LCG a, c near m = 65521 (uint16)                           8 seeds x 2000 outputs, discard
+PASS LCG small a, m = 65521 (uint16)                            8 seeds x 2000 outputs, discard
+FAIL LCG m = 2^8 (uint8)                                        killed by signal 4 (Illegal instruction)
+PASS LCG a = c = m-1, m = 251 (uint8)                           8 seeds x 2000 outputs, discard
+PASS LCG c = 0, m = 251 (uint8)                                 8 seeds x 2000 outputs, discard
+FAIL LCG a = 2^31+1, m = 2^32-5, no Schrage (uint32)            seed 1 output 1: got 1 want 1073741835
+FAIL LCG a = 2^31+1, c = 12345, m = 2^32-5 (uint32)             seed 1 output 1: got 2147508339 want 3221281033
+FAIL LCG a = 3, c = 1, m = 5e18, discard path (uint64)          seed 1 discard(1000): got 1200062091089254932 want 3962460062848490004
+FAIL LCG a = 2^32+15, m = 2^63-25 (uint64)                      seed 1 output 1: got 128849019105 want 128849019155
+PASS LCG MMIX a, m = 2^63 (uint64)                              8 seeds x 2000 outputs, discard
+FAIL LCG a = 2, m = 2^63+2, even m (uint64)                     seed 1 output 63: got 0 want 9223372036854775806
+FAIL LCG MMIX a, c, m = 2^64-2, even m (uint64)                 seed 1 output 1: got 9396908728118811419 want 14783630357349214575
+FAIL LCG a = 2^31+1, m = 2^32-2, even m (uint32)                seed 1 output 1: got 2147483651 want 7
+PASS seed_seq::generate and param against libstdc++             7 input lengths x 10 output lengths
+FAIL LCG seed(seed_seq) against libstdc++ (minstd, MMIX, drand48) killed by signal 4 (Illegal instruction)
+PASS philox4x32                                                 default 10000 outputs, 5 seeds, 200 set_counter+discard cases
+PASS philox4x64                                                 default 10000 outputs, 5 seeds, 200 set_counter+discard cases
+PASS philox2x32                                                 default 10000 outputs, 5 seeds, 200 set_counter+discard cases
+PASS philox2x64                                                 default 10000 outputs, 5 seeds, 200 set_counter+discard cases
+FAIL philox4x16 (w = 16 in a 64-bit type)                       default: output 0 got 14621 ref 14602
+FAIL philox2x48, 7 rounds                                       default: output 20 got 277581305059534 ref 114114202545144
+PASS philox4x32, 1 round, uint32_t                              default 10000 outputs, 5 seeds, 200 set_counter+discard cases
+PASS philox4x64, 20 rounds                                      default 10000 outputs, 5 seeds, 200 set_counter+discard cases
+PASS philox4x16 in uint16_t                                     default 10000 outputs, 5 seeds, 200 set_counter+discard cases
+PASS philox2x8 in uint8_t                                       default 10000 outputs, 5 seeds, 200 set_counter+discard cases
+FAIL philox4x5 in uint8_t                                       default: output 0 got 10 ref 0
+FAIL philox4x17 in uint32_t (odd w)                             default: output 0 got 63064 ref 32691
+FAIL philox2x31 in uint32_t                                     default: output 0 got 1244733380 ref 177213
+FAIL philox4x33 in uint64_t                                     default: output 0 got 7871250590 ref 7776542752
+FAIL philox2x63 in uint64_t                                     default: output 0 got 5385900711299305462 ref 1103418508047104859
+PASS philox4x32 in uint64_t (same stream as philox4x32)         default 10000 outputs, 5 seeds, 200 set_counter+discard cases
+PASS bernoulli p = 0 / p = 1                                    
+PASS binomial t = 10, p = 0 / p = 1 / t = 0                     
+PASS geometric p = 1 gives 0                                    
+FAIL exponential(1) with the engine at max is finite            result inf
+FAIL exponential<float>(1)(philox4x32) finite, 2^26 draws       3 non-finite or negative results
+31 failures

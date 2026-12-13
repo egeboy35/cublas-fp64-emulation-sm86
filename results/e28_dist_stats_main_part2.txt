@@ -1,0 +1,48 @@
+ok      binomial<long long>(2147483648, 0.5)         chi2       4747.3 dof  4864 p 8.821e-01
+ok      binomial<long long>(5000000000, 0.3)         chi2       4896.1 dof  4889 p 4.688e-01
+ok      poisson<long long>(1e-06)                    chi2          0.0 dof     0 p 1.000e+00
+ok      poisson<long long>(0.1)                      chi2          4.5 dof     3 p 2.156e-01
+ok      poisson<long long>(1)                        chi2          5.1 dof     8 p 7.430e-01
+ok      poisson<long long>(9.9)                      chi2         29.7 dof    27 p 3.285e-01
+ok      poisson<long long>(10)                       chi2         24.3 dof    27 p 6.109e-01
+ok      poisson<long long>(10.1)                     chi2         33.1 dof    27 p 1.927e-01
+ok      poisson<long long>(12)                       chi2         31.4 dof    30 p 3.962e-01
+ok      poisson<long long>(100)                      chi2         62.1 dof    86 p 9.759e-01
+ok      poisson<long long>(10000)                    chi2        792.4 dof   770 p 2.803e-01
+ok      poisson<long long>(1e+08)                    chi2      15129.4 dof 15421 p 9.523e-01
+ok      poisson<long long>(3e+09)                    chi2       4837.4 dof  4937 p 8.419e-01
+ok      poisson<long long>(1e+13)                    chi2       4996.6 dof  4997 p 4.990e-01
+ok      geometric<long long>(0.999)                  chi2          0.4 dof     1 p 5.269e-01
+ok      geometric<long long>(0.5)                    chi2          7.6 dof    17 p 9.741e-01
+ok      geometric<long long>(0.1)                    chi2         89.4 dof   100 p 7.667e-01
+ok      geometric<long long>(0.001)                  chi2       6209.6 dof  6082 p 1.241e-01
+ok      geometric<long long>(1e-07)                  chi2     198648.7 dof 199001 p 7.115e-01
+ok      negative_binomial<long long>(1, 0.5)         chi2         26.8 dof    17 p 6.084e-02
+ok      negative_binomial<long long>(5, 0.3)         chi2         69.1 dof    55 p 9.549e-02
+ok      negative_binomial<long long>(100, 0.9)       chi2         25.8 dof    30 p 6.867e-01
+ok      negative_binomial<long long>(3, 0.01)        chi2       1288.6 dof  1268 p 3.374e-01
+ok      negative_binomial<long long>(1000, 0.5)      chi2        311.3 dof   362 p 9.746e-01
+ok      normal<double>(3, 2)                         mean +2.999083e+00 (z  -0.92)  var 3.998322e+00 vs 4.000000e+00 (z  -0.59)
+ok      normal<float>(0, 1)                          mean -4.586793e-04 (z  -0.92)  var 9.995806e-01 vs 1.000000e+00 (z  -0.59)
+ok      lognormal<double>(0, 0.5)                    mean +1.132872e+00 (z  -0.92)  var 3.647077e-01 vs 3.646959e-01 (z  +0.02)
+ok      gamma<double>(0.001, 2)                      mean +2.003786e-03 (z  +0.12)  var 3.999442e-03 vs 4.000000e-03 (z  -0.00)
+ok      gamma<double>(0.1, 2)                        mean +2.001158e-01 (z  +0.37)  var 4.005518e-01 vs 4.000000e-01 (z  +0.35)
+ok      gamma<double>(0.5, 2)                        mean +1.000575e+00 (z  +0.81)  var 2.003542e+00 vs 2.000000e+00 (z  +0.94)
+ok      gamma<double>(1, 2)                          mean +1.999919e+00 (z  -0.08)  var 4.001927e+00 vs 4.000000e+00 (z  +0.34)
+ok      gamma<double>(1.5, 2)                        mean +3.002192e+00 (z  +1.79)  var 6.010737e+00 vs 6.000000e+00 (z  +1.46)
+ok      gamma<double>(2.5, 2)                        mean +5.000781e+00 (z  +0.49)  var 1.001261e+01 vs 1.000000e+01 (z  +1.20)
+ok      gamma<double>(10, 2)                         mean +2.000070e+01 (z  +0.22)  var 4.004217e+01 vs 4.000000e+01 (z  +1.30)
+ok      gamma<double>(1000, 2)                       mean +2.000010e+03 (z  +0.32)  var 4.003373e+03 vs 4.000000e+03 (z  +1.19)
+ok      gamma<double>(1e+06, 2)                      mean +2.000000e+06 (z  +0.12)  var 4.005817e+06 vs 4.000000e+06 (z  +2.05)
+ok      gamma<float>(0.5, 1)                         mean +5.002875e-01 (z  +0.81)  var 5.008854e-01 vs 5.000000e-01 (z  +0.94)
+ok      exponential<double>(3)                       mean +3.333198e-01 (z  -0.08)  var 1.111646e-01 vs 1.111111e-01 (z  +0.34)
+ok      weibull<double>(2, 3)                        mean +2.658604e+00 (z  -0.11)  var 1.931458e+00 vs 1.931417e+00 (z  +0.03)
+ok      weibull<double>(0.7, 1)                      mean +1.265866e+00 (z  +0.05)  var 3.429547e+00 vs 3.426836e+00 (z  +0.33)
+ok      extreme_value<double>(1, 2)                  mean +2.154069e+00 (z  -0.28)  var 6.572226e+00 vs 6.579736e+00 (z  -1.09)
+ok      chi_squared<double>(3)                       mean +3.002192e+00 (z  +1.79)  var 6.010737e+00 vs 6.000000e+00 (z  +1.46)
+ok      chi_squared<double>(0.5)                     mean +5.003141e-01 (z  +0.63)  var 1.002977e+00 vs 1.000000e+00 (z  +1.16)
+ok      student_t<double>(10)                        mean -4.176365e-04 (z  -0.75)  var 1.249645e+00 vs 1.250000e+00 (z  -0.33)
+ok      student_t<double>(5.5)                       mean -2.101270e-04 (z  -0.34)  var 1.571797e+00 vs 1.571429e+00 (z  +0.20)
+ok      fisher_f<double>(5, 20)                      mean +1.111304e+00 (z  +0.46)  var 7.109890e-01 vs 7.098765e-01 (z  +0.95)
+ok      uniform_real<double>(-2, 5)                  mean +1.499598e+00 (z  -0.40)  var 4.082825e+00 vs 4.083333e+00 (z  -0.28)
+0 suspects
