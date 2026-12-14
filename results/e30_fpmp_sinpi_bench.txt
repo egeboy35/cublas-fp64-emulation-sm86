@@ -1,0 +1,4 @@
+main: sinpi 0.763 ms, sincospi 1.461 ms, sin 5.259 ms (n = 2^22)
+fix: sinpi 4.640 ms, sincospi 7.946 ms, sin 4.386 ms (n = 2^22)
+main: sinpi 0.638 ms, sincospi 1.212 ms, sin 4.349 ms (n = 2^22)
+fix: sinpi 4.634 ms, sincospi 7.932 ms, sin 4.348 ms (n = 2^22)

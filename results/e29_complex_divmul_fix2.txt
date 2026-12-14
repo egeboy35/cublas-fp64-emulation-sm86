@@ -1,0 +1,4 @@
+float  div exps [-30,30]: host max      2.0 eps, >16 eps     0, spurious nonfinite     0, zero     0 | device max      2.0 eps, >16 eps     0, nonfinite     0, zero     0
+float  div exps [-149,127]: host max      1.6 eps, >16 eps     0, spurious nonfinite     0, zero     0 | device max      1.6 eps, >16 eps     0, nonfinite     0, zero     0
+double div exps [-60,60]: host max      1.9 eps, >16 eps     0, spurious nonfinite     0, zero     0 | device max      1.9 eps, >16 eps     0, nonfinite     0, zero     0
+double div exps [-1074,1023]: host max      1.7 eps, >16 eps     0, spurious nonfinite     0, zero     0 | device max      1.7 eps, >16 eps     0, nonfinite     0, zero     0

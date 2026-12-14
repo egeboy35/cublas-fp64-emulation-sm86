@@ -1,0 +1,36 @@
+half fetch_add: 0 mismatches of 169 x 3
+half fetch_sub: 0 mismatches of 169 x 3
+  half fetch_min host: a=nan b=0 -> old nan new nan, expected new 0
+  half fetch_min global: a=nan b=0 -> old nan new nan, expected new 0
+  half fetch_min shared: a=nan b=0 -> old nan new nan, expected new 0
+  half fetch_min host: a=nan b=-0 -> old nan new nan, expected new -0
+  half fetch_min global: a=nan b=-0 -> old nan new nan, expected new -0
+  half fetch_min shared: a=nan b=-0 -> old nan new nan, expected new -0
+half fetch_min: 36 mismatches of 169 x 3
+  half fetch_max host: a=nan b=0 -> old nan new nan, expected new 0
+  half fetch_max global: a=nan b=0 -> old nan new nan, expected new 0
+  half fetch_max shared: a=nan b=0 -> old nan new nan, expected new 0
+  half fetch_max host: a=nan b=-0 -> old nan new nan, expected new -0
+  half fetch_max global: a=nan b=-0 -> old nan new nan, expected new -0
+  half fetch_max shared: a=nan b=-0 -> old nan new nan, expected new -0
+half fetch_max: 36 mismatches of 169 x 3
+half exchange : 0 mismatches of 169 x 3
+half cas      : 0 mismatches of 169 x 3
+bf16 fetch_add: 0 mismatches of 169 x 3
+bf16 fetch_sub: 0 mismatches of 169 x 3
+  bf16 fetch_min host: a=nan b=0 -> old nan new nan, expected new 0
+  bf16 fetch_min global: a=nan b=0 -> old nan new nan, expected new 0
+  bf16 fetch_min shared: a=nan b=0 -> old nan new nan, expected new 0
+  bf16 fetch_min host: a=nan b=-0 -> old nan new nan, expected new -0
+  bf16 fetch_min global: a=nan b=-0 -> old nan new nan, expected new -0
+  bf16 fetch_min shared: a=nan b=-0 -> old nan new nan, expected new -0
+bf16 fetch_min: 36 mismatches of 169 x 3
+  bf16 fetch_max host: a=nan b=0 -> old nan new nan, expected new 0
+  bf16 fetch_max global: a=nan b=0 -> old nan new nan, expected new 0
+  bf16 fetch_max shared: a=nan b=0 -> old nan new nan, expected new 0
+  bf16 fetch_max host: a=nan b=-0 -> old nan new nan, expected new -0
+  bf16 fetch_max global: a=nan b=-0 -> old nan new nan, expected new -0
+  bf16 fetch_max shared: a=nan b=-0 -> old nan new nan, expected new -0
+bf16 fetch_max: 36 mismatches of 169 x 3
+bf16 exchange : 0 mismatches of 169 x 3
+bf16 cas      : 0 mismatches of 169 x 3

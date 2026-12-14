@@ -1,0 +1,4 @@
+half div  host  : max       2.0 eps, >8 eps      0, spurious inf/nan      0, zero     0
+half div  device: max       2.0 eps, >8 eps      0, spurious inf/nan      0, zero     0
+bf16 div  host  : max       1.5 eps, >8 eps      0, spurious inf/nan      0, zero     0
+bf16 div  device: max       1.5 eps, >8 eps      0, spurious inf/nan      0, zero     0

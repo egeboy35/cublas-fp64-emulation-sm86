@@ -1,7 +1,7 @@
 #!/bin/bash
 # usage: cccl_test.sh <test.pass.cpp relative to cccl-main> <name> [std] [overlay include dir]
 # builds a libcu++ test the way lit does (force_include.h runs main on host and on the device) and runs it
-cd /root/lab/cccl-main || exit 1
+cd ${CCCL_ROOT:-/root/lab/cccl-main} || exit 1
 NVCC=/usr/local/cuda-13.5/bin/nvcc
 OUT=/root/lab/build/prtest
 mkdir -p $OUT

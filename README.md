@@ -352,3 +352,31 @@ Also found again: `exp(complex<double>)` loses about \|Re z\|/1.4 ulp (512 eps a
 | `fast_mod_div`, `ilog10`, `to_chars` / `from_chars` (integers), `div_overflow`, `mul_overflow`, `lerp` | code review of the algorithms (rounding increments, overflow guards, device PTX paths) | no defect found |
 | `cub::DeviceRadixSort` / `DeviceSegmentedRadixSort` `SortPairs`, ascending and descending | documented `-0.0 == +0.0` with stable order, for `float`, `double`, `__half`, `__nv_bfloat16`, n from 100 to 4M | as documented: input order kept, key bits unchanged (`results/e29_radix_zero_main.txt`) |
 | `cub::DeviceHistogram::HistogramEven` with `float` / `double` samples | every `float` in [0.0625, 1] and [0.1, 0.7], plus 64 ulps around every bin edge, against exact rational binning | only samples within about 1 ulp of a bin edge differ (e.g. 165 of 129129 near-edge samples for 1000 bins), which is float rounding of `(s - lower) * scale`; not reported (`results/e29_hist_even_main.txt`) |
+
+
+# Part 7: sixth pass (`cuda/fpmp`, CUB argmin/argmax, small atomics, review follow-ups)
+
+Run on 14 December 2026 against CCCL `main` at a79a155. `cuda/fpmp` (the double-float and double-double
+types `fp32mp2` / `fp64mp2`) is only in `main`, not in the CCCL that ships with CUDA 13.5.
+
+## Reported
+
+| Problem | Where | Reproducer |
+|---|---|---|
+| `fp64mp2` `sinpi`, `cospi`, `sincospi` added both limbs into one `double`. On the host they computed `sin(x * pi)`, which is wrong once `pi * x` is large: `sinpi(2^53)` = -0.89, `cospi(1e17)` = -0.53. On host and device the parity and fraction held by the low limb were lost: `cospi` of 2^53 + 1, held as (2^53, 1), is +1 on the device instead of -1. Accuracy was that of a `double` (about 2^-34 relative next to integers). The PR splits each limb exactly and uses the double-double sin/cos kernel: at most 3.6u^2 (u = 2^-53) from 2^-1070 to 2^1022 against binary128, host and device bit-identical. Device cost goes from 0.64 to 4.6 ms for 2^22 arguments, the same as `fp64mp2` `sin`. Partly listed in #12550 (host values at integers and at `DBL_MAX`). | fix PR [#13284](https://github.com/NVIDIA/cccl/pull/13284) | `src/e30/fpmp_sinpi_points.cu`, `src/e30/fpmp_sinpi_sweep.cu`, `src/e30/sinpi_bench.cu` |
+
+Review follow-ups on earlier PRs: #13267 (`hypot`) was merged. #13257 failed Clang CI on a sign comparison in the new
+test (fixed in 3fd3b4d). #13248 had host-only `constexpr` helpers called from device code (nvcc #20013-D, fixed in
+99c5de5). On #13269 the maintainer replaced the retry with scaling to the top of the range (b0ea2dd); a divisor with a
+zero component can still flush a subnormal dividend component, `(2^1023, 2^-1074) / (2^-1022, 0)` gives `(inf, 0)`
+instead of `(inf, 2^-52)`; a direct `(a / c, b / c)` branch was offered in the thread.
+
+## Checked, no problem found
+
+| Area | What was checked | Result |
+|---|---|---|
+| `cuda::fp32mp2` / `fp64mp2` math (46 functions) | random sweeps against binary128, host and device | `fp32mp2` within its documented bounds; `fp64mp2` functions documented as `double` fallbacks reach `double` accuracy only, as documented (`results/e30_fpmp_main.txt`) |
+| `fp64mp2` `sin`, `cos`, `tan` next to multiples of pi/2 (m up to 2^19, offsets from 2^-50) | 2^17 arguments each, both signs, host and device | at most 2.7u^2 (sin, cos) and 4.4u^2 (tan), inside the documented 2.9u^2 and 6.9u^2 (`results/e30_fpmp_sincos_*.txt`) |
+| `cub::DeviceReduce` `ArgMin`, `ArgMax`, `ArgMinMax` | ±inf, extremes and ties at n = 1 to 3M, and n = 2^31 + 5 and 3e9 through iterators | correct (`results/e30_argminmax_main.txt`) |
+| `cuda::atomic_ref<__half>` / `<__nv_bfloat16>` add, sub, min, max, exchange, CAS | host, global and shared memory | correct; `fetch_min` / `fetch_max` with a NaN already stored follow the same rule as `float` (`results/e30_atomic_half_main.txt`) |
+| `cuda::std::inplace_vector` | differential fuzz against `std::vector`, 300 seeds, capacities 1, 8 and 33, ASan and UBSan | no mismatch, no leaked object |

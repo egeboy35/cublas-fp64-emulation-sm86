@@ -1,0 +1,15 @@
+x                      sinpi host               sinpi device             | cospi host               cospi device            
+-0x0p+0                0x0p+0                   0x0p+0                   | 0x1p+0                   0x1p+0                  
+0x1p+0                 0x1.1a62633145c07p-53    0x0p+0                   | -0x1p+0                  -0x1p+0                 
+-0x1p+0                -0x1.1a62633145c07p-53   -0x0p+0                  | -0x1p+0                  -0x1p+0                 
+0x1p+1                 -0x1.1a62633145c07p-52   0x0p+0                   | 0x1p+0                   0x1p+0                  
+0x1p-1                 0x1p+0                   0x1p+0                   | 0x1.1a62633145c07p-54    0x0p+0                  
+0x1.8p+0               -0x1p+0                  -0x1p+0                  | -0x1.a79394c9e8a0ap-53   0x0p+0                  
+0x1.e848p+19           -0x1.eacd7c60e9693p-33   0x0p+0                   | 0x1p+0                   0x1p+0                  
+0x1.e8481p+19          0x1p+0                   0x1p+0                   | 0x1.38384299fe416p-32    0x0p+0                  
+0x1.0000000000001p+52  -0x1.3554dd7c0ea9dp-2    0x0p+0                   | -0x1.e81496fce554cp-1    -0x1p+0                 
+0x1p+53                -0x1.c901ef76de2acp-1    0x0p+0                   | 0x1.cdaf2beee1467p-2     0x1p+0                  
+0x1.6345785d8ap+56     -0x1.b229150022687p-1    0x0p+0                   | -0x1.0f6205fbdb716p-1    0x1p+0                  
+0x1.7e43c8800759cp+996 -0x1.ce0fcebb5fec9p-1    0x0p+0                   | -0x1.b91a5746a700cp-2    0x1p+0                  
+0x1.0000000000001p+1000 -0x1.aa4d09f03ecbep-3    0x0p+0                   | 0x1.f4c8fc873e2a7p-1     0x1p+0                  
+sinpi(1 + 2^-60): host 0x1.1a62633145c07p-53 device-equivalent expected -0x1.921fb54442d18p-59

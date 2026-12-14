@@ -1,0 +1,27 @@
+[main]
+complex<float> : 0.885 ms for 67108864 divisions, 75.9 G div/s
+complex<double>: 22.735 ms for 67108864 divisions, 3.0 G div/s
+[before]
+complex<float> : 1.400 ms for 67108864 divisions, 47.9 G div/s
+complex<double>: 31.220 ms for 67108864 divisions, 2.1 G div/s
+[now]
+complex<float> : 1.101 ms for 67108864 divisions, 61.0 G div/s
+complex<double>: 24.684 ms for 67108864 divisions, 2.7 G div/s
+[main]
+complex<float> : 0.892 ms for 67108864 divisions, 75.2 G div/s
+complex<double>: 19.852 ms for 67108864 divisions, 3.4 G div/s
+[before]
+complex<float> : 1.390 ms for 67108864 divisions, 48.3 G div/s
+complex<double>: 25.771 ms for 67108864 divisions, 2.6 G div/s
+[now]
+complex<float> : 0.871 ms for 67108864 divisions, 77.0 G div/s
+complex<double>: 20.515 ms for 67108864 divisions, 3.3 G div/s
+[main] complex<float> : 0.886 ms for 67108864 divisions, 75.8 G div/s complex<double>: 20.009 ms for 67108864 divisions, 3.4 G div/s 
+[before] complex<float> : 1.390 ms for 67108864 divisions, 48.3 G div/s complex<double>: 25.767 ms for 67108864 divisions, 2.6 G div/s 
+[now] complex<float> : 0.871 ms for 67108864 divisions, 77.0 G div/s complex<double>: 20.518 ms for 67108864 divisions, 3.3 G div/s 
+[main] complex<float> : 0.732 ms for 67108864 divisions, 91.7 G div/s complex<double>: 18.909 ms for 67108864 divisions, 3.5 G div/s 
+[before] complex<float> : 1.147 ms for 67108864 divisions, 58.5 G div/s complex<double>: 24.594 ms for 67108864 divisions, 2.7 G div/s 
+[now] complex<float> : 1.063 ms for 67108864 divisions, 63.1 G div/s complex<double>: 21.720 ms for 67108864 divisions, 3.1 G div/s 
+[main] complex<float> : 0.759 ms for 67108864 divisions, 88.5 G div/s complex<double>: 19.094 ms for 67108864 divisions, 3.5 G div/s 
+[before] complex<float> : 1.139 ms for 67108864 divisions, 58.9 G div/s complex<double>: 24.593 ms for 67108864 divisions, 2.7 G div/s 
+[now] complex<float> : 0.876 ms for 67108864 divisions, 76.7 G div/s complex<double>: 20.556 ms for 67108864 divisions, 3.3 G div/s 

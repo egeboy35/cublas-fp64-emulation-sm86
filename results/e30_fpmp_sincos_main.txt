@@ -1,0 +1,6 @@
+sin: max error host 2.7 u^2, device 2.7 u^2; 0 of 131072 above the documented bound; worst x = 20115.27087802968201781432
+    max host error by |reduced argument|: >1e-2 2.7, >1e-5 2.0, >1e-8 1.9, >1e-11 1.3, >1e-14 0.9, smaller 0.9
+cos: max error host 2.0 u^2, device 2.0 u^2; 0 of 131072 above the documented bound; worst x = 2455.152364030293813209932
+    max host error by |reduced argument|: >1e-2 1.9, >1e-5 2.0, >1e-8 1.8, >1e-11 1.4, >1e-14 0.9, smaller 0.9
+tan: max error host 4.1 u^2, device 4.1 u^2; 0 of 131072 above the documented bound; worst x = 15.70796322195848399274443
+    max host error by |reduced argument|: >1e-2 3.9, >1e-5 4.1, >1e-8 4.1, >1e-11 3.6, >1e-14 3.3, smaller 3.5

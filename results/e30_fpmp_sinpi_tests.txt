@@ -1,0 +1,41 @@
+## build libcudacxx/test/libcudacxx/cuda/fp/units/fpmp/math_trigpi_fp64mp2.pass.cpp (c++17)
+Testing on host:
+Testing on device:
+CUDA devices found: 1
+Device 0: "NVIDIA GeForce RTX 3070 Laptop GPU", Selected, SM86, 8589410304 [bytes]
+exit=0
+## build libcudacxx/test/libcudacxx/cuda/fp/units/fpmp/math_trigpi_fp64mp2.pass.cpp (c++20)
+Testing on host:
+Testing on device:
+CUDA devices found: 1
+Device 0: "NVIDIA GeForce RTX 3070 Laptop GPU", Selected, SM86, 8589410304 [bytes]
+exit=0
+## build libcudacxx/test/libcudacxx/cuda/fp/units/fpmp/math_trig.pass.cpp (c++17)
+Testing on host:
+Testing on device:
+CUDA devices found: 1
+Device 0: "NVIDIA GeForce RTX 3070 Laptop GPU", Selected, SM86, 8589410304 [bytes]
+exit=0
+## build libcudacxx/test/libcudacxx/cuda/fp/units/fpmp/math.pass.cpp (c++17)
+Testing on host:
+Testing on device:
+CUDA devices found: 1
+Device 0: "NVIDIA GeForce RTX 3070 Laptop GPU", Selected, SM86, 8589410304 [bytes]
+exit=0
+## build libcudacxx/test/libcudacxx/cuda/fp/units/fpmp/math_special_values.pass.cpp (c++17)
+Testing on host:
+Testing on device:
+CUDA devices found: 1
+Device 0: "NVIDIA GeForce RTX 3070 Laptop GPU", Selected, SM86, 8589410304 [bytes]
+exit=0
+## build libcudacxx/test/libcudacxx/cuda/fp/units/fpmp/math_reduction.pass.cpp (c++17)
+Testing on host:
+Testing on device:
+CUDA devices found: 1
+Device 0: "NVIDIA GeForce RTX 3070 Laptop GPU", Selected, SM86, 8589410304 [bytes]
+exit=0
+## new test against main
+## build /root/lab/wt-sinpi/libcudacxx/test/libcudacxx/cuda/fp/units/fpmp/math_trigpi_fp64mp2.pass.cpp (c++17)
+Testing on host:
+trigpi_main: /root/lab/wt-sinpi/libcudacxx/test/libcudacxx/cuda/fp/units/fpmp/math_trigpi_fp64mp2.pass.cpp:114: void test_accuracy() [with MP2 = cuda::__4::fpmp2<double, cuda::__4::fpmp2_accuracy::mid>]: Assertion `rel_err_u2(cuda::sinpi(x), c.sin_hi, c.sin_lo) <= 4.0' failed.
+exit=134
