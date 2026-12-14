@@ -1,4 +1,5 @@
-param([string]$since = "2026-12-14T08:00:00Z", [int[]]$prs = @(13269,13265,13263,13259,13257,13253,13250,13248,13234,13284))
+param([string]$since = "2026-12-14T08:00:00Z", [string]$list = "13284,13269,13265,13263,13259,13257,13253,13250,13248,13234,13232,13230,13220,13212,13209,13204,13289")
+$prs = $list -split ',' | ForEach-Object { [int]$_ }
 foreach ($n in $prs) {
   $items = @()
   $items += (gh api "repos/NVIDIA/cccl/issues/$n/comments?since=$since&per_page=50" | ConvertFrom-Json) | ForEach-Object { [pscustomobject]@{t=$_.created_at; u=$_.user.login; k="c"; b=$_.body} }

@@ -1,0 +1,16 @@
+=== ilogb (cd03247e1 Do not use `FLT_TRUE_MIN` and `DBL_TRUE_MIN` in th)
+/root/lab/wt-ilogb/libcudacxx/include/cuda/std/__cmath/exponential_functions.h:721:8: error: ‘(1.84467441e+19f * 1.84467441e+19f)’ is not a constant expression
+/root/lab/wt-ilogb/libcudacxx/include/cuda/std/__cmath/exponential_functions.h:721:8: error: ‘(1.84467441e+19f * 1.84467441e+19f)’ is not a constant expression
+/root/lab/wt-ilogb/libcudacxx/include/cuda/std/__cmath/exponential_functions.h:721:8: error: ‘(1.84467441e+19f * 1.84467441e+19f)’ is not a constant expression
+runtime: (1,0)/(2^-20,0) = (0x1p+20, 0x0p+0); (2^-140,2^-141)/(2^-149,0) = (0x1p+9, 0x1p+8)
+runtime: (3e38,2^-149)/(1,0) = (0x1.c363ccp+127, 0x1p-149) [exact imag 0x1p-149]; (2^1023,2^-1074)/(2^-1022,0) = (inf, 0x1p-52) [exact imag 0x1p-52]
+=== cdiv (4dc159eb0 Make the dividend scaling in complex division chea)
+constexpr: (0,0)/(2^-149,0) = (0x0p+0, 0x0p+0); (1,0)/(2^-20,0) = (0x1p+20, 0x0p+0) [expect 0x1p+20]
+constexpr: (2^-140,2^-141)/(2^-149,0) = (0x1p+9, 0x1p+8) [expect 0x1p+9, 0x1p+8]; /(2^-148,2^-149) = (0x1p+8, 0x0p+0)
+runtime: (1,0)/(2^-20,0) = (0x1p+20, 0x0p+0); (2^-140,2^-141)/(2^-149,0) = (0x1p+9, 0x1p+8)
+runtime: (3e38,2^-149)/(1,0) = (0x1.c363ccp+127, 0x0p+0) [exact imag 0x1p-149]; (2^1023,2^-1074)/(2^-1022,0) = (inf, 0x0p+0) [exact imag 0x1p-52]
+=== both (0f9da6ed1 Merge remote-tracking branch 'fork/fix-complex-div)
+constexpr: (0,0)/(2^-149,0) = (0x0p+0, 0x0p+0); (1,0)/(2^-20,0) = (0x1p+20, 0x0p+0) [expect 0x1p+20]
+constexpr: (2^-140,2^-141)/(2^-149,0) = (0x1p+9, 0x1p+8) [expect 0x1p+9, 0x1p+8]; /(2^-148,2^-149) = (0x1p+8, 0x0p+0)
+runtime: (1,0)/(2^-20,0) = (0x1p+20, 0x0p+0); (2^-140,2^-141)/(2^-149,0) = (0x1p+9, 0x1p+8)
+runtime: (3e38,2^-149)/(1,0) = (0x1.c363ccp+127, 0x0p+0) [exact imag 0x1p-149]; (2^1023,2^-1074)/(2^-1022,0) = (inf, 0x0p+0) [exact imag 0x1p-52]

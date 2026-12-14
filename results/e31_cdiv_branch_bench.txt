@@ -1,0 +1,11 @@
+patched
+4dc159e: float general 1.880 ms, float real-divisor 1.705 ms, double general 33.257 ms, double real-divisor 36.783 ms
+branch:  float general 1.676 ms, float real-divisor 0.684 ms, double general 28.953 ms, double real-divisor 14.190 ms
+4dc159e: float general 1.642 ms, float real-divisor 1.475 ms, double general 27.959 ms, double real-divisor 27.509 ms
+branch:  float general 1.774 ms, float real-divisor 0.719 ms, double general 30.284 ms, double real-divisor 14.580 ms
+4dc159e: float general 1.827 ms, float real-divisor 1.640 ms, double general 30.974 ms, double real-divisor 30.673 ms
+branch:  float general 1.934 ms, float real-divisor 0.787 ms, double general 33.333 ms, double real-divisor 16.045 ms
+4dc159e: float general 1.938 ms, float real-divisor 1.740 ms, double general 32.574 ms, double real-divisor 32.603 ms
+branch:  float general 1.993 ms, float real-divisor 0.806 ms, double general 34.377 ms, double real-divisor 16.527 ms
+old SASS lines: 2032
+new SASS lines: 2288

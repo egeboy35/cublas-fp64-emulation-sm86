@@ -1,0 +1,7 @@
+Added in 2cd007e. A finite divisor with exactly one zero component (checked on the original `__c` and `__d`, before any normalization) now divides each part of a finite dividend directly, `(a / c, b / c)` or `(b / d, -a / d)`; zero, infinite and NaN divisors and non-finite dividends take the existing path unchanged.
+
+While testing it I found that on 4dc159e the case is worse than a lost bit: with `FLT_MAX` as the large component, `complex<float>(FLT_MAX, 3 * FLT_TRUE_MIN) / complex<float>(1, 0)` is not a constant expression ("floating-point error" in the scaled quotient), so the extended `test_small_component` failed to compile under `static_assert`. `main` handles both this and the flushed component.
+
+Tests: `test_small_component` now also runs with `numeric_limits<T>::max()` as the large component (runtime and constant evaluation, real and imaginary divisor), and `test_one_component_divisor` checks `(2^1023, 2^-1074) / (2^-1022, 0) == (inf, 2^-52)` and the purely imaginary divisor case `(2^-1074, 2^1023) / (0, 2^-1022) == (inf, -2^-52)` on host and device. `complex_divide_range`, `complex_divide_complex`, `scalar_divide_complex` and `complex_divide_scalar` pass in C++17 and C++20 on host and device (sm_86).
+
+Cost, 2^20 threads with 64 dependent divisions, RTX 3070 Laptop, four alternating runs (this GPU throttles, so the spread is large): the general path changes by -11% to +8% against 4dc159e, and divisions by a real divisor take about half the time. @miscco, if you would rather keep the general path untouched, the commit reverts cleanly.

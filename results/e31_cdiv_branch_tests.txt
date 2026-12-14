@@ -1,0 +1,60 @@
+test patched
+ libcudacxx/include/cuda/std/__complex/complex.h    | 11 +++++-
+ .../complex.ops/complex_divide_range.pass.cpp      | 40 ++++++++++++++++------
+ 2 files changed, 39 insertions(+), 12 deletions(-)
+## build libcudacxx/test/libcudacxx/std/numerics/complex.number/complex.ops/complex_divide_range.pass.cpp (c++17)
+Testing on host:
+Testing on device:
+CUDA devices found: 1
+Device 0: "NVIDIA GeForce RTX 3070 Laptop GPU", Selected, SM86, 8589410304 [bytes]
+exit=0
+## build libcudacxx/test/libcudacxx/std/numerics/complex.number/complex.ops/complex_divide_range.pass.cpp (c++20)
+Testing on host:
+Testing on device:
+CUDA devices found: 1
+Device 0: "NVIDIA GeForce RTX 3070 Laptop GPU", Selected, SM86, 8589410304 [bytes]
+exit=0
+## build libcudacxx/test/libcudacxx/std/numerics/complex.number/complex.ops/complex_divide_complex.pass.cpp (c++17)
+Testing on host:
+Testing on device:
+CUDA devices found: 1
+Device 0: "NVIDIA GeForce RTX 3070 Laptop GPU", Selected, SM86, 8589410304 [bytes]
+exit=0
+## build libcudacxx/test/libcudacxx/std/numerics/complex.number/complex.ops/complex_divide_complex.pass.cpp (c++20)
+Testing on host:
+Testing on device:
+CUDA devices found: 1
+Device 0: "NVIDIA GeForce RTX 3070 Laptop GPU", Selected, SM86, 8589410304 [bytes]
+exit=0
+## build libcudacxx/test/libcudacxx/std/numerics/complex.number/complex.ops/scalar_divide_complex.pass.cpp (c++17)
+Testing on host:
+Testing on device:
+CUDA devices found: 1
+Device 0: "NVIDIA GeForce RTX 3070 Laptop GPU", Selected, SM86, 8589410304 [bytes]
+exit=0
+## build libcudacxx/test/libcudacxx/std/numerics/complex.number/complex.ops/scalar_divide_complex.pass.cpp (c++20)
+Testing on host:
+Testing on device:
+CUDA devices found: 1
+Device 0: "NVIDIA GeForce RTX 3070 Laptop GPU", Selected, SM86, 8589410304 [bytes]
+exit=0
+## build libcudacxx/test/libcudacxx/std/numerics/complex.number/complex.ops/complex_divide_scalar.pass.cpp (c++17)
+Testing on host:
+Testing on device:
+CUDA devices found: 1
+Device 0: "NVIDIA GeForce RTX 3070 Laptop GPU", Selected, SM86, 8589410304 [bytes]
+exit=0
+## build libcudacxx/test/libcudacxx/std/numerics/complex.number/complex.ops/complex_divide_scalar.pass.cpp (c++20)
+Testing on host:
+Testing on device:
+CUDA devices found: 1
+Device 0: "NVIDIA GeForce RTX 3070 Laptop GPU", Selected, SM86, 8589410304 [bytes]
+exit=0
+## new test against the PR head without the branch
+## build libcudacxx/test/libcudacxx/std/numerics/complex.number/complex.ops/complex_divide_range.pass.cpp (c++20, overlay /root/lab/ovl_cdiv_4dc)
+libcudacxx/test/libcudacxx/std/numerics/complex.number/complex.ops/complex_divide_range.pass.cpp(162): error: expression must have a constant value
+/root/lab/ovl_cdiv_4dc/cuda/std/__complex/complex.h(699): note #2708-D: floating-point error
+libcudacxx/test/libcudacxx/std/numerics/complex.number/complex.ops/complex_divide_range.pass.cpp(163): error: expression must have a constant value
+/root/lab/ovl_cdiv_4dc/cuda/std/__complex/complex.h(699): note #2708-D: floating-point error
+2 errors detected in the compilation of "libcudacxx/test/libcudacxx/std/numerics/complex.number/complex.ops/complex_divide_range.pass.cpp".
+build failed
