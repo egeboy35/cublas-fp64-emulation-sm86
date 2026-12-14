@@ -43,7 +43,7 @@ New `cuda/fp/units/fpmp/math_trigpi_fp64mp2.pass.cpp`, for `fp64mp2`, `fp64mp2_l
 
 It fails on `main` and passes here in C++17 and C++20, on host and device. `math_trig`, `math`, `math_special_values` and `math_reduction` still pass.
 
-Related: #12550 (its `fp64mp2` `sinpi` / `cospi` host items).
+Fixes #13289. Related: #12550 (its `fp64mp2` `sinpi` / `cospi` host items).
 
 Written with Claude (Opus 5.5); I ran every number above on the hardware listed.
 

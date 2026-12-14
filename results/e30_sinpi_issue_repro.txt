@@ -1,0 +1,8 @@
+== main
+sinpi(2^53):         host -0x1.c901ef76de2acp-1, device 0x0p+0, expected 0
+cospi((2^53, 1)):    host 0x1.cdaf2beee1467p-2, device 0x1p+0, expected -1
+sinpi((1, 2^-60)):   host 0x1.1a62633145c07p-53, device 0x0p+0, expected -0x1.921fb54442d18p-59
+== fix
+sinpi(2^53):         host 0x0p+0, device 0x0p+0, expected 0
+cospi((2^53, 1)):    host -0x1p+0, device -0x1p+0, expected -1
+sinpi((1, 2^-60)):   host -0x1.921fb54442d18p-59, device -0x1.921fb54442d18p-59, expected -0x1.921fb54442d18p-59

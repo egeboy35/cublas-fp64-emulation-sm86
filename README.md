@@ -23,6 +23,9 @@ Tests of the CUDA 13.5 toolkit and of the cuBLAS that ships with CUDA 13.5.1, on
 | CCCL: `complex` division overflows to `inf` when the dividend is large: about 3% of random `complex<__half>` divisions, and `complex<float>` cases such as a quotient of 7e14. The fix gives 0 spurious `inf` and at most 2 eps. | issue [#13268](https://github.com/NVIDIA/cccl/issues/13268), fix PR [#13269](https://github.com/NVIDIA/cccl/pull/13269) |
 | CCCL: three argument `cuda::std::hypot` returns `inf` for `float` results near 2e19 (7.1M of the x = y = z inputs in [1e18, 2^64)), and 0 for `double` subnormals. | issue [#13266](https://github.com/NVIDIA/cccl/issues/13266), fix PR [#13267](https://github.com/NVIDIA/cccl/pull/13267) |
 | CCCL: host `cuda::std::fma` for `__half` / `__nv_bfloat16` rounds twice (311 and 17341 wrong results in 20M triples); the device is exact. | issue [#13262](https://github.com/NVIDIA/cccl/issues/13262), fix PR [#13263](https://github.com/NVIDIA/cccl/pull/13263) |
+| cuSOLVER: `sytrf` (legacy `cusolverDnDsytrf` and the new `cusolverDnXsytrf` / `Xhetrf`) returns `info = 0` for exactly singular matrices: a 1x1 zero matrix, and lower-fill cases at n = 127, 128, 255. CUDA 13.3 and 13.5.1. | NVIDIA bug 7243558, [Part 8](#part-8-cuda-math-libraries-cusolver-cufft-curand-133-vs-1351) |
+| cuSOLVER: `cusolverDnDgesvdaStridedBatched` returns NaN singular values with `info = 0` once an entry reaches about 1.3e154 (well-conditioned matrix; the Gram matrix overflows), and drops the smallest ones below about 1e-161. The float version is fine. | NVIDIA bug 7243563, [Part 8](#part-8-cuda-math-libraries-cusolver-cufft-curand-133-vs-1351) |
+| CCCL: `fp64mp2` `sinpi` / `cospi` wrong for large arguments on the host and ignore the low limb on host and device. | issue [#13289](https://github.com/NVIDIA/cccl/issues/13289), fix PR [#13284](https://github.com/NVIDIA/cccl/pull/13284) |
 
 All numbers come from a single laptop GPU. See [Setup](#setup) for versions and clocks.
 
@@ -380,3 +383,29 @@ instead of `(inf, 2^-52)`; a direct `(a / c, b / c)` branch was offered in the t
 | `cub::DeviceReduce` `ArgMin`, `ArgMax`, `ArgMinMax` | ±inf, extremes and ties at n = 1 to 3M, and n = 2^31 + 5 and 3e9 through iterators | correct (`results/e30_argminmax_main.txt`) |
 | `cuda::atomic_ref<__half>` / `<__nv_bfloat16>` add, sub, min, max, exchange, CAS | host, global and shared memory | correct; `fetch_min` / `fetch_max` with a NaN already stored follow the same rule as `float` (`results/e30_atomic_half_main.txt`) |
 | `cuda::std::inplace_vector` | differential fuzz against `std::vector`, 300 seeds, capacities 1, 8 and 33, ASan and UBSan | no mismatch, no leaked object |
+
+
+# Part 8: CUDA math libraries (cuSOLVER, cuFFT, cuRAND), 13.3 vs 13.5.1
+
+Run on 14 December 2026. The libraries that ship with CUDA 13.3 (installed) against those of CUDA 13.5.1 (redistributable
+archives, sha256 verified, nothing installed system-wide): cuSOLVER 12.2.6.9 vs 12.4.2.4, cuFFT 12.3.0.29 vs 12.5.0.65,
+cuRAND 10.4.3 vs 10.4.5. Each test binary is built once and run against both versions with `LD_LIBRARY_PATH`.
+
+On the same day NVIDIA answered bug 7236709 (Part 1): they reproduced the cuBLAS 13.11 Inf to NaN regression and passed it
+to the cuBLAS team.
+
+## Reported
+
+| Problem | Where | Reproducer |
+|---|---|---|
+| `cusolverDnDsytrf` returns `info = 0` for exactly singular symmetric matrices, although D has an exact zero on its diagonal (documented: `info = i > 0` when D(i,i) is exactly zero). A 1x1 zero matrix gives 0 for both fills; `diag(1..127)` with D(64,64) = 0 gives 0 with the lower fill and 64 with the upper; random matrices with a zero row and column give 0 with the lower fill at n = 127, 128 and 255. The new 64-bit `cusolverDnXsytrf` and `Xhetrf` (new in cuSOLVER 12.4) give the same `info`. Same in CUDA 13.3 and 13.5.1. | NVIDIA bug 7243558 | `src/e31/repro_sytrf.cu`, `src/e31/sytrf_singular.cu` |
+| `cusolverDnDgesvdaStridedBatched` forms A^T A without scaling A. For `2^k * diag(1..16)` (condition number 16) it returns NaN singular values with `status = 0` and `info = 0` from k = 508 (entries 1.3e154) on, and `info = 12` with the smallest singular values 0 from k = -540 (entries 4e-162) down. `gesvd` is exact at every k, and `SgesvdaStridedBatched` scales exactly from 2^-120 to 2^120. Same in CUDA 13.3 and 13.5.1. | NVIDIA bug 7243563 | `src/e31/repro_gesvda.cu`, `src/e31/gesvda_scale.cu` |
+
+## Checked, no problem found
+
+| Area | What was checked | Result |
+|---|---|---|
+| cuSOLVER dense routines under scaling | `syevd`, `syevdx`, `syevj`, `syevjBatched`, `gesvd`, `gesvdj`, `gesvdjBatched`, `gesvdp`, `geqrf`, `potrf`, `getrf`, `Xgeev` on `2^k * A`, k from -1000 to 1000 (double) and -120 to 120 (float) | scale exactly apart from `gesvdaStridedBatched` (reported) and float subnormal effects at 2^-120 (`results/e31_cusolver_scale.txt`) |
+| New in cuSOLVER 12.4: `Xsytrf` + `Xsytrs`, `Xhetrf` + `Xhetrs`, `XsygvStridedBatched` | 25 sizes up to 1000, both fills, `lda > n`, zero-diagonal and singular inputs, S/D/C/Z; `XsygvStridedBatched` for 10 sizes, batches 1, 3, 17, an indefinite B in one batch member | solves within 21 eps backward error; singular cases as in bug 7243558; `XsygvStridedBatched` residual at most 5 eps for itype 1 and the bad B reported per batch member; itype 2 and 3 return `CUSOLVER_STATUS_NOT_SUPPORTED` (`results/e31_cusolver_new.txt`) |
+| cuFFT C2C, R2C, C2R (float) and Z2Z | every n from 1 to 2048 and 20 large sizes up to 4194301 (primes, prime powers, 2^20 + 1), against Z2Z and Z2Z against a `long double` naive DFT for n up to 1024 | identical errors in 12.3 and 12.5; float at most 3.8e-7 * log2 n, Z2Z at most 7.3e-16 * log2 n (`results/e31_cufft_*.txt`) |
+| cuRAND host API | 9 generators x 5 orderings x 10 distributions, 2^20 values each, both versions | bitwise identical between 10.4.3 and 10.4.5, every uniform in (0, 1], offsets honoured where supported (`results/e31_curand_*.txt`). MTGP32, MT19937 and PHILOX accept an odd `n` for the normal distributions although the docs ask for an even one; they write exactly `n` values, so not reported (`results/e31_curand_odd.txt`). |

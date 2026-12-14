@@ -1,0 +1,385 @@
+# curand version 10405, n = 1048576
+XORWOW   DEFAULT d1 u32                    status=0 hash=678fd664295ab079 out_of_range=0 nonfinite=0 mean=2.14735e+09 var=1.537e+18
+XORWOW   DEFAULT d1 uniform f (0,1]        status=0 hash=36074777317867ef out_of_range=0 nonfinite=0 mean=0.499969 var=0.0833212
+XORWOW   DEFAULT d1 uniform d (0,1]        status=0 hash=ebf6af2630056e42 out_of_range=0 nonfinite=0 mean=0.499936 var=0.0833578
+XORWOW   DEFAULT d1 normal f (1,2)         status=0 hash=92f5ff91174ac5de out_of_range=0 nonfinite=0 mean=0.999109 var=4.00367
+XORWOW   DEFAULT d1 normal d (1,2)         status=0 hash=2f337a18d79d7859 out_of_range=0 nonfinite=0 mean=0.999668 var=4.00191
+XORWOW   DEFAULT d1 lognormal f (0,0.5)    status=0 hash=73ca577d1f659de8 out_of_range=0 nonfinite=0 mean=1.13302 var=0.364663
+XORWOW   DEFAULT d1 lognormal d (0,0.5)    status=0 hash=b93d6491d38ff6f8 out_of_range=0 nonfinite=0 mean=1.1332 var=0.365999
+XORWOW   DEFAULT d1 poisson 0.25           status=0 hash=e244956124cc6ef6 out_of_range=0 nonfinite=0 mean=0.249969 var=0.249767
+XORWOW   DEFAULT d1 poisson 7.5            status=0 hash=751ad0b24885d227 out_of_range=0 nonfinite=0 mean=7.49991 var=7.49005
+XORWOW   DEFAULT d1 poisson 1000           status=0 hash=44f9c15b3918bb9e out_of_range=0 nonfinite=0 mean=1000 var=999.583
+XORWOW   DEFAULT d1 poisson 1e+06          status=104
+XORWOW   DEFAULT d1 offset 1000            status=0 offset_matches=1
+XORWOW   BEST    d1 u32                    status=0 hash=678fd664295ab079 out_of_range=0 nonfinite=0 mean=2.14735e+09 var=1.537e+18
+XORWOW   BEST    d1 uniform f (0,1]        status=0 hash=36074777317867ef out_of_range=0 nonfinite=0 mean=0.499969 var=0.0833212
+XORWOW   BEST    d1 uniform d (0,1]        status=0 hash=ebf6af2630056e42 out_of_range=0 nonfinite=0 mean=0.499936 var=0.0833578
+XORWOW   BEST    d1 normal f (1,2)         status=0 hash=92f5ff91174ac5de out_of_range=0 nonfinite=0 mean=0.999109 var=4.00367
+XORWOW   BEST    d1 normal d (1,2)         status=0 hash=2f337a18d79d7859 out_of_range=0 nonfinite=0 mean=0.999668 var=4.00191
+XORWOW   BEST    d1 lognormal f (0,0.5)    status=0 hash=73ca577d1f659de8 out_of_range=0 nonfinite=0 mean=1.13302 var=0.364663
+XORWOW   BEST    d1 lognormal d (0,0.5)    status=0 hash=b93d6491d38ff6f8 out_of_range=0 nonfinite=0 mean=1.1332 var=0.365999
+XORWOW   BEST    d1 poisson 0.25           status=0 hash=e244956124cc6ef6 out_of_range=0 nonfinite=0 mean=0.249969 var=0.249767
+XORWOW   BEST    d1 poisson 7.5            status=0 hash=751ad0b24885d227 out_of_range=0 nonfinite=0 mean=7.49991 var=7.49005
+XORWOW   BEST    d1 poisson 1000           status=0 hash=44f9c15b3918bb9e out_of_range=0 nonfinite=0 mean=1000 var=999.583
+XORWOW   BEST    d1 poisson 1e+06          status=104
+XORWOW   BEST    d1 offset 1000            status=0 offset_matches=1
+XORWOW   SEEDED  d1 u32                    status=0 hash=9f15b3896eb14e2b out_of_range=0 nonfinite=0 mean=2.14686e+09 var=1.53868e+18
+XORWOW   SEEDED  d1 uniform f (0,1]        status=0 hash=3c2168169646bf58 out_of_range=0 nonfinite=0 mean=0.499855 var=0.0834121
+XORWOW   SEEDED  d1 uniform d (0,1]        status=0 hash=e13efbb66e1d66a6 out_of_range=0 nonfinite=0 mean=0.499851 var=0.0834468
+XORWOW   SEEDED  d1 normal f (1,2)         status=0 hash=49229845fedc6ce4 out_of_range=0 nonfinite=0 mean=0.999333 var=4.00046
+XORWOW   SEEDED  d1 normal d (1,2)         status=0 hash=acd632e70716632a out_of_range=0 nonfinite=0 mean=1.00048 var=4.00374
+XORWOW   SEEDED  d1 lognormal f (0,0.5)    status=0 hash=87cba8f8d4f258b2 out_of_range=0 nonfinite=0 mean=1.13296 var=0.364431
+XORWOW   SEEDED  d1 lognormal d (0,0.5)    status=0 hash=d7cf08d960a983d1 out_of_range=0 nonfinite=0 mean=1.13335 var=0.364311
+XORWOW   SEEDED  d1 poisson 0.25           status=0 hash=502bd4674e3049c3 out_of_range=0 nonfinite=0 mean=0.250675 var=0.250131
+XORWOW   SEEDED  d1 poisson 7.5            status=0 hash=012279c5759f3f62 out_of_range=0 nonfinite=0 mean=7.49996 var=7.51978
+XORWOW   SEEDED  d1 poisson 1000           status=0 hash=cc609f1d71a65399 out_of_range=0 nonfinite=0 mean=1000.01 var=997.795
+XORWOW   SEEDED  d1 poisson 1e+06          status=104
+XORWOW   SEEDED  d1 offset 1000            status=0 offset_matches=1
+XORWOW   LEGACY  d1 u32                    status=0 hash=678fd664295ab079 out_of_range=0 nonfinite=0 mean=2.14735e+09 var=1.537e+18
+XORWOW   LEGACY  d1 uniform f (0,1]        status=0 hash=36074777317867ef out_of_range=0 nonfinite=0 mean=0.499969 var=0.0833212
+XORWOW   LEGACY  d1 uniform d (0,1]        status=0 hash=ebf6af2630056e42 out_of_range=0 nonfinite=0 mean=0.499936 var=0.0833578
+XORWOW   LEGACY  d1 normal f (1,2)         status=0 hash=92f5ff91174ac5de out_of_range=0 nonfinite=0 mean=0.999109 var=4.00367
+XORWOW   LEGACY  d1 normal d (1,2)         status=0 hash=2f337a18d79d7859 out_of_range=0 nonfinite=0 mean=0.999668 var=4.00191
+XORWOW   LEGACY  d1 lognormal f (0,0.5)    status=0 hash=73ca577d1f659de8 out_of_range=0 nonfinite=0 mean=1.13302 var=0.364663
+XORWOW   LEGACY  d1 lognormal d (0,0.5)    status=0 hash=b93d6491d38ff6f8 out_of_range=0 nonfinite=0 mean=1.1332 var=0.365999
+XORWOW   LEGACY  d1 poisson 0.25           status=0 hash=e244956124cc6ef6 out_of_range=0 nonfinite=0 mean=0.249969 var=0.249767
+XORWOW   LEGACY  d1 poisson 7.5            status=0 hash=751ad0b24885d227 out_of_range=0 nonfinite=0 mean=7.49991 var=7.49005
+XORWOW   LEGACY  d1 poisson 1000           status=0 hash=44f9c15b3918bb9e out_of_range=0 nonfinite=0 mean=1000 var=999.583
+XORWOW   LEGACY  d1 poisson 1e+06          status=104
+XORWOW   LEGACY  d1 offset 1000            status=0 offset_matches=1
+XORWOW   DYNAMIC d1 u32                    status=0 hash=d6cdd515cefd36e5 out_of_range=0 nonfinite=0 mean=2.14789e+09 var=1.53676e+18
+XORWOW   DYNAMIC d1 uniform f (0,1]        status=0 hash=e75ff150a28bb142 out_of_range=0 nonfinite=0 mean=0.500096 var=0.0833077
+XORWOW   DYNAMIC d1 uniform d (0,1]        status=0 hash=3ed8e4992423b4c7 out_of_range=0 nonfinite=0 mean=0.500143 var=0.0832964
+XORWOW   DYNAMIC d1 normal f (1,2)         status=0 hash=ab1f12fd4ca25e0c out_of_range=0 nonfinite=0 mean=0.996636 var=4.00099
+XORWOW   DYNAMIC d1 normal d (1,2)         status=0 hash=89fb930cfa479e74 out_of_range=0 nonfinite=0 mean=0.999486 var=4.00136
+XORWOW   DYNAMIC d1 lognormal f (0,0.5)    status=0 hash=77242f245e2953b3 out_of_range=0 nonfinite=0 mean=1.13223 var=0.364827
+XORWOW   DYNAMIC d1 lognormal d (0,0.5)    status=0 hash=e3a2af23d9f424b4 out_of_range=0 nonfinite=0 mean=1.1334 var=0.367
+XORWOW   DYNAMIC d1 poisson 0.25           status=0 hash=544486220c548eb0 out_of_range=0 nonfinite=0 mean=0.249692 var=0.249886
+XORWOW   DYNAMIC d1 poisson 7.5            status=0 hash=67a54dc56e282d18 out_of_range=0 nonfinite=0 mean=7.50003 var=7.49032
+XORWOW   DYNAMIC d1 poisson 1000           status=0 hash=29575d92db18d144 out_of_range=0 nonfinite=0 mean=999.99 var=999.146
+XORWOW   DYNAMIC d1 poisson 1e+06          status=104
+MRG32K3A DEFAULT d1 u32                    status=0 hash=7332ee31cbe156af out_of_range=0 nonfinite=0 mean=2.14866e+09 var=1.53524e+18
+MRG32K3A DEFAULT d1 uniform f (0,1]        status=0 hash=6af1b59d13c209f7 out_of_range=0 nonfinite=0 mean=0.500274 var=0.0832253
+MRG32K3A DEFAULT d1 uniform d (0,1]        status=0 hash=b3e209fae6d464f1 out_of_range=0 nonfinite=0 mean=0.500274 var=0.0832253
+MRG32K3A DEFAULT d1 normal f (1,2)         status=0 hash=67e8d46a610f93e2 out_of_range=0 nonfinite=0 mean=0.999243 var=3.98873
+MRG32K3A DEFAULT d1 normal d (1,2)         status=0 hash=978db30e73bca390 out_of_range=0 nonfinite=0 mean=0.999243 var=3.98873
+MRG32K3A DEFAULT d1 lognormal f (0,0.5)    status=0 hash=20551e58e2cf94c5 out_of_range=0 nonfinite=0 mean=1.13253 var=0.363117
+MRG32K3A DEFAULT d1 lognormal d (0,0.5)    status=0 hash=d123ba0c1b250baf out_of_range=0 nonfinite=0 mean=1.13253 var=0.363117
+MRG32K3A DEFAULT d1 poisson 0.25           status=0 hash=c80d94f173ae0e31 out_of_range=0 nonfinite=0 mean=0.249088 var=0.248946
+MRG32K3A DEFAULT d1 poisson 7.5            status=0 hash=7d6b1def3428a1ea out_of_range=0 nonfinite=0 mean=7.49845 var=7.47802
+MRG32K3A DEFAULT d1 poisson 1000           status=0 hash=c2d115c81a3f8dbd out_of_range=0 nonfinite=0 mean=999.973 var=998.674
+MRG32K3A DEFAULT d1 poisson 1e+06          status=104
+MRG32K3A DEFAULT d1 offset 1000            status=0 offset_matches=1
+MRG32K3A BEST    d1 u32                    status=0 hash=7332ee31cbe156af out_of_range=0 nonfinite=0 mean=2.14866e+09 var=1.53524e+18
+MRG32K3A BEST    d1 uniform f (0,1]        status=0 hash=6af1b59d13c209f7 out_of_range=0 nonfinite=0 mean=0.500274 var=0.0832253
+MRG32K3A BEST    d1 uniform d (0,1]        status=0 hash=b3e209fae6d464f1 out_of_range=0 nonfinite=0 mean=0.500274 var=0.0832253
+MRG32K3A BEST    d1 normal f (1,2)         status=0 hash=67e8d46a610f93e2 out_of_range=0 nonfinite=0 mean=0.999243 var=3.98873
+MRG32K3A BEST    d1 normal d (1,2)         status=0 hash=978db30e73bca390 out_of_range=0 nonfinite=0 mean=0.999243 var=3.98873
+MRG32K3A BEST    d1 lognormal f (0,0.5)    status=0 hash=20551e58e2cf94c5 out_of_range=0 nonfinite=0 mean=1.13253 var=0.363117
+MRG32K3A BEST    d1 lognormal d (0,0.5)    status=0 hash=d123ba0c1b250baf out_of_range=0 nonfinite=0 mean=1.13253 var=0.363117
+MRG32K3A BEST    d1 poisson 0.25           status=0 hash=c80d94f173ae0e31 out_of_range=0 nonfinite=0 mean=0.249088 var=0.248946
+MRG32K3A BEST    d1 poisson 7.5            status=0 hash=7d6b1def3428a1ea out_of_range=0 nonfinite=0 mean=7.49845 var=7.47802
+MRG32K3A BEST    d1 poisson 1000           status=0 hash=c2d115c81a3f8dbd out_of_range=0 nonfinite=0 mean=999.973 var=998.674
+MRG32K3A BEST    d1 poisson 1e+06          status=104
+MRG32K3A BEST    d1 offset 1000            status=0 offset_matches=1
+MRG32K3A SEEDED  d1 u32                    status=0 hash=7332ee31cbe156af out_of_range=0 nonfinite=0 mean=2.14866e+09 var=1.53524e+18
+MRG32K3A SEEDED  d1 uniform f (0,1]        status=0 hash=6af1b59d13c209f7 out_of_range=0 nonfinite=0 mean=0.500274 var=0.0832253
+MRG32K3A SEEDED  d1 uniform d (0,1]        status=0 hash=b3e209fae6d464f1 out_of_range=0 nonfinite=0 mean=0.500274 var=0.0832253
+MRG32K3A SEEDED  d1 normal f (1,2)         status=0 hash=67e8d46a610f93e2 out_of_range=0 nonfinite=0 mean=0.999243 var=3.98873
+MRG32K3A SEEDED  d1 normal d (1,2)         status=0 hash=978db30e73bca390 out_of_range=0 nonfinite=0 mean=0.999243 var=3.98873
+MRG32K3A SEEDED  d1 lognormal f (0,0.5)    status=0 hash=20551e58e2cf94c5 out_of_range=0 nonfinite=0 mean=1.13253 var=0.363117
+MRG32K3A SEEDED  d1 lognormal d (0,0.5)    status=0 hash=d123ba0c1b250baf out_of_range=0 nonfinite=0 mean=1.13253 var=0.363117
+MRG32K3A SEEDED  d1 poisson 0.25           status=0 hash=c80d94f173ae0e31 out_of_range=0 nonfinite=0 mean=0.249088 var=0.248946
+MRG32K3A SEEDED  d1 poisson 7.5            status=0 hash=7d6b1def3428a1ea out_of_range=0 nonfinite=0 mean=7.49845 var=7.47802
+MRG32K3A SEEDED  d1 poisson 1000           status=0 hash=c2d115c81a3f8dbd out_of_range=0 nonfinite=0 mean=999.973 var=998.674
+MRG32K3A SEEDED  d1 poisson 1e+06          status=104
+MRG32K3A SEEDED  d1 offset 1000            status=0 offset_matches=1
+MRG32K3A LEGACY  d1 u32                    status=0 hash=20a0221b697d95f9 out_of_range=0 nonfinite=0 mean=2.14782e+09 var=1.53819e+18
+MRG32K3A LEGACY  d1 uniform f (0,1]        status=0 hash=1d1566d7475ef4d0 out_of_range=0 nonfinite=0 mean=0.500079 var=0.0833853
+MRG32K3A LEGACY  d1 uniform d (0,1]        status=0 hash=46593850e246e3bb out_of_range=0 nonfinite=0 mean=0.500079 var=0.0833853
+MRG32K3A LEGACY  d1 normal f (1,2)         status=0 hash=a0cfad8088a42410 out_of_range=0 nonfinite=0 mean=0.99847 var=4.00197
+MRG32K3A LEGACY  d1 normal d (1,2)         status=0 hash=a03fd294ec56a2ae out_of_range=0 nonfinite=0 mean=0.99847 var=4.00197
+MRG32K3A LEGACY  d1 lognormal f (0,0.5)    status=0 hash=43b9d2378fca96c1 out_of_range=0 nonfinite=0 mean=1.13274 var=0.36418
+MRG32K3A LEGACY  d1 lognormal d (0,0.5)    status=0 hash=91ef07cd9e64fa10 out_of_range=0 nonfinite=0 mean=1.13274 var=0.36418
+MRG32K3A LEGACY  d1 poisson 0.25           status=0 hash=458994f31a506b70 out_of_range=0 nonfinite=0 mean=0.250417 var=0.250435
+MRG32K3A LEGACY  d1 poisson 7.5            status=0 hash=1e0cfa4d04b61fc4 out_of_range=0 nonfinite=0 mean=7.49922 var=7.50165
+MRG32K3A LEGACY  d1 poisson 1000           status=0 hash=e721a5c17d3a1f6e out_of_range=0 nonfinite=0 mean=1000.01 var=998.662
+MRG32K3A LEGACY  d1 poisson 1e+06          status=104
+MRG32K3A LEGACY  d1 offset 1000            status=0 offset_matches=1
+MRG32K3A DYNAMIC d1 u32                    status=0 hash=b5c4c956ba730742 out_of_range=0 nonfinite=0 mean=2.14635e+09 var=1.53784e+18
+MRG32K3A DYNAMIC d1 uniform f (0,1]        status=0 hash=8a7ab59ba3cf635e out_of_range=0 nonfinite=0 mean=0.499737 var=0.0833666
+MRG32K3A DYNAMIC d1 uniform d (0,1]        status=0 hash=ceb04fec10ae0bed out_of_range=0 nonfinite=0 mean=0.499737 var=0.0833666
+MRG32K3A DYNAMIC d1 normal f (1,2)         status=0 hash=3de24a5e704611df out_of_range=0 nonfinite=0 mean=1.00003 var=3.9982
+MRG32K3A DYNAMIC d1 normal d (1,2)         status=0 hash=9ef7f2395dad41ae out_of_range=0 nonfinite=0 mean=1.00003 var=3.9982
+MRG32K3A DYNAMIC d1 lognormal f (0,0.5)    status=0 hash=50ccd17e965b946a out_of_range=0 nonfinite=0 mean=1.13307 var=0.364584
+MRG32K3A DYNAMIC d1 lognormal d (0,0.5)    status=0 hash=0c7a1fe0505a9b03 out_of_range=0 nonfinite=0 mean=1.13307 var=0.364584
+MRG32K3A DYNAMIC d1 poisson 0.25           status=0 hash=bfa72103628aa192 out_of_range=0 nonfinite=0 mean=0.250129 var=0.249809
+MRG32K3A DYNAMIC d1 poisson 7.5            status=0 hash=b6aac317c814f2e6 out_of_range=0 nonfinite=0 mean=7.50354 var=7.5121
+MRG32K3A DYNAMIC d1 poisson 1000           status=0 hash=bad8f87720d951e2 out_of_range=0 nonfinite=0 mean=1000.01 var=999.624
+MRG32K3A DYNAMIC d1 poisson 1e+06          status=104
+MTGP32   DEFAULT d1 u32                    status=0 hash=14ab2796230ccdad out_of_range=0 nonfinite=0 mean=2.14818e+09 var=1.5384e+18
+MTGP32   DEFAULT d1 uniform f (0,1]        status=0 hash=54f30dda12e2478a out_of_range=0 nonfinite=0 mean=0.500166 var=0.0832575
+MTGP32   DEFAULT d1 uniform d (0,1]        status=0 hash=e9ca0936877db173 out_of_range=0 nonfinite=0 mean=0.499994 var=0.0832987
+MTGP32   DEFAULT d1 normal f (1,2)         status=0 hash=dde97afa51dec9fe out_of_range=0 nonfinite=0 mean=0.997872 var=4.00321
+MTGP32   DEFAULT d1 normal d (1,2)         status=0 hash=263d517795377a5e out_of_range=0 nonfinite=0 mean=1.00089 var=4.00857
+MTGP32   DEFAULT d1 lognormal f (0,0.5)    status=0 hash=630c894876043d0c out_of_range=0 nonfinite=0 mean=1.13231 var=0.363625
+MTGP32   DEFAULT d1 lognormal d (0,0.5)    status=0 hash=ac5d6dafdf894f73 out_of_range=0 nonfinite=0 mean=1.13356 var=0.363647
+MTGP32   DEFAULT d1 poisson 0.25           status=0 hash=10d5e36a7d8dd695 out_of_range=0 nonfinite=0 mean=0.250223 var=0.249957
+MTGP32   DEFAULT d1 poisson 7.5            status=0 hash=de344f5f03ddf364 out_of_range=0 nonfinite=0 mean=7.50526 var=7.49994
+MTGP32   DEFAULT d1 poisson 1000           status=0 hash=c579a45105643d76 out_of_range=0 nonfinite=0 mean=999.983 var=998.992
+MTGP32   DEFAULT d1 poisson 1e+06          status=104
+MTGP32   DEFAULT d1 offset 1000            status=0 offset_matches=0
+MTGP32   BEST    d1 u32                    status=0 hash=14ab2796230ccdad out_of_range=0 nonfinite=0 mean=2.14818e+09 var=1.5384e+18
+MTGP32   BEST    d1 uniform f (0,1]        status=0 hash=54f30dda12e2478a out_of_range=0 nonfinite=0 mean=0.500166 var=0.0832575
+MTGP32   BEST    d1 uniform d (0,1]        status=0 hash=e9ca0936877db173 out_of_range=0 nonfinite=0 mean=0.499994 var=0.0832987
+MTGP32   BEST    d1 normal f (1,2)         status=0 hash=dde97afa51dec9fe out_of_range=0 nonfinite=0 mean=0.997872 var=4.00321
+MTGP32   BEST    d1 normal d (1,2)         status=0 hash=263d517795377a5e out_of_range=0 nonfinite=0 mean=1.00089 var=4.00857
+MTGP32   BEST    d1 lognormal f (0,0.5)    status=0 hash=630c894876043d0c out_of_range=0 nonfinite=0 mean=1.13231 var=0.363625
+MTGP32   BEST    d1 lognormal d (0,0.5)    status=0 hash=ac5d6dafdf894f73 out_of_range=0 nonfinite=0 mean=1.13356 var=0.363647
+MTGP32   BEST    d1 poisson 0.25           status=0 hash=10d5e36a7d8dd695 out_of_range=0 nonfinite=0 mean=0.250223 var=0.249957
+MTGP32   BEST    d1 poisson 7.5            status=0 hash=de344f5f03ddf364 out_of_range=0 nonfinite=0 mean=7.50526 var=7.49994
+MTGP32   BEST    d1 poisson 1000           status=0 hash=c579a45105643d76 out_of_range=0 nonfinite=0 mean=999.983 var=998.992
+MTGP32   BEST    d1 poisson 1e+06          status=104
+MTGP32   BEST    d1 offset 1000            status=0 offset_matches=0
+MTGP32   SEEDED  d1 u32                    status=0 hash=14ab2796230ccdad out_of_range=0 nonfinite=0 mean=2.14818e+09 var=1.5384e+18
+MTGP32   SEEDED  d1 uniform f (0,1]        status=0 hash=54f30dda12e2478a out_of_range=0 nonfinite=0 mean=0.500166 var=0.0832575
+MTGP32   SEEDED  d1 uniform d (0,1]        status=0 hash=e9ca0936877db173 out_of_range=0 nonfinite=0 mean=0.499994 var=0.0832987
+MTGP32   SEEDED  d1 normal f (1,2)         status=0 hash=dde97afa51dec9fe out_of_range=0 nonfinite=0 mean=0.997872 var=4.00321
+MTGP32   SEEDED  d1 normal d (1,2)         status=0 hash=263d517795377a5e out_of_range=0 nonfinite=0 mean=1.00089 var=4.00857
+MTGP32   SEEDED  d1 lognormal f (0,0.5)    status=0 hash=630c894876043d0c out_of_range=0 nonfinite=0 mean=1.13231 var=0.363625
+MTGP32   SEEDED  d1 lognormal d (0,0.5)    status=0 hash=ac5d6dafdf894f73 out_of_range=0 nonfinite=0 mean=1.13356 var=0.363647
+MTGP32   SEEDED  d1 poisson 0.25           status=0 hash=10d5e36a7d8dd695 out_of_range=0 nonfinite=0 mean=0.250223 var=0.249957
+MTGP32   SEEDED  d1 poisson 7.5            status=0 hash=de344f5f03ddf364 out_of_range=0 nonfinite=0 mean=7.50526 var=7.49994
+MTGP32   SEEDED  d1 poisson 1000           status=0 hash=c579a45105643d76 out_of_range=0 nonfinite=0 mean=999.983 var=998.992
+MTGP32   SEEDED  d1 poisson 1e+06          status=104
+MTGP32   SEEDED  d1 offset 1000            status=0 offset_matches=0
+MTGP32   LEGACY  d1 u32                    status=0 hash=c1f47764d0f15718 out_of_range=0 nonfinite=0 mean=2.14651e+09 var=1.53591e+18
+MTGP32   LEGACY  d1 uniform f (0,1]        status=0 hash=24faae04a261ff82 out_of_range=0 nonfinite=0 mean=0.499833 var=0.0833771
+MTGP32   LEGACY  d1 uniform d (0,1]        status=0 hash=1ee8d30532108fd4 out_of_range=0 nonfinite=0 mean=0.500058 var=0.0833163
+MTGP32   LEGACY  d1 normal f (1,2)         status=0 hash=d803357c727886cf out_of_range=0 nonfinite=0 mean=0.998118 var=4.00491
+MTGP32   LEGACY  d1 normal d (1,2)         status=0 hash=712f28055662284b out_of_range=0 nonfinite=0 mean=0.998763 var=3.99268
+MTGP32   LEGACY  d1 lognormal f (0,0.5)    status=0 hash=624f54f84c8f66f0 out_of_range=0 nonfinite=0 mean=1.13203 var=0.364549
+MTGP32   LEGACY  d1 lognormal d (0,0.5)    status=0 hash=bfd4177a071d20b1 out_of_range=0 nonfinite=0 mean=1.13287 var=0.363983
+MTGP32   LEGACY  d1 poisson 0.25           status=0 hash=b9a58251bcc169c3 out_of_range=0 nonfinite=0 mean=0.249825 var=0.25
+MTGP32   LEGACY  d1 poisson 7.5            status=0 hash=6f4ed65be67e67a2 out_of_range=0 nonfinite=0 mean=7.49855 var=7.49645
+MTGP32   LEGACY  d1 poisson 1000           status=0 hash=bd567f14e3970b40 out_of_range=0 nonfinite=0 mean=999.971 var=999.919
+MTGP32   LEGACY  d1 poisson 1e+06          status=104
+MTGP32   LEGACY  d1 offset 1000            status=0 offset_matches=0
+MTGP32   DYNAMIC d1 u32                    status=0 hash=f683b0086ab86f2b out_of_range=0 nonfinite=0 mean=2.14762e+09 var=1.53914e+18
+MTGP32   DYNAMIC d1 uniform f (0,1]        status=0 hash=2198c5c414807c7e out_of_range=0 nonfinite=0 mean=0.500166 var=0.0833315
+MTGP32   DYNAMIC d1 uniform d (0,1]        status=0 hash=bd2e380c2c1b4652 out_of_range=0 nonfinite=0 mean=0.500388 var=0.0833463
+MTGP32   DYNAMIC d1 normal f (1,2)         status=0 hash=cfd0e389beee7f96 out_of_range=0 nonfinite=0 mean=0.997095 var=3.99924
+MTGP32   DYNAMIC d1 normal d (1,2)         status=0 hash=b4ad3de7735801e2 out_of_range=0 nonfinite=0 mean=0.999375 var=4.00343
+MTGP32   DYNAMIC d1 lognormal f (0,0.5)    status=0 hash=53a2629d418c2bbd out_of_range=0 nonfinite=0 mean=1.13318 var=0.364545
+MTGP32   DYNAMIC d1 lognormal d (0,0.5)    status=0 hash=4644b2fd150e1a6f out_of_range=0 nonfinite=0 mean=1.13291 var=0.364279
+MTGP32   DYNAMIC d1 poisson 0.25           status=0 hash=3183c84efe236cd0 out_of_range=0 nonfinite=0 mean=0.250289 var=0.250978
+MTGP32   DYNAMIC d1 poisson 7.5            status=0 hash=32a91dfb3137b8cc out_of_range=0 nonfinite=0 mean=7.49879 var=7.50164
+MTGP32   DYNAMIC d1 poisson 1000           status=0 hash=e8065764a3d7e824 out_of_range=0 nonfinite=0 mean=999.98 var=999.025
+MTGP32   DYNAMIC d1 poisson 1e+06          status=104
+MT19937  DEFAULT d1 u32                    status=0 hash=24c3151a45df7493 out_of_range=0 nonfinite=0 mean=2.14709e+09 var=1.53681e+18
+MT19937  DEFAULT d1 uniform f (0,1]        status=0 hash=130e02ce900c915c out_of_range=0 nonfinite=0 mean=0.499995 var=0.0831816
+MT19937  DEFAULT d1 uniform d (0,1]        status=0 hash=2533ae8bbc52bbaf out_of_range=0 nonfinite=0 mean=0.49988 var=0.0833496
+MT19937  DEFAULT d1 normal f (1,2)         status=0 hash=7002ccf041e723ed out_of_range=0 nonfinite=0 mean=0.998795 var=4.00206
+MT19937  DEFAULT d1 normal d (1,2)         status=0 hash=d26410a5ad3496b6 out_of_range=0 nonfinite=0 mean=0.997807 var=4.00216
+MT19937  DEFAULT d1 lognormal f (0,0.5)    status=0 hash=4c7a61f81a58c020 out_of_range=0 nonfinite=0 mean=1.1327 var=0.365029
+MT19937  DEFAULT d1 lognormal d (0,0.5)    status=0 hash=c08e4a52a407fafd out_of_range=0 nonfinite=0 mean=1.13255 var=0.364153
+MT19937  DEFAULT d1 poisson 0.25           status=0 hash=c50fade003f907d7 out_of_range=0 nonfinite=0 mean=0.24958 var=0.249916
+MT19937  DEFAULT d1 poisson 7.5            status=0 hash=953f47330d01cfc0 out_of_range=0 nonfinite=0 mean=7.50001 var=7.50068
+MT19937  DEFAULT d1 poisson 1000           status=0 hash=f99b528428190738 out_of_range=0 nonfinite=0 mean=1000.02 var=1000.04
+MT19937  DEFAULT d1 poisson 1e+06          status=104
+MT19937  DEFAULT d1 offset 1000            status=0 offset_matches=0
+MT19937  BEST    d1 u32                    status=0 hash=c4b9173bb47f06fb out_of_range=0 nonfinite=0 mean=2.14626e+09 var=1.53557e+18
+MT19937  BEST    d1 uniform f (0,1]        status=0 hash=bad94336da13b36e out_of_range=0 nonfinite=0 mean=0.499941 var=0.0833527
+MT19937  BEST    d1 uniform d (0,1]        status=0 hash=060f416418d8ee0f out_of_range=0 nonfinite=0 mean=0.500048 var=0.0832369
+MT19937  BEST    d1 normal f (1,2)         status=0 hash=d20a0fca9388f652 out_of_range=0 nonfinite=0 mean=0.999351 var=3.99473
+MT19937  BEST    d1 normal d (1,2)         status=0 hash=1143fc5dda575161 out_of_range=0 nonfinite=0 mean=0.998205 var=4.00553
+MT19937  BEST    d1 lognormal f (0,0.5)    status=0 hash=8348caa3117d9794 out_of_range=0 nonfinite=0 mean=1.13358 var=0.36529
+MT19937  BEST    d1 lognormal d (0,0.5)    status=0 hash=3dbd243f2885ca57 out_of_range=0 nonfinite=0 mean=1.13246 var=0.364501
+MT19937  BEST    d1 poisson 0.25           status=0 hash=128ca3156db0dc31 out_of_range=0 nonfinite=0 mean=0.24971 var=0.249971
+MT19937  BEST    d1 poisson 7.5            status=0 hash=f603b9c7f2952b84 out_of_range=0 nonfinite=0 mean=7.50106 var=7.5143
+MT19937  BEST    d1 poisson 1000           status=0 hash=a7d5ff0524d14488 out_of_range=0 nonfinite=0 mean=1000.03 var=998.864
+MT19937  BEST    d1 poisson 1e+06          status=104
+MT19937  BEST    d1 offset 1000            status=0 offset_matches=0
+MT19937  SEEDED  d1 u32                    status=0 hash=24c3151a45df7493 out_of_range=0 nonfinite=0 mean=2.14709e+09 var=1.53681e+18
+MT19937  SEEDED  d1 uniform f (0,1]        status=0 hash=130e02ce900c915c out_of_range=0 nonfinite=0 mean=0.499995 var=0.0831816
+MT19937  SEEDED  d1 uniform d (0,1]        status=0 hash=2533ae8bbc52bbaf out_of_range=0 nonfinite=0 mean=0.49988 var=0.0833496
+MT19937  SEEDED  d1 normal f (1,2)         status=0 hash=7002ccf041e723ed out_of_range=0 nonfinite=0 mean=0.998795 var=4.00206
+MT19937  SEEDED  d1 normal d (1,2)         status=0 hash=d26410a5ad3496b6 out_of_range=0 nonfinite=0 mean=0.997807 var=4.00216
+MT19937  SEEDED  d1 lognormal f (0,0.5)    status=0 hash=4c7a61f81a58c020 out_of_range=0 nonfinite=0 mean=1.1327 var=0.365029
+MT19937  SEEDED  d1 lognormal d (0,0.5)    status=0 hash=c08e4a52a407fafd out_of_range=0 nonfinite=0 mean=1.13255 var=0.364153
+MT19937  SEEDED  d1 poisson 0.25           status=0 hash=c50fade003f907d7 out_of_range=0 nonfinite=0 mean=0.24958 var=0.249916
+MT19937  SEEDED  d1 poisson 7.5            status=0 hash=953f47330d01cfc0 out_of_range=0 nonfinite=0 mean=7.50001 var=7.50068
+MT19937  SEEDED  d1 poisson 1000           status=0 hash=f99b528428190738 out_of_range=0 nonfinite=0 mean=1000.02 var=1000.04
+MT19937  SEEDED  d1 poisson 1e+06          status=104
+MT19937  SEEDED  d1 offset 1000            status=0 offset_matches=0
+MT19937  LEGACY  d1 u32                    status=0 hash=24c3151a45df7493 out_of_range=0 nonfinite=0 mean=2.14709e+09 var=1.53681e+18
+MT19937  LEGACY  d1 uniform f (0,1]        status=0 hash=130e02ce900c915c out_of_range=0 nonfinite=0 mean=0.499995 var=0.0831816
+MT19937  LEGACY  d1 uniform d (0,1]        status=0 hash=2533ae8bbc52bbaf out_of_range=0 nonfinite=0 mean=0.49988 var=0.0833496
+MT19937  LEGACY  d1 normal f (1,2)         status=0 hash=7002ccf041e723ed out_of_range=0 nonfinite=0 mean=0.998795 var=4.00206
+MT19937  LEGACY  d1 normal d (1,2)         status=0 hash=d26410a5ad3496b6 out_of_range=0 nonfinite=0 mean=0.997807 var=4.00216
+MT19937  LEGACY  d1 lognormal f (0,0.5)    status=0 hash=4c7a61f81a58c020 out_of_range=0 nonfinite=0 mean=1.1327 var=0.365029
+MT19937  LEGACY  d1 lognormal d (0,0.5)    status=0 hash=c08e4a52a407fafd out_of_range=0 nonfinite=0 mean=1.13255 var=0.364153
+MT19937  LEGACY  d1 poisson 0.25           status=0 hash=c50fade003f907d7 out_of_range=0 nonfinite=0 mean=0.24958 var=0.249916
+MT19937  LEGACY  d1 poisson 7.5            status=0 hash=953f47330d01cfc0 out_of_range=0 nonfinite=0 mean=7.50001 var=7.50068
+MT19937  LEGACY  d1 poisson 1000           status=0 hash=f99b528428190738 out_of_range=0 nonfinite=0 mean=1000.02 var=1000.04
+MT19937  LEGACY  d1 poisson 1e+06          status=104
+MT19937  LEGACY  d1 offset 1000            status=0 offset_matches=0
+MT19937  DYNAMIC d1 u32                    status=0 hash=24c3151a45df7493 out_of_range=0 nonfinite=0 mean=2.14709e+09 var=1.53681e+18
+MT19937  DYNAMIC d1 uniform f (0,1]        status=0 hash=130e02ce900c915c out_of_range=0 nonfinite=0 mean=0.499995 var=0.0831816
+MT19937  DYNAMIC d1 uniform d (0,1]        status=0 hash=2533ae8bbc52bbaf out_of_range=0 nonfinite=0 mean=0.49988 var=0.0833496
+MT19937  DYNAMIC d1 normal f (1,2)         status=0 hash=7002ccf041e723ed out_of_range=0 nonfinite=0 mean=0.998795 var=4.00206
+MT19937  DYNAMIC d1 normal d (1,2)         status=0 hash=d26410a5ad3496b6 out_of_range=0 nonfinite=0 mean=0.997807 var=4.00216
+MT19937  DYNAMIC d1 lognormal f (0,0.5)    status=0 hash=4c7a61f81a58c020 out_of_range=0 nonfinite=0 mean=1.1327 var=0.365029
+MT19937  DYNAMIC d1 lognormal d (0,0.5)    status=0 hash=c08e4a52a407fafd out_of_range=0 nonfinite=0 mean=1.13255 var=0.364153
+MT19937  DYNAMIC d1 poisson 0.25           status=0 hash=c50fade003f907d7 out_of_range=0 nonfinite=0 mean=0.24958 var=0.249916
+MT19937  DYNAMIC d1 poisson 7.5            status=0 hash=953f47330d01cfc0 out_of_range=0 nonfinite=0 mean=7.50001 var=7.50068
+MT19937  DYNAMIC d1 poisson 1000           status=0 hash=f99b528428190738 out_of_range=0 nonfinite=0 mean=1000.02 var=1000.04
+MT19937  DYNAMIC d1 poisson 1e+06          status=104
+PHILOX   DEFAULT d1 u32                    status=0 hash=fe735847f554f83d out_of_range=0 nonfinite=0 mean=2.14669e+09 var=1.53631e+18
+PHILOX   DEFAULT d1 uniform f (0,1]        status=0 hash=0532decb31b95e58 out_of_range=0 nonfinite=0 mean=0.499815 var=0.0832838
+PHILOX   DEFAULT d1 uniform d (0,1]        status=0 hash=dc78797a9cfaf237 out_of_range=0 nonfinite=0 mean=0.500429 var=0.0833678
+PHILOX   DEFAULT d1 normal f (1,2)         status=0 hash=bfa64ea2a5666538 out_of_range=0 nonfinite=0 mean=1.00036 var=4.00347
+PHILOX   DEFAULT d1 normal d (1,2)         status=0 hash=e1f5b066e906be55 out_of_range=0 nonfinite=0 mean=0.998879 var=3.99416
+PHILOX   DEFAULT d1 lognormal f (0,0.5)    status=0 hash=baeac4f66cde5eb0 out_of_range=0 nonfinite=0 mean=1.13334 var=0.364852
+PHILOX   DEFAULT d1 lognormal d (0,0.5)    status=0 hash=fbd238c3e7fe11f2 out_of_range=0 nonfinite=0 mean=1.13261 var=0.363585
+PHILOX   DEFAULT d1 poisson 0.25           status=0 hash=8ebe9bc28714c945 out_of_range=0 nonfinite=0 mean=0.249817 var=0.24954
+PHILOX   DEFAULT d1 poisson 7.5            status=0 hash=0db9c38f01b4ed44 out_of_range=0 nonfinite=0 mean=7.50258 var=7.4947
+PHILOX   DEFAULT d1 poisson 1000           status=0 hash=76ab72cbfaebb6cf out_of_range=0 nonfinite=0 mean=1000.01 var=1001.76
+PHILOX   DEFAULT d1 poisson 1e+06          status=104
+PHILOX   DEFAULT d1 offset 1000            status=0 offset_matches=1
+PHILOX   BEST    d1 u32                    status=0 hash=fe735847f554f83d out_of_range=0 nonfinite=0 mean=2.14669e+09 var=1.53631e+18
+PHILOX   BEST    d1 uniform f (0,1]        status=0 hash=0532decb31b95e58 out_of_range=0 nonfinite=0 mean=0.499815 var=0.0832838
+PHILOX   BEST    d1 uniform d (0,1]        status=0 hash=dc78797a9cfaf237 out_of_range=0 nonfinite=0 mean=0.500429 var=0.0833678
+PHILOX   BEST    d1 normal f (1,2)         status=0 hash=bfa64ea2a5666538 out_of_range=0 nonfinite=0 mean=1.00036 var=4.00347
+PHILOX   BEST    d1 normal d (1,2)         status=0 hash=e1f5b066e906be55 out_of_range=0 nonfinite=0 mean=0.998879 var=3.99416
+PHILOX   BEST    d1 lognormal f (0,0.5)    status=0 hash=baeac4f66cde5eb0 out_of_range=0 nonfinite=0 mean=1.13334 var=0.364852
+PHILOX   BEST    d1 lognormal d (0,0.5)    status=0 hash=fbd238c3e7fe11f2 out_of_range=0 nonfinite=0 mean=1.13261 var=0.363585
+PHILOX   BEST    d1 poisson 0.25           status=0 hash=8ebe9bc28714c945 out_of_range=0 nonfinite=0 mean=0.249817 var=0.24954
+PHILOX   BEST    d1 poisson 7.5            status=0 hash=0db9c38f01b4ed44 out_of_range=0 nonfinite=0 mean=7.50258 var=7.4947
+PHILOX   BEST    d1 poisson 1000           status=0 hash=76ab72cbfaebb6cf out_of_range=0 nonfinite=0 mean=1000.01 var=1001.76
+PHILOX   BEST    d1 poisson 1e+06          status=104
+PHILOX   BEST    d1 offset 1000            status=0 offset_matches=1
+PHILOX   SEEDED  d1 u32                    status=0 hash=fe735847f554f83d out_of_range=0 nonfinite=0 mean=2.14669e+09 var=1.53631e+18
+PHILOX   SEEDED  d1 uniform f (0,1]        status=0 hash=0532decb31b95e58 out_of_range=0 nonfinite=0 mean=0.499815 var=0.0832838
+PHILOX   SEEDED  d1 uniform d (0,1]        status=0 hash=dc78797a9cfaf237 out_of_range=0 nonfinite=0 mean=0.500429 var=0.0833678
+PHILOX   SEEDED  d1 normal f (1,2)         status=0 hash=bfa64ea2a5666538 out_of_range=0 nonfinite=0 mean=1.00036 var=4.00347
+PHILOX   SEEDED  d1 normal d (1,2)         status=0 hash=e1f5b066e906be55 out_of_range=0 nonfinite=0 mean=0.998879 var=3.99416
+PHILOX   SEEDED  d1 lognormal f (0,0.5)    status=0 hash=baeac4f66cde5eb0 out_of_range=0 nonfinite=0 mean=1.13334 var=0.364852
+PHILOX   SEEDED  d1 lognormal d (0,0.5)    status=0 hash=fbd238c3e7fe11f2 out_of_range=0 nonfinite=0 mean=1.13261 var=0.363585
+PHILOX   SEEDED  d1 poisson 0.25           status=0 hash=8ebe9bc28714c945 out_of_range=0 nonfinite=0 mean=0.249817 var=0.24954
+PHILOX   SEEDED  d1 poisson 7.5            status=0 hash=0db9c38f01b4ed44 out_of_range=0 nonfinite=0 mean=7.50258 var=7.4947
+PHILOX   SEEDED  d1 poisson 1000           status=0 hash=76ab72cbfaebb6cf out_of_range=0 nonfinite=0 mean=1000.01 var=1001.76
+PHILOX   SEEDED  d1 poisson 1e+06          status=104
+PHILOX   SEEDED  d1 offset 1000            status=0 offset_matches=1
+PHILOX   LEGACY  d1 u32                    status=0 hash=fe735847f554f83d out_of_range=0 nonfinite=0 mean=2.14669e+09 var=1.53631e+18
+PHILOX   LEGACY  d1 uniform f (0,1]        status=0 hash=0532decb31b95e58 out_of_range=0 nonfinite=0 mean=0.499815 var=0.0832838
+PHILOX   LEGACY  d1 uniform d (0,1]        status=0 hash=dc78797a9cfaf237 out_of_range=0 nonfinite=0 mean=0.500429 var=0.0833678
+PHILOX   LEGACY  d1 normal f (1,2)         status=0 hash=bfa64ea2a5666538 out_of_range=0 nonfinite=0 mean=1.00036 var=4.00347
+PHILOX   LEGACY  d1 normal d (1,2)         status=0 hash=e1f5b066e906be55 out_of_range=0 nonfinite=0 mean=0.998879 var=3.99416
+PHILOX   LEGACY  d1 lognormal f (0,0.5)    status=0 hash=baeac4f66cde5eb0 out_of_range=0 nonfinite=0 mean=1.13334 var=0.364852
+PHILOX   LEGACY  d1 lognormal d (0,0.5)    status=0 hash=fbd238c3e7fe11f2 out_of_range=0 nonfinite=0 mean=1.13261 var=0.363585
+PHILOX   LEGACY  d1 poisson 0.25           status=0 hash=8ebe9bc28714c945 out_of_range=0 nonfinite=0 mean=0.249817 var=0.24954
+PHILOX   LEGACY  d1 poisson 7.5            status=0 hash=0db9c38f01b4ed44 out_of_range=0 nonfinite=0 mean=7.50258 var=7.4947
+PHILOX   LEGACY  d1 poisson 1000           status=0 hash=76ab72cbfaebb6cf out_of_range=0 nonfinite=0 mean=1000.01 var=1001.76
+PHILOX   LEGACY  d1 poisson 1e+06          status=104
+PHILOX   LEGACY  d1 offset 1000            status=0 offset_matches=1
+PHILOX   DYNAMIC d1 u32                    status=0 hash=4b39fcf99dbf51ca out_of_range=0 nonfinite=0 mean=2.14905e+09 var=1.5365e+18
+PHILOX   DYNAMIC d1 uniform f (0,1]        status=0 hash=c3e697a39ac475ce out_of_range=0 nonfinite=0 mean=0.500366 var=0.083294
+PHILOX   DYNAMIC d1 uniform d (0,1]        status=0 hash=5d2dc46e293b9eb6 out_of_range=0 nonfinite=0 mean=0.500247 var=0.0833511
+PHILOX   DYNAMIC d1 normal f (1,2)         status=0 hash=0fa3a72ea8e86030 out_of_range=0 nonfinite=0 mean=0.999691 var=3.99452
+PHILOX   DYNAMIC d1 normal d (1,2)         status=0 hash=e996aa1567f8cdfb out_of_range=0 nonfinite=0 mean=0.998824 var=4.00104
+PHILOX   DYNAMIC d1 lognormal f (0,0.5)    status=0 hash=05b2529a334daf4a out_of_range=0 nonfinite=0 mean=1.13285 var=0.36374
+PHILOX   DYNAMIC d1 lognormal d (0,0.5)    status=0 hash=71ba4bc42d54f412 out_of_range=0 nonfinite=0 mean=1.13282 var=0.364379
+PHILOX   DYNAMIC d1 poisson 0.25           status=0 hash=e6689c1713ed62b1 out_of_range=0 nonfinite=0 mean=0.248865 var=0.248212
+PHILOX   DYNAMIC d1 poisson 7.5            status=0 hash=3ebbf923ba4bb7b4 out_of_range=0 nonfinite=0 mean=7.49773 var=7.49975
+PHILOX   DYNAMIC d1 poisson 1000           status=0 hash=c99b20a58f1cbc77 out_of_range=0 nonfinite=0 mean=999.962 var=1000.74
+PHILOX   DYNAMIC d1 poisson 1e+06          status=104
+SOBOL32  QUASI   d1 u32                    status=0 hash=ac7edcb4081da783 out_of_range=0 nonfinite=0 mean=2.14748e+09 var=1.53723e+18
+SOBOL32  QUASI   d1 uniform f (0,1]        status=0 hash=75f36e837239974d out_of_range=0 nonfinite=0 mean=0.5 var=0.0833333
+SOBOL32  QUASI   d1 uniform d (0,1]        status=0 hash=7338e36c9e80f9f1 out_of_range=0 nonfinite=0 mean=0.5 var=0.0833333
+SOBOL32  QUASI   d1 normal f (1,2)         status=0 hash=29d1818c387a1a8e out_of_range=0 nonfinite=0 mean=0.999988 var=4.00005
+SOBOL32  QUASI   d1 normal d (1,2)         status=0 hash=9841d45d20b1b6d3 out_of_range=0 nonfinite=0 mean=0.999988 var=4.00005
+SOBOL32  QUASI   d1 lognormal f (0,0.5)    status=0 hash=acd1325ceebd731d out_of_range=0 nonfinite=0 mean=1.13314 var=0.364629
+SOBOL32  QUASI   d1 lognormal d (0,0.5)    status=0 hash=14147ca0d6ca47aa out_of_range=0 nonfinite=0 mean=1.13314 var=0.364629
+SOBOL32  QUASI   d1 poisson 0.25           status=0 hash=9a356032475a8282 out_of_range=0 nonfinite=0 mean=0.250003 var=0.250013
+SOBOL32  QUASI   d1 poisson 7.5            status=0 hash=fc35a5f4290b0889 out_of_range=0 nonfinite=0 mean=7.5 var=7.5001
+SOBOL32  QUASI   d1 poisson 1000           status=0 hash=48d6f948ffb596c6 out_of_range=0 nonfinite=0 mean=1000 var=1000.01
+SOBOL32  QUASI   d1 poisson 1e+06          status=104
+SOBOL32  QUASI   d7 u32                    status=105
+SOBOL32  QUASI   d7 uniform f (0,1]        status=105
+SOBOL32  QUASI   d7 uniform d (0,1]        status=105
+SOBOL32  QUASI   d7 normal f (1,2)         status=105
+SOBOL32  QUASI   d7 normal d (1,2)         status=105
+SOBOL32  QUASI   d7 lognormal f (0,0.5)    status=105
+SOBOL32  QUASI   d7 lognormal d (0,0.5)    status=105
+SOBOL32  QUASI   d7 poisson 0.25           status=105
+SOBOL32  QUASI   d7 poisson 7.5            status=105
+SOBOL32  QUASI   d7 poisson 1000           status=105
+SOBOL32  QUASI   d7 poisson 1e+06          status=104
+SSOBOL32 QUASI   d1 u32                    status=0 hash=6bd4d2a45fc1d583 out_of_range=0 nonfinite=0 mean=2.14748e+09 var=1.53723e+18
+SSOBOL32 QUASI   d1 uniform f (0,1]        status=0 hash=ccb30c9602141b5b out_of_range=0 nonfinite=0 mean=0.5 var=0.0833333
+SSOBOL32 QUASI   d1 uniform d (0,1]        status=0 hash=fe574cac4927bc93 out_of_range=0 nonfinite=0 mean=0.5 var=0.0833333
+SSOBOL32 QUASI   d1 normal f (1,2)         status=0 hash=44a291d515ee8771 out_of_range=0 nonfinite=0 mean=1 var=3.99998
+SSOBOL32 QUASI   d1 normal d (1,2)         status=0 hash=b3b925a21a7555f0 out_of_range=0 nonfinite=0 mean=1 var=3.99999
+SSOBOL32 QUASI   d1 lognormal f (0,0.5)    status=0 hash=108db707a6385ca0 out_of_range=0 nonfinite=0 mean=1.13315 var=0.364672
+SSOBOL32 QUASI   d1 lognormal d (0,0.5)    status=0 hash=36bb94465233ba38 out_of_range=0 nonfinite=0 mean=1.13315 var=0.364672
+SSOBOL32 QUASI   d1 poisson 0.25           status=0 hash=422e32bbbd0f9800 out_of_range=0 nonfinite=0 mean=0.250005 var=0.250016
+SSOBOL32 QUASI   d1 poisson 7.5            status=0 hash=9b0ec0ba80ee5a2f out_of_range=0 nonfinite=0 mean=7.49999 var=7.50004
+SSOBOL32 QUASI   d1 poisson 1000           status=0 hash=a242799548d7d062 out_of_range=0 nonfinite=0 mean=1000 var=999.997
+SSOBOL32 QUASI   d1 poisson 1e+06          status=104
+SSOBOL32 QUASI   d7 u32                    status=105
+SSOBOL32 QUASI   d7 uniform f (0,1]        status=105
+SSOBOL32 QUASI   d7 uniform d (0,1]        status=105
+SSOBOL32 QUASI   d7 normal f (1,2)         status=105
+SSOBOL32 QUASI   d7 normal d (1,2)         status=105
+SSOBOL32 QUASI   d7 lognormal f (0,0.5)    status=105
+SSOBOL32 QUASI   d7 lognormal d (0,0.5)    status=105
+SSOBOL32 QUASI   d7 poisson 0.25           status=105
+SSOBOL32 QUASI   d7 poisson 7.5            status=105
+SSOBOL32 QUASI   d7 poisson 1000           status=105
+SSOBOL32 QUASI   d7 poisson 1e+06          status=104
+SOBOL64  QUASI   d1 u64                    status=0 hash=ddf532f2be51bb83 out_of_range=0 nonfinite=0 mean=9.22336e+18 var=2.83569e+37
+SOBOL64  QUASI   d1 uniform f (0,1]        status=0 hash=75f36e837239974d out_of_range=0 nonfinite=0 mean=0.5 var=0.0833333
+SOBOL64  QUASI   d1 uniform d (0,1]        status=0 hash=ebf80552e250c175 out_of_range=0 nonfinite=0 mean=0.5 var=0.0833333
+SOBOL64  QUASI   d1 normal f (1,2)         status=0 hash=29d1818c387a1a8e out_of_range=0 nonfinite=0 mean=0.999988 var=4.00005
+SOBOL64  QUASI   d1 normal d (1,2)         status=0 hash=c1d75c2e832e6a82 out_of_range=0 nonfinite=0 mean=0.999984 var=4.00016
+SOBOL64  QUASI   d1 lognormal f (0,0.5)    status=0 hash=acd1325ceebd731d out_of_range=0 nonfinite=0 mean=1.13314 var=0.364629
+SOBOL64  QUASI   d1 lognormal d (0,0.5)    status=0 hash=fb2292aa5efb951d out_of_range=0 nonfinite=0 mean=1.13314 var=0.364629
+SOBOL64  QUASI   d1 poisson 0.25           status=0 hash=7ee82ae83393d3d4 out_of_range=0 nonfinite=0 mean=0.249997 var=0.249981
+SOBOL64  QUASI   d1 poisson 7.5            status=0 hash=66b606b1bb6182f9 out_of_range=0 nonfinite=0 mean=7.49999 var=7.49989
+SOBOL64  QUASI   d1 poisson 1000           status=0 hash=48761178ad9ab795 out_of_range=0 nonfinite=0 mean=1000 var=1000.04
+SOBOL64  QUASI   d1 poisson 1e+06          status=104
+SOBOL64  QUASI   d7 u64                    status=105
+SOBOL64  QUASI   d7 uniform f (0,1]        status=105
+SOBOL64  QUASI   d7 uniform d (0,1]        status=105
+SOBOL64  QUASI   d7 normal f (1,2)         status=105
+SOBOL64  QUASI   d7 normal d (1,2)         status=105
+SOBOL64  QUASI   d7 lognormal f (0,0.5)    status=105
+SOBOL64  QUASI   d7 lognormal d (0,0.5)    status=105
+SOBOL64  QUASI   d7 poisson 0.25           status=105
+SOBOL64  QUASI   d7 poisson 7.5            status=105
+SOBOL64  QUASI   d7 poisson 1000           status=105
+SOBOL64  QUASI   d7 poisson 1e+06          status=104
+SSOBOL64 QUASI   d1 u64                    status=0 hash=0aada10107b59203 out_of_range=0 nonfinite=0 mean=9.22337e+18 var=2.83569e+37
+SSOBOL64 QUASI   d1 uniform f (0,1]        status=0 hash=ccb30c9602141b5b out_of_range=0 nonfinite=0 mean=0.5 var=0.0833333
+SSOBOL64 QUASI   d1 uniform d (0,1]        status=0 hash=43ffe35a030fb763 out_of_range=0 nonfinite=0 mean=0.5 var=0.0833333
+SSOBOL64 QUASI   d1 normal f (1,2)         status=0 hash=44a291d515ee8771 out_of_range=0 nonfinite=0 mean=1 var=3.99998
+SSOBOL64 QUASI   d1 normal d (1,2)         status=0 hash=6b6a12cb0ebf3797 out_of_range=0 nonfinite=0 mean=1 var=3.99999
+SSOBOL64 QUASI   d1 lognormal f (0,0.5)    status=0 hash=108db707a6385ca0 out_of_range=0 nonfinite=0 mean=1.13315 var=0.364672
+SSOBOL64 QUASI   d1 lognormal d (0,0.5)    status=0 hash=c3fb6f6264179c29 out_of_range=0 nonfinite=0 mean=1.13315 var=0.364672
+SSOBOL64 QUASI   d1 poisson 0.25           status=0 hash=42554e8d8d8bc574 out_of_range=0 nonfinite=0 mean=0.249999 var=0.249994
+SSOBOL64 QUASI   d1 poisson 7.5            status=0 hash=dfa18a3e3c959f3a out_of_range=0 nonfinite=0 mean=7.5 var=7.49994
+SSOBOL64 QUASI   d1 poisson 1000           status=0 hash=a242799548d7d062 out_of_range=0 nonfinite=0 mean=1000 var=999.997
+SSOBOL64 QUASI   d1 poisson 1e+06          status=104
+SSOBOL64 QUASI   d7 u64                    status=105
+SSOBOL64 QUASI   d7 uniform f (0,1]        status=105
+SSOBOL64 QUASI   d7 uniform d (0,1]        status=105
+SSOBOL64 QUASI   d7 normal f (1,2)         status=105
+SSOBOL64 QUASI   d7 normal d (1,2)         status=105
+SSOBOL64 QUASI   d7 lognormal f (0,0.5)    status=105
+SSOBOL64 QUASI   d7 lognormal d (0,0.5)    status=105
+SSOBOL64 QUASI   d7 poisson 0.25           status=105
+SSOBOL64 QUASI   d7 poisson 7.5            status=105
+SSOBOL64 QUASI   d7 poisson 1000           status=105
+SSOBOL64 QUASI   d7 poisson 1e+06          status=104
+PHILOX odd normal f status=0 (expected 105)

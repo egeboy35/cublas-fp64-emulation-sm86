@@ -1,0 +1,88 @@
+== CUDA 13.5.1
+cusolver 12402 (expected info: the index of the first zero pivot, > 0)
+n = 0 (info preset to -1)                    L legacy Dsytrf: status=3 info=-4 | Xsytrf: status=3 info=-6, exact zeros on the diagonal of D: 0
+1x1 zero matrix                              L legacy Dsytrf: status=0 info=0 | Xsytrf: status=0 info=0, exact zeros on the diagonal of D: 1
+2x2 zero matrix                              L legacy Dsytrf: status=0 info=2 | Xsytrf: status=0 info=2, exact zeros on the diagonal of D: 2
+diag(1..3), D(2,2) = 0                       L legacy Dsytrf: status=0 info=2 | Xsytrf: status=0 info=2, exact zeros on the diagonal of D: 1
+random 3x3, row/col 2 zero                   L legacy Dsytrf: status=0 info=2 | Xsytrf: status=0 info=2, exact zeros on the diagonal of D: 1
+diag(1..7), D(4,4) = 0                       L legacy Dsytrf: status=0 info=4 | Xsytrf: status=0 info=4, exact zeros on the diagonal of D: 1
+random 7x7, row/col 4 zero                   L legacy Dsytrf: status=0 info=4 | Xsytrf: status=0 info=4, exact zeros on the diagonal of D: 1
+diag(1..64), D(33,33) = 0                    L legacy Dsytrf: status=0 info=33 | Xsytrf: status=0 info=33, exact zeros on the diagonal of D: 1
+random 64x64, row/col 33 zero                L legacy Dsytrf: status=0 info=33 | Xsytrf: status=0 info=33, exact zeros on the diagonal of D: 1
+diag(1..65), D(33,33) = 0                    L legacy Dsytrf: status=0 info=33 | Xsytrf: status=0 info=33, exact zeros on the diagonal of D: 1
+random 65x65, row/col 33 zero                L legacy Dsytrf: status=0 info=33 | Xsytrf: status=0 info=33, exact zeros on the diagonal of D: 1
+diag(1..127), D(64,64) = 0                   L legacy Dsytrf: status=0 info=0 | Xsytrf: status=0 info=0, exact zeros on the diagonal of D: 1
+random 127x127, row/col 64 zero              L legacy Dsytrf: status=0 info=0 | Xsytrf: status=0 info=0, exact zeros on the diagonal of D: 1
+diag(1..128), D(65,65) = 0                   L legacy Dsytrf: status=0 info=65 | Xsytrf: status=0 info=65, exact zeros on the diagonal of D: 1
+random 128x128, row/col 65 zero              L legacy Dsytrf: status=0 info=0 | Xsytrf: status=0 info=0, exact zeros on the diagonal of D: 1
+diag(1..129), D(65,65) = 0                   L legacy Dsytrf: status=0 info=65 | Xsytrf: status=0 info=65, exact zeros on the diagonal of D: 1
+random 129x129, row/col 65 zero              L legacy Dsytrf: status=0 info=111 | Xsytrf: status=0 info=111, exact zeros on the diagonal of D: 1
+diag(1..255), D(128,128) = 0                 L legacy Dsytrf: status=0 info=128 | Xsytrf: status=0 info=128, exact zeros on the diagonal of D: 1
+random 255x255, row/col 128 zero             L legacy Dsytrf: status=0 info=0 | Xsytrf: status=0 info=0, exact zeros on the diagonal of D: 1
+diag(1..257), D(129,129) = 0                 L legacy Dsytrf: status=0 info=129 | Xsytrf: status=0 info=129, exact zeros on the diagonal of D: 1
+random 257x257, row/col 129 zero             L legacy Dsytrf: status=0 info=129 | Xsytrf: status=0 info=129, exact zeros on the diagonal of D: 1
+n = 0 (info preset to -1)                    U legacy Dsytrf: status=3 info=-4 | Xsytrf: status=3 info=-6, exact zeros on the diagonal of D: 0
+1x1 zero matrix                              U legacy Dsytrf: status=0 info=0 | Xsytrf: status=0 info=0, exact zeros on the diagonal of D: 1
+2x2 zero matrix                              U legacy Dsytrf: status=0 info=2 | Xsytrf: status=0 info=2, exact zeros on the diagonal of D: 2
+diag(1..3), D(2,2) = 0                       U legacy Dsytrf: status=0 info=2 | Xsytrf: status=0 info=2, exact zeros on the diagonal of D: 1
+random 3x3, row/col 2 zero                   U legacy Dsytrf: status=0 info=2 | Xsytrf: status=0 info=2, exact zeros on the diagonal of D: 1
+diag(1..7), D(4,4) = 0                       U legacy Dsytrf: status=0 info=4 | Xsytrf: status=0 info=4, exact zeros on the diagonal of D: 1
+random 7x7, row/col 4 zero                   U legacy Dsytrf: status=0 info=4 | Xsytrf: status=0 info=4, exact zeros on the diagonal of D: 1
+diag(1..64), D(33,33) = 0                    U legacy Dsytrf: status=0 info=33 | Xsytrf: status=0 info=33, exact zeros on the diagonal of D: 1
+random 64x64, row/col 33 zero                U legacy Dsytrf: status=0 info=33 | Xsytrf: status=0 info=33, exact zeros on the diagonal of D: 1
+diag(1..65), D(33,33) = 0                    U legacy Dsytrf: status=0 info=33 | Xsytrf: status=0 info=33, exact zeros on the diagonal of D: 1
+random 65x65, row/col 33 zero                U legacy Dsytrf: status=0 info=33 | Xsytrf: status=0 info=33, exact zeros on the diagonal of D: 1
+diag(1..127), D(64,64) = 0                   U legacy Dsytrf: status=0 info=64 | Xsytrf: status=0 info=64, exact zeros on the diagonal of D: 1
+random 127x127, row/col 64 zero              U legacy Dsytrf: status=0 info=42 | Xsytrf: status=0 info=42, exact zeros on the diagonal of D: 1
+diag(1..128), D(65,65) = 0                   U legacy Dsytrf: status=0 info=65 | Xsytrf: status=0 info=65, exact zeros on the diagonal of D: 1
+random 128x128, row/col 65 zero              U legacy Dsytrf: status=0 info=47 | Xsytrf: status=0 info=47, exact zeros on the diagonal of D: 1
+diag(1..129), D(65,65) = 0                   U legacy Dsytrf: status=0 info=65 | Xsytrf: status=0 info=65, exact zeros on the diagonal of D: 1
+random 129x129, row/col 65 zero              U legacy Dsytrf: status=0 info=65 | Xsytrf: status=0 info=65, exact zeros on the diagonal of D: 1
+diag(1..255), D(128,128) = 0                 U legacy Dsytrf: status=0 info=128 | Xsytrf: status=0 info=128, exact zeros on the diagonal of D: 1
+random 255x255, row/col 128 zero             U legacy Dsytrf: status=0 info=128 | Xsytrf: status=0 info=128, exact zeros on the diagonal of D: 1
+diag(1..257), D(129,129) = 0                 U legacy Dsytrf: status=0 info=129 | Xsytrf: status=0 info=129, exact zeros on the diagonal of D: 1
+random 257x257, row/col 129 zero             U legacy Dsytrf: status=0 info=129 | Xsytrf: status=0 info=129, exact zeros on the diagonal of D: 1
+== CUDA 13.3 (legacy only)
+cusolver 12206 (expected info: the index of the first zero pivot, > 0)
+n = 0 (info preset to -1)                    L legacy Dsytrf: status=3 info=-4
+1x1 zero matrix                              L legacy Dsytrf: status=0 info=0
+2x2 zero matrix                              L legacy Dsytrf: status=0 info=2
+diag(1..3), D(2,2) = 0                       L legacy Dsytrf: status=0 info=2
+random 3x3, row/col 2 zero                   L legacy Dsytrf: status=0 info=2
+diag(1..7), D(4,4) = 0                       L legacy Dsytrf: status=0 info=4
+random 7x7, row/col 4 zero                   L legacy Dsytrf: status=0 info=4
+diag(1..64), D(33,33) = 0                    L legacy Dsytrf: status=0 info=33
+random 64x64, row/col 33 zero                L legacy Dsytrf: status=0 info=33
+diag(1..65), D(33,33) = 0                    L legacy Dsytrf: status=0 info=33
+random 65x65, row/col 33 zero                L legacy Dsytrf: status=0 info=33
+diag(1..127), D(64,64) = 0                   L legacy Dsytrf: status=0 info=0
+random 127x127, row/col 64 zero              L legacy Dsytrf: status=0 info=0
+diag(1..128), D(65,65) = 0                   L legacy Dsytrf: status=0 info=65
+random 128x128, row/col 65 zero              L legacy Dsytrf: status=0 info=0
+diag(1..129), D(65,65) = 0                   L legacy Dsytrf: status=0 info=65
+random 129x129, row/col 65 zero              L legacy Dsytrf: status=0 info=111
+diag(1..255), D(128,128) = 0                 L legacy Dsytrf: status=0 info=128
+random 255x255, row/col 128 zero             L legacy Dsytrf: status=0 info=0
+diag(1..257), D(129,129) = 0                 L legacy Dsytrf: status=0 info=129
+random 257x257, row/col 129 zero             L legacy Dsytrf: status=0 info=129
+n = 0 (info preset to -1)                    U legacy Dsytrf: status=3 info=-4
+1x1 zero matrix                              U legacy Dsytrf: status=0 info=0
+2x2 zero matrix                              U legacy Dsytrf: status=0 info=2
+diag(1..3), D(2,2) = 0                       U legacy Dsytrf: status=0 info=2
+random 3x3, row/col 2 zero                   U legacy Dsytrf: status=0 info=2
+diag(1..7), D(4,4) = 0                       U legacy Dsytrf: status=0 info=4
+random 7x7, row/col 4 zero                   U legacy Dsytrf: status=0 info=4
+diag(1..64), D(33,33) = 0                    U legacy Dsytrf: status=0 info=33
+random 64x64, row/col 33 zero                U legacy Dsytrf: status=0 info=33
+diag(1..65), D(33,33) = 0                    U legacy Dsytrf: status=0 info=33
+random 65x65, row/col 33 zero                U legacy Dsytrf: status=0 info=33
+diag(1..127), D(64,64) = 0                   U legacy Dsytrf: status=0 info=64
+random 127x127, row/col 64 zero              U legacy Dsytrf: status=0 info=42
+diag(1..128), D(65,65) = 0                   U legacy Dsytrf: status=0 info=65
+random 128x128, row/col 65 zero              U legacy Dsytrf: status=0 info=47
+diag(1..129), D(65,65) = 0                   U legacy Dsytrf: status=0 info=65
+random 129x129, row/col 65 zero              U legacy Dsytrf: status=0 info=65
+diag(1..255), D(128,128) = 0                 U legacy Dsytrf: status=0 info=128
+random 255x255, row/col 128 zero             U legacy Dsytrf: status=0 info=128
+diag(1..257), D(129,129) = 0                 U legacy Dsytrf: status=0 info=129
+random 257x257, row/col 129 zero             U legacy Dsytrf: status=0 info=129

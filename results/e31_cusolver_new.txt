@@ -1,0 +1,114 @@
+cusolver 12402
+  Dsytrs n=1 lda=1 L kind=1: trs status=0 info=0 backward_error=-nan eps
+  Dsytrs n=1 lda=1 U kind=1: trs status=0 info=0 backward_error=-nan eps
+  Dsytrs n=1 lda=4 L kind=1: trs status=0 info=0 backward_error=-nan eps
+  Dsytrs n=1 lda=4 U kind=1: trs status=0 info=0 backward_error=-nan eps
+  Dsytrf n=127 lda=127 L kind=3: status=0 info=0
+  Dsytrf n=127 lda=130 L kind=2: status=0 info=0
+  Dsytrf n=127 lda=130 L kind=3: status=0 info=0
+  Dsytrf n=129 lda=132 L kind=2: status=0 info=0
+  Dsytrf n=255 lda=258 L kind=2: status=0 info=0
+  Dsytrf n=257 lda=257 L kind=2: status=0 info=0
+  Dsytrf n=257 lda=260 L kind=2: status=0 info=0
+Dsytrf/sytrs: 384 cases, 7 wrong status/info, 4 solves failing, worst backward error 12.8 eps (n*10+kind = 10001)
+  Ssytrf n=0 lda=1 L kind=0: status=0 info=285673232
+  Ssytrf n=0 lda=1 L kind=1: status=0 info=285673232
+  Ssytrf n=0 lda=1 U kind=0: status=0 info=285673232
+  Ssytrf n=0 lda=1 U kind=1: status=0 info=285673232
+  Ssytrf n=0 lda=3 L kind=0: status=0 info=285673232
+  Ssytrf n=0 lda=3 L kind=1: status=0 info=285673232
+  Ssytrf n=0 lda=3 U kind=0: status=0 info=285673232
+  Ssytrf n=0 lda=3 U kind=1: status=0 info=285673232
+  Ssytrs n=1 lda=1 L kind=1: trs status=0 info=0 backward_error=-nan eps
+  Ssytrs n=1 lda=1 U kind=1: trs status=0 info=0 backward_error=-nan eps
+  Ssytrs n=1 lda=4 L kind=1: trs status=0 info=0 backward_error=-nan eps
+  Ssytrs n=1 lda=4 U kind=1: trs status=0 info=0 backward_error=-nan eps
+  Ssytrf n=3 lda=6 U kind=2: status=0 info=0
+  Ssytrf n=7 lda=7 U kind=2: status=0 info=0
+  Ssytrf n=33 lda=36 U kind=2: status=0 info=0
+  Ssytrf n=127 lda=127 L kind=2: status=0 info=0
+Ssytrf/sytrs: 384 cases, 18 wrong status/info, 4 solves failing, worst backward error 12.2 eps (n*10+kind = 10000)
+  Zsytrf n=0 lda=1 L kind=0: status=0 info=1047365044
+  Zsytrf n=0 lda=1 L kind=1: status=0 info=1047365044
+  Zsytrf n=0 lda=1 U kind=0: status=0 info=1047365044
+  Zsytrf n=0 lda=1 U kind=1: status=0 info=1047365044
+  Zsytrf n=0 lda=3 L kind=0: status=0 info=1047365044
+  Zsytrf n=0 lda=3 L kind=1: status=0 info=1047365044
+  Zsytrf n=0 lda=3 U kind=0: status=0 info=1047365044
+  Zsytrf n=0 lda=3 U kind=1: status=0 info=1047365044
+  Zsytrs n=1 lda=1 L kind=1: trs status=0 info=0 backward_error=-nan eps
+  Zsytrs n=1 lda=1 U kind=1: trs status=0 info=0 backward_error=-nan eps
+  Zsytrs n=1 lda=4 L kind=1: trs status=0 info=0 backward_error=-nan eps
+  Zsytrs n=1 lda=4 U kind=1: trs status=0 info=0 backward_error=-nan eps
+  Zsytrf n=7 lda=10 U kind=2: status=0 info=0
+  Zsytrf n=127 lda=127 L kind=3: status=0 info=0
+  Zsytrf n=127 lda=130 L kind=2: status=0 info=0
+  Zsytrf n=127 lda=130 L kind=3: status=0 info=0
+Zsytrf/sytrs: 384 cases, 13 wrong status/info, 4 solves failing, worst backward error 16.4 eps (n*10+kind = 10000)
+  Zhetrf n=0 lda=1 L kind=0: status=0 info=-1028608016
+  Zhetrf n=0 lda=1 L kind=1: status=0 info=-1028608016
+  Zhetrf n=0 lda=1 U kind=0: status=0 info=-1028608016
+  Zhetrf n=0 lda=1 U kind=1: status=0 info=-1028608016
+  Zhetrf n=0 lda=3 L kind=0: status=0 info=-1028608016
+  Zhetrf n=0 lda=3 L kind=1: status=0 info=-1028608016
+  Zhetrf n=0 lda=3 U kind=0: status=0 info=-1028608016
+  Zhetrf n=0 lda=3 U kind=1: status=0 info=-1028608016
+  Zhetrs n=1 lda=1 L kind=1: trs status=0 info=0 backward_error=-nan eps
+  Zhetrs n=1 lda=1 U kind=1: trs status=0 info=0 backward_error=-nan eps
+  Zhetrs n=1 lda=4 L kind=1: trs status=0 info=0 backward_error=-nan eps
+  Zhetrs n=1 lda=4 U kind=1: trs status=0 info=0 backward_error=-nan eps
+  Zhetrf n=4 lda=4 U kind=2: status=0 info=0
+  Zhetrf n=31 lda=34 U kind=2: status=0 info=0
+  Zhetrf n=65 lda=65 U kind=2: status=0 info=0
+  Zhetrf n=127 lda=127 L kind=2: status=0 info=0
+Zhetrf/hetrs: 384 cases, 18 wrong status/info, 4 solves failing, worst backward error 20.4 eps (n*10+kind = 10000)
+  Chetrf n=0 lda=1 L kind=0: status=0 info=1506545648
+  Chetrf n=0 lda=1 L kind=1: status=0 info=1506545648
+  Chetrf n=0 lda=1 U kind=0: status=0 info=1506545648
+  Chetrf n=0 lda=1 U kind=1: status=0 info=1506545648
+  Chetrf n=0 lda=3 L kind=0: status=0 info=1506545648
+  Chetrf n=0 lda=3 L kind=1: status=0 info=1506545648
+  Chetrf n=0 lda=3 U kind=0: status=0 info=1506545648
+  Chetrf n=0 lda=3 U kind=1: status=0 info=1506545648
+  Chetrs n=1 lda=1 L kind=1: trs status=0 info=0 backward_error=-nan eps
+  Chetrs n=1 lda=1 U kind=1: trs status=0 info=0 backward_error=-nan eps
+  Chetrs n=1 lda=4 L kind=1: trs status=0 info=0 backward_error=-nan eps
+  Chetrs n=1 lda=4 U kind=1: trs status=0 info=0 backward_error=-nan eps
+  Chetrf n=3 lda=3 U kind=2: status=0 info=0
+  Chetrf n=7 lda=7 U kind=2: status=0 info=0
+  Chetrf n=65 lda=65 L kind=2: status=0 info=0
+  Chetrf n=127 lda=127 L kind=3: status=0 info=0
+Chetrf/hetrs: 384 cases, 17 wrong status/info, 4 solves failing, worst backward error 20.2 eps (n*10+kind = 10000)
+  DsygvStridedBatched n=1 batch=1 itype=2 jobz=1 uplo=L badB=0: status=9 info[0]=2139062143 (expected 0)
+  DsygvStridedBatched n=1 batch=1 itype=2 jobz=1 uplo=L badB=1: status=9 info[0]=2139062143 (expected > n)
+  DsygvStridedBatched n=1 batch=1 itype=2 jobz=1 uplo=U badB=0: status=9 info[0]=2139062143 (expected 0)
+  DsygvStridedBatched n=1 batch=1 itype=2 jobz=1 uplo=U badB=1: status=9 info[0]=2139062143 (expected > n)
+  DsygvStridedBatched n=1 batch=1 itype=2 jobz=0 uplo=L badB=0: status=9 info[0]=2139062143 (expected 0)
+  DsygvStridedBatched n=1 batch=1 itype=2 jobz=0 uplo=L badB=1: status=9 info[0]=2139062143 (expected > n)
+  DsygvStridedBatched n=1 batch=1 itype=2 jobz=0 uplo=U badB=0: status=9 info[0]=2139062143 (expected 0)
+  DsygvStridedBatched n=1 batch=1 itype=2 jobz=0 uplo=U badB=1: status=9 info[0]=2139062143 (expected > n)
+  DsygvStridedBatched n=1 batch=1 itype=3 jobz=1 uplo=L badB=0: status=9 info[0]=2139062143 (expected 0)
+  DsygvStridedBatched n=1 batch=1 itype=3 jobz=1 uplo=L badB=1: status=9 info[0]=2139062143 (expected > n)
+  DsygvStridedBatched n=1 batch=1 itype=3 jobz=1 uplo=U badB=0: status=9 info[0]=2139062143 (expected 0)
+  DsygvStridedBatched n=1 batch=1 itype=3 jobz=1 uplo=U badB=1: status=9 info[0]=2139062143 (expected > n)
+  DsygvStridedBatched n=1 batch=1 itype=3 jobz=0 uplo=L badB=0: status=9 info[0]=2139062143 (expected 0)
+  DsygvStridedBatched n=1 batch=1 itype=3 jobz=0 uplo=L badB=1: status=9 info[0]=2139062143 (expected > n)
+  DsygvStridedBatched n=1 batch=1 itype=3 jobz=0 uplo=U badB=0: status=9 info[0]=2139062143 (expected 0)
+DsygvStridedBatched: 720 configurations, 3360 failures, worst residual 4.67 eps
+  SsygvStridedBatched n=1 batch=1 itype=2 jobz=1 uplo=L badB=0: status=9 info[0]=2139062143 (expected 0)
+  SsygvStridedBatched n=1 batch=1 itype=2 jobz=1 uplo=L badB=1: status=9 info[0]=2139062143 (expected > n)
+  SsygvStridedBatched n=1 batch=1 itype=2 jobz=1 uplo=U badB=0: status=9 info[0]=2139062143 (expected 0)
+  SsygvStridedBatched n=1 batch=1 itype=2 jobz=1 uplo=U badB=1: status=9 info[0]=2139062143 (expected > n)
+  SsygvStridedBatched n=1 batch=1 itype=2 jobz=0 uplo=L badB=0: status=9 info[0]=2139062143 (expected 0)
+  SsygvStridedBatched n=1 batch=1 itype=2 jobz=0 uplo=L badB=1: status=9 info[0]=2139062143 (expected > n)
+  SsygvStridedBatched n=1 batch=1 itype=2 jobz=0 uplo=U badB=0: status=9 info[0]=2139062143 (expected 0)
+  SsygvStridedBatched n=1 batch=1 itype=2 jobz=0 uplo=U badB=1: status=9 info[0]=2139062143 (expected > n)
+  SsygvStridedBatched n=1 batch=1 itype=3 jobz=1 uplo=L badB=0: status=9 info[0]=2139062143 (expected 0)
+  SsygvStridedBatched n=1 batch=1 itype=3 jobz=1 uplo=L badB=1: status=9 info[0]=2139062143 (expected > n)
+  SsygvStridedBatched n=1 batch=1 itype=3 jobz=1 uplo=U badB=0: status=9 info[0]=2139062143 (expected 0)
+  SsygvStridedBatched n=1 batch=1 itype=3 jobz=1 uplo=U badB=1: status=9 info[0]=2139062143 (expected > n)
+  SsygvStridedBatched n=1 batch=1 itype=3 jobz=0 uplo=L badB=0: status=9 info[0]=2139062143 (expected 0)
+  SsygvStridedBatched n=1 batch=1 itype=3 jobz=0 uplo=L badB=1: status=9 info[0]=2139062143 (expected > n)
+  SsygvStridedBatched n=1 batch=1 itype=3 jobz=0 uplo=U badB=0: status=9 info[0]=2139062143 (expected 0)
+SsygvStridedBatched: 720 configurations, 3360 failures, worst residual 5.02 eps
+exit=0

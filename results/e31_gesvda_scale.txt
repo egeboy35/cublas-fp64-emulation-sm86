@@ -1,0 +1,42 @@
+== CUDA 13.3
+cusolver 12206
+     k  info     h_R_nrmF   S[0] / 2^k (expect 16)   S[15] / 2^k (expect 1) gesvd S[0]/2^k
+     0     0            0                       16                        1           16   status=0
+   400     0            0                       16                        1           16   status=0
+   500     0            0                       16                        1           16   status=0
+   508     0          nan                     -nan                     -nan           16   status=0
+   510     0          nan                     -nan                     -nan           16   status=0
+   511     0          nan                     -nan                     -nan           16   status=0
+   512     0          nan                     -nan                     -nan           16   status=0
+   520     0          nan                     -nan                     -nan           16   status=0
+   600     0          nan                     -nan                     -nan           16   status=0
+  1000     0          nan                     -nan                     -nan           16   status=0
+  -400     0            0                       16                        1           16   status=0
+  -500     0            0                       16                        1           16   status=0
+  -508     0            0                       16                        1           16   status=0
+  -510     0            0                       16                        1           16   status=0
+  -512     0            0                       16                        1           16   status=0
+  -520     0            0                       16                        1           16   status=0
+  -540    12            0                       16                        0           16   status=0
+ -1000     1    6.95e-310                        0                        0           16   status=0
+== CUDA 13.5.1
+cusolver 12402
+     k  info     h_R_nrmF   S[0] / 2^k (expect 16)   S[15] / 2^k (expect 1) gesvd S[0]/2^k
+     0     0            0                       16                        1           16   status=0
+   400     0            0                       16                        1           16   status=0
+   500     0            0                       16                        1           16   status=0
+   508     0          nan                     -nan                     -nan           16   status=0
+   510     0          nan                     -nan                     -nan           16   status=0
+   511     0          nan                     -nan                     -nan           16   status=0
+   512     0          nan                     -nan                     -nan           16   status=0
+   520     0          nan                     -nan                     -nan           16   status=0
+   600     0          nan                     -nan                     -nan           16   status=0
+  1000     0          nan                     -nan                     -nan           16   status=0
+  -400     0            0                       16                        1           16   status=0
+  -500     0            0                       16                        1           16   status=0
+  -508     0            0                       16                        1           16   status=0
+  -510     0            0                       16                        1           16   status=0
+  -512     0            0                       16                        1           16   status=0
+  -520     0            0                       16                        1           16   status=0
+  -540    12            0                       16                        0           16   status=0
+ -1000     1    6.95e-310                        0                        0           16   status=0

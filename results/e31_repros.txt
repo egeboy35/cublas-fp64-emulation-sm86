@@ -1,0 +1,16 @@
+== repro_sytrf, cuSOLVER from CUDA 13.5.1
+1x1 zero matrix:           lower info=0, upper info=0 (expected 1)
+diag(1..127), D(64,64)=0:  lower info=0, upper info=64 (expected 64)
+== repro_sytrf, cuSOLVER from CUDA 13.3
+1x1 zero matrix:           lower info=0, upper info=0 (expected 1)
+diag(1..127), D(64,64)=0:  lower info=0, upper info=64 (expected 64)
+== repro_gesvda, cuSOLVER from CUDA 13.5.1
+k=  500 max|a|=5.24e+151 status=0 info=0 h_R_nrmF=0  S[0]/2^k=16 (expect 16)  S[15]/2^k=1 (expect 1)
+k=  508 max|a|=1.34e+154 status=0 info=0 h_R_nrmF=nan  S[0]/2^k=-nan (expect 16)  S[15]/2^k=-nan (expect 1)
+k= -520 max|a|=4.66e-156 status=0 info=0 h_R_nrmF=0  S[0]/2^k=16 (expect 16)  S[15]/2^k=1 (expect 1)
+k= -540 max|a|=4.45e-162 status=0 info=12 h_R_nrmF=0  S[0]/2^k=16 (expect 16)  S[15]/2^k=0 (expect 1)
+== repro_gesvda, cuSOLVER from CUDA 13.3
+k=  500 max|a|=5.24e+151 status=0 info=0 h_R_nrmF=0  S[0]/2^k=16 (expect 16)  S[15]/2^k=1 (expect 1)
+k=  508 max|a|=1.34e+154 status=0 info=0 h_R_nrmF=nan  S[0]/2^k=-nan (expect 16)  S[15]/2^k=-nan (expect 1)
+k= -520 max|a|=4.66e-156 status=0 info=0 h_R_nrmF=0  S[0]/2^k=16 (expect 16)  S[15]/2^k=1 (expect 1)
+k= -540 max|a|=4.45e-162 status=0 info=12 h_R_nrmF=0  S[0]/2^k=16 (expect 16)  S[15]/2^k=0 (expect 1)
