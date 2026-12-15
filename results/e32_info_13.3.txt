@@ -1,0 +1,28 @@
+cuSOLVER version 12206
+cuda: no error
+
+api                            tests   mismatch
+Dgetrf piv                       193          0
+Sgetrf piv                       193          0
+Zgetrf piv                       193          0
+Xgetrf R64 piv                   193          0
+Xgetrf C32 piv                   193          0
+Dgetrf nopiv                     193          0
+Sgetrf nopiv                     193          0
+Zgetrf nopiv                     193          0
+Xgetrf R64 nopiv                 193          0
+Xgetrf C32 nopiv                 193          0
+Dpotrf L                         193          0
+Spotrf L                         193          0
+Zpotrf L                         193          0
+Xpotrf R64 L                     193          0
+Xpotrf C32 L                     193          0
+Dpotrf U                         193          0
+Spotrf U                         193          0
+Zpotrf U                         193          0
+Xpotrf R64 U                     193          0
+Xpotrf C32 U                     193          0
+DpotrfBatched L                  540          0
+DpotrfBatched U                  540          0
+cublasDgetrfBatched nopiv        540          0
+cublasDgetrfBatched piv          540          0

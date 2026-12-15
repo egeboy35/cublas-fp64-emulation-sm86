@@ -1,0 +1,23 @@
+cuSOLVER 12206
+FAIL syevdx   S n= 513 diag N L: V (k,k+2] exact  status=0 info=0 meig=3 expected 6 [ 86 86 86 ] want [ 86 86 86 87 87 87 ]
+FAIL syevdx   S n= 513 diag N U: V (k,k+2] exact  status=0 info=0 meig=3 expected 6 [ 86 86 86 ] want [ 86 86 86 87 87 87 ]
+FAIL syevdx   S n= 513 diag V L: V (k,k+2] exact  status=0 info=0 meig=3 expected 6 [ 86 86 86 ] want [ 86 86 86 87 87 87 ]
+FAIL syevdx   S n= 513 diag V U: V (k,k+2] exact  status=0 info=0 meig=3 expected 6 [ 86 86 86 ] want [ 86 86 86 87 87 87 ]
+FAIL sygvdx   S n= 513 diag N L: V (k,k+2] exact  status=0 info=0 meig=3 expected 6 [ 21.5 21.5 21.5 ] want [ 21.5 21.5 21.5 21.75 21.75 21.75 ]
+FAIL sygvdx   S n= 513 diag N U: V (k,k+2] exact  status=0 info=0 meig=3 expected 6 [ 21.5 21.5 21.5 ] want [ 21.5 21.5 21.5 21.75 21.75 21.75 ]
+FAIL sygvdx   S n= 513 diag V L: V (k,k+2] exact  status=0 info=0 meig=3 expected 6 [ 21.5 21.5 21.5 ] want [ 21.5 21.5 21.5 21.75 21.75 21.75 ]
+FAIL sygvdx   S n= 513 diag V U: V (k,k+2] exact  status=0 info=0 meig=3 expected 6 [ 21.5 21.5 21.5 ] want [ 21.5 21.5 21.5 21.75 21.75 21.75 ]
+FAIL syevdx   D n=1000 diag N L: V (k,k+2] exact  status=0 info=0 meig=3 expected 6 [ 168 168 168 ] want [ 168 168 168 169 169 169 ]
+FAIL Xsyevdx  D n=1000 diag N L: V (k,k+2] exact  status=0 info=0 meig=3 expected 6 [ 168 168 168 ] want [ 168 168 168 169 169 169 ]
+FAIL syevdx   D n=1000 diag N U: V (k,k+2] exact  status=0 info=0 meig=3 expected 6 [ 168 168 168 ] want [ 168 168 168 169 169 169 ]
+FAIL Xsyevdx  D n=1000 diag N U: V (k,k+2] exact  status=0 info=0 meig=3 expected 6 [ 168 168 168 ] want [ 168 168 168 169 169 169 ]
+FAIL syevdx   D n=1000 diag V L: V (k,k+2] exact  status=0 info=0 meig=3 expected 6 [ 168 168 168 ] want [ 168 168 168 169 169 169 ]
+FAIL Xsyevdx  D n=1000 diag V L: V (k,k+2] exact  status=0 info=0 meig=3 expected 6 [ 168 168 168 ] want [ 168 168 168 169 169 169 ]
+FAIL syevdx   D n=1000 diag V U: V (k,k+2] exact  status=0 info=0 meig=3 expected 6 [ 168 168 168 ] want [ 168 168 168 169 169 169 ]
+FAIL Xsyevdx  D n=1000 diag V U: V (k,k+2] exact  status=0 info=0 meig=3 expected 6 [ 168 168 168 ] want [ 168 168 168 169 169 169 ]
+FAIL sygvdx   D n=1000 diag N L: V (k,k+2] exact  status=0 info=0 meig=3 expected 6 [ 42 42 42 ] want [ 42 42 42 42.25 42.25 42.25 ]
+FAIL sygvdx   D n=1000 diag N U: V (k,k+2] exact  status=0 info=0 meig=3 expected 6 [ 42 42 42 ] want [ 42 42 42 42.25 42.25 42.25 ]
+FAIL sygvdx   D n=1000 diag V L: V (k,k+2] exact  status=0 info=0 meig=3 expected 6 [ 42 42 42 ] want [ 42 42 42 42.25 42.25 42.25 ]
+FAIL sygvdx   D n=1000 diag V U: V (k,k+2] exact  status=0 info=0 meig=3 expected 6 [ 42 42 42 ] want [ 42 42 42 42.25 42.25 42.25 ]
+cuda: no error
+tests 20880, fails 20

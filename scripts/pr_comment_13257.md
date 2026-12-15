@@ -1,0 +1,1 @@
+The CI failure was in the new test: the loops compared `int` with the unsigned `index_type` of the extents, which Clang rejects with `-Werror,-Wsign-compare`. 3fd3b4d uses `typename Extents::index_type` for both loop variables. The test passes locally in C++17 and C++20 on host and device, and a build with `-Wsign-compare -Werror` is clean.

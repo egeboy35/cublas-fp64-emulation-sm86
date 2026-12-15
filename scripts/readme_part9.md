@@ -1,0 +1,7 @@
+
+## Part 9: cuSOLVER info and range checks, two more CCCL PRs (16 Dec 2026)
+
+* getrf / potrf info contract: Dgetrf, Sgetrf, Zgetrf, Xgetrf, Dpotrf, Spotrf, Zpotrf, Xpotrf (with and without pivoting, both fills), DpotrfBatched and cublasDgetrfBatched, n = 1 to 2049, a zero column (getrf) or a zero row and column (potrf) at the first, middle and last position, plus controls. 6,020 checks per CUDA version, no mismatch in CUDA 13.3 or 13.5.1. `src/e32/info_sweep.cu`, `results/e32_info_13.3.txt`, `results/e32_info_13.5.1.txt`.
+* syevdx / Xsyevdx / sygvdx with range V: an eigenvalue of multiplicity 3 that lies exactly at vu is dropped (meig = 3 instead of 6) for n = 1000 (double) and n = 513 (float), although the range is documented as (vl, vu]. Reference LAPACK (dsyevx, dsyevr, dsygvx) returns all 6. 20 of 20,880 cases fail, identically in CUDA 13.3 and 13.5.1. Reported as NVIDIA bug 7251600. `src/e32/evdx_range.cu`, `src/e32/repro_evdx.cu`, `src/e32/repro_evdx_form.cu`, `results/e32_evdx_*.txt`.
+* CCCL: PR #13348 (numeric_limits min_exponent / max_exponent / min_exponent10 for the FP8, FP6 and FP4 types, fixes #13251) and PR #13349 (long double without __int128 in host-only builds, fixes #13260; 14 of 195 public headers failed host-only with `CCCL_DISABLE_INT128_SUPPORT`).
+* NVIDIA reproduced bugs 7237002 (on native Windows as well, not only WSL2), 7237239 and 7243563. Merged in CCCL on 14 Dec 2026: #13267, #13263, #13257, #13250, #13265, #13230 and #13269.
