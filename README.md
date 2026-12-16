@@ -436,3 +436,5 @@ Threshold about 2^-470 to 2^-490; below 2^-500 fully broken. The error grows as 
 Files: `src/e33/repro_evd.cu` (deterministic minimal reproducer), `src/e33/evec_scale.cu` (scale sweep, several spectra and sizes), `src/e33/evec_localize.cu` (syevd vs syevj), `src/e33/evec_residual.cu` (residual and orthogonality over random matrices); results in `results/e33_evec_*.txt`.
 
 Also this session, no finding: `src/e33/gesvdr_scale.cu` (randomized SVD scales correctly), `src/e33/simd_vs_scalar.pass.cpp` (simd math matches scalar bitwise). `src/e33/emu_shapes.cu` and `src/e33/fft_real.cu` are work in progress (build fixes pending).
+
+* Scope of bug 7256576: the same failure hits the whole divide-and-conquer family at 2^-500, all with orth 2.83e-6 and status/info 0: Xsyevd (64-bit API), Zheevd (complex Hermitian), and Dsygvd (generalized, B=I). Shared D&C core. `src/e33/evec_variants.cu`, `results/e33_evec_variants.txt`.

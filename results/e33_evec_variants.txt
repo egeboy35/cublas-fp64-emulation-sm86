@@ -1,0 +1,8 @@
+cuSOLVER 12402
+Xsyevd  (64-bit)       k=   0 info=0 orth=7.03e-15
+Dsygvd  (gen, B=I)     k=   0 info=0 orth=7.03e-15
+Zheevd  (complex)      k=   0 info=0 orth=7.1e-15
+Xsyevd  (64-bit)       k=-500 info=0 orth=2.83e-06  <-- BAD
+Dsygvd  (gen, B=I)     k=-500 info=0 orth=2.83e-06  <-- BAD
+Zheevd  (complex)      k=-500 info=0 orth=2.83e-06  <-- BAD
+cuda: no error
