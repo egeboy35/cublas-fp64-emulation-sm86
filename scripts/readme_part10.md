@@ -1,0 +1,6 @@
+
+## Part 10: more cuSOLVER range/index checks and clean sweeps (16 Dec 2026)
+
+* cusolverSp csrlsv* singularity index: the device routine `cusolverSpDcsrlsvchol` reports a 1-based singularity index (k+1, up to n) for an exactly singular matrix, while `csrlsvcholHost`, `csrlsvqr`, `csrlsvqrHost` and `csrlsvluHost` report the 0-based index k, for the same zero-based CSR input. For a zero pivot in the last row the device value is n, not a valid row index. Identical in CUDA 13.3 and 13.5.1. Reported as NVIDIA bug 7256455. `src/e33/sp_singular.cu`, `src/e33/repro_sp_chol.cu`, `results/e33_sp_*.txt`.
+* simd math vs scalar: every `cuda::std::simd` math function checked element-by-element, bitwise (NaN == NaN), against the scalar `cuda::std` function over 24 edge values (zeros, inf, NaN, min, denorm_min, max, lowest, assorted finites), float and double, C++17 and C++20, host and device. No mismatch. `src/e33/simd_vs_scalar.pass.cpp`.
+* cuSOLVER gesvdr (randomized SVD) scaling: Xgesvdr with rank 10, p 4, 2 iterations on 2^k * diag(1..16). The approximation error is the expected randomized-SVD error and is bit-identical across k from 2^-600 to 2^700, so gesvdr does not have the Gram-matrix overflow that gesvdaStridedBatched has (bug 7243563). `src/e33/gesvdr_scale.cu`, `results/e33_gesvdr_*.txt`.

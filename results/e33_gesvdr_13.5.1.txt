@@ -1,0 +1,45 @@
+cuSOLVER 12402
+== double
+Dgesvdr k=    0 status=0 info=0 maxrelerr=0.0012 S[0]/2^k=15.9999 (exp 16) S[9]/2^k=7 (exp 7)  <-- WRONG
+Dgesvdr k=  100 status=0 info=0 maxrelerr=0.0012 S[0]/2^k=15.9999 (exp 16) S[9]/2^k=7 (exp 7)  <-- WRONG
+Dgesvdr k=  300 status=0 info=0 maxrelerr=0.0012 S[0]/2^k=15.9999 (exp 16) S[9]/2^k=7 (exp 7)  <-- WRONG
+Dgesvdr k=  400 status=0 info=0 maxrelerr=0.0012 S[0]/2^k=15.9999 (exp 16) S[9]/2^k=7 (exp 7)  <-- WRONG
+Dgesvdr k=  450 status=0 info=0 maxrelerr=0.0012 S[0]/2^k=15.9999 (exp 16) S[9]/2^k=7 (exp 7)  <-- WRONG
+Dgesvdr k=  480 status=0 info=0 maxrelerr=0.0012 S[0]/2^k=15.9999 (exp 16) S[9]/2^k=7 (exp 7)  <-- WRONG
+Dgesvdr k=  500 status=0 info=0 maxrelerr=0.0012 S[0]/2^k=15.9999 (exp 16) S[9]/2^k=7 (exp 7)  <-- WRONG
+Dgesvdr k=  505 status=0 info=0 maxrelerr=0.0012 S[0]/2^k=15.9999 (exp 16) S[9]/2^k=7 (exp 7)  <-- WRONG
+Dgesvdr k=  510 status=0 info=0 maxrelerr=0.0012 S[0]/2^k=15.9999 (exp 16) S[9]/2^k=7 (exp 7)  <-- WRONG
+Dgesvdr k=  520 status=0 info=0 maxrelerr=0.0012 S[0]/2^k=15.9999 (exp 16) S[9]/2^k=7 (exp 7)  <-- WRONG
+Dgesvdr k=  540 status=0 info=0 maxrelerr=0.0012 S[0]/2^k=15.9999 (exp 16) S[9]/2^k=7 (exp 7)  <-- WRONG
+Dgesvdr k=  600 status=0 info=0 maxrelerr=0.0012 S[0]/2^k=15.9999 (exp 16) S[9]/2^k=7 (exp 7)  <-- WRONG
+Dgesvdr k=  700 status=0 info=0 maxrelerr=0.0012 S[0]/2^k=15.9999 (exp 16) S[9]/2^k=7 (exp 7)  <-- WRONG
+Dgesvdr k= -100 status=0 info=0 maxrelerr=0.0012 S[0]/2^k=15.9999 (exp 16) S[9]/2^k=7 (exp 7)  <-- WRONG
+Dgesvdr k= -300 status=0 info=0 maxrelerr=0.0012 S[0]/2^k=15.9999 (exp 16) S[9]/2^k=7 (exp 7)  <-- WRONG
+Dgesvdr k= -400 status=0 info=0 maxrelerr=0.0012 S[0]/2^k=15.9999 (exp 16) S[9]/2^k=7 (exp 7)  <-- WRONG
+Dgesvdr k= -500 status=0 info=0 maxrelerr=0.0012 S[0]/2^k=15.9999 (exp 16) S[9]/2^k=7 (exp 7)  <-- WRONG
+Dgesvdr k= -510 status=0 info=0 maxrelerr=0.0012 S[0]/2^k=15.9999 (exp 16) S[9]/2^k=7 (exp 7)  <-- WRONG
+Dgesvdr k= -520 status=0 info=0 maxrelerr=0.0012 S[0]/2^k=15.9999 (exp 16) S[9]/2^k=7 (exp 7)  <-- WRONG
+Dgesvdr k= -540 status=0 info=0 maxrelerr=0.0012 S[0]/2^k=15.9999 (exp 16) S[9]/2^k=7 (exp 7)  <-- WRONG
+Dgesvdr k= -600 status=0 info=0 maxrelerr=0.0012 S[0]/2^k=15.9999 (exp 16) S[9]/2^k=7 (exp 7)  <-- WRONG
+== float
+Sgesvdr k=    0 status=0 info=0 maxrelerr=0.14 S[0]/2^k=15.9857 (exp 16) S[9]/2^k=6 (exp 7)  <-- WRONG
+Sgesvdr k=   40 status=0 info=0 maxrelerr=0.14 S[0]/2^k=15.9857 (exp 16) S[9]/2^k=6 (exp 7)  <-- WRONG
+Sgesvdr k=   50 status=0 info=0 maxrelerr=0.14 S[0]/2^k=15.9857 (exp 16) S[9]/2^k=6 (exp 7)  <-- WRONG
+Sgesvdr k=   55 status=0 info=0 maxrelerr=0.14 S[0]/2^k=15.9857 (exp 16) S[9]/2^k=6 (exp 7)  <-- WRONG
+Sgesvdr k=   58 status=0 info=0 maxrelerr=0.14 S[0]/2^k=15.9857 (exp 16) S[9]/2^k=6 (exp 7)  <-- WRONG
+Sgesvdr k=   60 status=0 info=0 maxrelerr=0.14 S[0]/2^k=15.9857 (exp 16) S[9]/2^k=6 (exp 7)  <-- WRONG
+Sgesvdr k=   62 status=0 info=0 maxrelerr=0.14 S[0]/2^k=15.9857 (exp 16) S[9]/2^k=6 (exp 7)  <-- WRONG
+Sgesvdr k=   64 status=0 info=0 maxrelerr=0.14 S[0]/2^k=15.9857 (exp 16) S[9]/2^k=6 (exp 7)  <-- WRONG
+Sgesvdr k=   70 status=0 info=0 maxrelerr=0.14 S[0]/2^k=15.9857 (exp 16) S[9]/2^k=6 (exp 7)  <-- WRONG
+Sgesvdr k=   80 status=0 info=0 maxrelerr=0.14 S[0]/2^k=15.9857 (exp 16) S[9]/2^k=6 (exp 7)  <-- WRONG
+Sgesvdr k=  100 status=0 info=0 maxrelerr=0.14 S[0]/2^k=15.9857 (exp 16) S[9]/2^k=6 (exp 7)  <-- WRONG
+Sgesvdr k=  120 status=0 info=0 maxrelerr=0.14 S[0]/2^k=15.9857 (exp 16) S[9]/2^k=6 (exp 7)  <-- WRONG
+Sgesvdr k=  -40 status=0 info=0 maxrelerr=0.14 S[0]/2^k=15.9857 (exp 16) S[9]/2^k=6 (exp 7)  <-- WRONG
+Sgesvdr k=  -50 status=0 info=0 maxrelerr=0.14 S[0]/2^k=15.9857 (exp 16) S[9]/2^k=6 (exp 7)  <-- WRONG
+Sgesvdr k=  -55 status=0 info=0 maxrelerr=0.14 S[0]/2^k=15.9857 (exp 16) S[9]/2^k=6 (exp 7)  <-- WRONG
+Sgesvdr k=  -60 status=0 info=0 maxrelerr=0.14 S[0]/2^k=15.9857 (exp 16) S[9]/2^k=6 (exp 7)  <-- WRONG
+Sgesvdr k=  -62 status=0 info=0 maxrelerr=0.14 S[0]/2^k=15.9857 (exp 16) S[9]/2^k=6 (exp 7)  <-- WRONG
+Sgesvdr k=  -64 status=0 info=0 maxrelerr=0.14 S[0]/2^k=15.9857 (exp 16) S[9]/2^k=6 (exp 7)  <-- WRONG
+Sgesvdr k=  -70 status=0 info=0 maxrelerr=0.14 S[0]/2^k=15.9857 (exp 16) S[9]/2^k=6 (exp 7)  <-- WRONG
+Sgesvdr k= -100 status=0 info=0 maxrelerr=0.14 S[0]/2^k=15.9857 (exp 16) S[9]/2^k=6 (exp 7)  <-- WRONG
+Sgesvdr k= -120 status=0 info=0 maxrelerr=0.14 S[0]/2^k=15.9797 (exp 16) S[9]/2^k=6 (exp 7)  <-- WRONG
