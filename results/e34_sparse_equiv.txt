@@ -1,0 +1,3 @@
+cuSPARSE 12802  (representation-equivalence SpMV)
+cuda: no error
+tests 48 flagged 0

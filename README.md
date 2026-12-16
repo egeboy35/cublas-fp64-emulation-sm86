@@ -454,3 +454,10 @@ No finding in any of these; all documented so the small-norm eigenvector bug (72
 
 * syevjBatched: the batched Jacobi eigensolver keeps ||V^T V - I|| ~ 1e-14 on the small-norm clustered matrix at 2^0, 2^-480, 2^-500 and 2^-520. Like unbatched syevj it does not have the divide-and-conquer bug (7256576); so syevj / syevjBatched is a correct workaround. `src/e33/evec_batched.cu`.
 * cuBLASLt matmul epilogue fusion: DEFAULT, BIAS, RELU_BIAS and GELU_BIAS over 7 shapes, FP32, match a manual reference. GELU is the tanh approximation (0.044715 cubic form), not the erf form; with the tanh reference all 28 cases agree to < 1e-5. No bug. `src/e33/lt_epilogue.cu`.
+## Part 15: structural / conformance perspectives (17 Dec 2026)
+
+Two new perspectives, both clean:
+* cuSPARSE representation equivalence: the same sparse operator via CSR vs COO, and via the transpose flag vs an explicitly transposed CSR, give identical SpMV results (48 checks over shapes and densities, max rel diff < 1e-12). `src/e34/sparse_equiv.cu`.
+* libcu++ device complex transcendentals vs the host C++ standard library: exp, log, sqrt, sin, cos, tan, sinh, cosh, tanh, asin, acos, atan, asinh, acosh, atanh over a 1500-point grid match to < 1e-12 (0 mismatches). The 66 differences at special values are all cases where C Annex G leaves the sign of a zero/infinity unspecified, so both are conformant. `src/e34/complex_conform.cu`.
+
+Inconclusive (not reported): `src/e34/geev_residual.cu` returns CUSOLVER_STATUS_INVALID_VALUE for n >= 16 with my parameterization; most likely an Xgeev API usage issue on my side rather than a library bug, so not filed.

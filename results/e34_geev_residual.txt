@@ -1,0 +1,43 @@
+cuSOLVER 12402  (Xgeev right-eigenvector residuals)
+FAIL n=   2 k=   0: st=3 info=0 worst_resid=0
+FAIL n=   2 k=-300: st=3 info=0 worst_resid=0
+FAIL n=   2 k=-500: st=3 info=0 worst_resid=0
+FAIL n=   2 k=-520: st=3 info=0 worst_resid=0
+FAIL n=   2 k= 300: st=3 info=0 worst_resid=0
+FAIL n=   2 k= 500: st=3 info=0 worst_resid=0
+FAIL n=   3 k=   0: st=3 info=0 worst_resid=0
+FAIL n=   3 k=-300: st=3 info=0 worst_resid=0
+FAIL n=   3 k=-500: st=3 info=0 worst_resid=0
+FAIL n=   3 k=-520: st=3 info=0 worst_resid=0
+FAIL n=   3 k= 300: st=3 info=0 worst_resid=0
+FAIL n=   3 k= 500: st=3 info=0 worst_resid=0
+FAIL n=   8 k=   0: st=3 info=0 worst_resid=0
+FAIL n=   8 k=-300: st=3 info=0 worst_resid=0
+FAIL n=   8 k=-500: st=3 info=0 worst_resid=0
+FAIL n=   8 k=-520: st=3 info=0 worst_resid=0
+FAIL n=   8 k= 300: st=3 info=0 worst_resid=0
+FAIL n=   8 k= 500: st=3 info=0 worst_resid=0
+FAIL n=  16 k=   0: st=3 info=0 worst_resid=0
+FAIL n=  16 k=-300: st=3 info=0 worst_resid=0
+FAIL n=  16 k=-500: st=3 info=0 worst_resid=0
+FAIL n=  16 k=-520: st=3 info=0 worst_resid=0
+FAIL n=  16 k= 300: st=3 info=0 worst_resid=0
+FAIL n=  16 k= 500: st=3 info=0 worst_resid=0
+FAIL n=  32 k=   0: st=3 info=0 worst_resid=0
+FAIL n=  32 k=-300: st=3 info=0 worst_resid=0
+FAIL n=  32 k=-500: st=3 info=0 worst_resid=0
+FAIL n=  32 k=-520: st=3 info=0 worst_resid=0
+FAIL n=  32 k= 300: st=3 info=0 worst_resid=0
+FAIL n=  32 k= 500: st=3 info=0 worst_resid=0
+FAIL n=  64 k=   0: st=3 info=0 worst_resid=0
+FAIL n=  64 k=-300: st=3 info=0 worst_resid=0
+FAIL n=  64 k=-500: st=3 info=0 worst_resid=0
+FAIL n=  64 k=-520: st=3 info=0 worst_resid=0
+FAIL n=  64 k= 300: st=3 info=0 worst_resid=0
+FAIL n=  64 k= 500: st=3 info=0 worst_resid=0
+FAIL n= 128 k=   0: st=3 info=0 worst_resid=0
+FAIL n= 128 k=-300: st=3 info=0 worst_resid=0
+FAIL n= 128 k=-500: st=3 info=0 worst_resid=0
+FAIL n= 128 k=-520: st=3 info=0 worst_resid=0
+cuda: no error
+tests 48 fails 48
