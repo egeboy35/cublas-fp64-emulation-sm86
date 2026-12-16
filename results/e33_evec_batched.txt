@@ -1,0 +1,6 @@
+cuSOLVER 12402  (syevjBatched small-norm clustered)
+  syevjBatched k=   0 st=0 info[0]=0  ||V^T V - I||=1.24e-14
+  syevjBatched k=-480 st=0 info[0]=0  ||V^T V - I||=1.24e-14
+  syevjBatched k=-500 st=0 info[0]=0  ||V^T V - I||=1.24e-14
+  syevjBatched k=-520 st=0 info[0]=0  ||V^T V - I||=1.24e-14
+cuda: no error

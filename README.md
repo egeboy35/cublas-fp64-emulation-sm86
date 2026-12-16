@@ -450,3 +450,7 @@ No finding in any of these; all documented so the small-norm eigenvector bug (72
 * SVD singular vectors: gesvd (QR) and gesvdj (Jacobi) keep ||U^T U - I|| and ||V^T V - I|| at ~1e-14 for a clustered matrix scaled down to 2^-520. The SVD path does not share the D&C deflation bug. `src/e33/svd_scale.cu`.
 * Iterative-refinement solvers: cusolverDnDDgesv and cusolverDnDSgesv solve A x = b to relerr ~1e-16 across scales 2^-520..2^500 (DSgesv correctly falls back to double, iter<0, when single precision cannot represent the scaled data). `src/e33/irs_solve.cu`.
 * Symmetric indefinite solve: cusolverDnXsytrf + cusolverDnXsytrs on well-conditioned indefinite matrices, 240 cases over size, scale and fill, relerr <= 1e-9, no failure (CUDA 13.5.1; Xsytrf is new in 12.4, not in 13.3). The sytrf issue is only the info flag (bug 7243558), not the solve. `src/e33/sytrf_solve.cu`.
+## Part 14: batched Jacobi and cuBLASLt epilogues clean (16 Dec 2026)
+
+* syevjBatched: the batched Jacobi eigensolver keeps ||V^T V - I|| ~ 1e-14 on the small-norm clustered matrix at 2^0, 2^-480, 2^-500 and 2^-520. Like unbatched syevj it does not have the divide-and-conquer bug (7256576); so syevj / syevjBatched is a correct workaround. `src/e33/evec_batched.cu`.
+* cuBLASLt matmul epilogue fusion: DEFAULT, BIAS, RELU_BIAS and GELU_BIAS over 7 shapes, FP32, match a manual reference. GELU is the tanh approximation (0.044715 cubic form), not the erf form; with the tanh reference all 28 cases agree to < 1e-5. No bug. `src/e33/lt_epilogue.cu`.

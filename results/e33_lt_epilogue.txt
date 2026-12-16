@@ -1,0 +1,3 @@
+cuBLASLt 131100  (epilogue fusion vs reference)
+cuda: no error
+tests 28 flagged 0
