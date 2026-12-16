@@ -1,0 +1,20 @@
+cuSOLVER 12402  (iterative-refinement solvers across scale)
+  DDgesv k=   0 st=0 info=0 iter=  1  relerr=4.82e-16
+  DSgesv k=   0 st=0 info=0 iter=  2  relerr=4.92e-16
+  DDgesv k=-200 st=0 info=0 iter=  0  relerr=8.23e-16
+  DSgesv k=-200 st=0 info=0 iter= -5  relerr=8.23e-16
+  DDgesv k=-400 st=0 info=0 iter=  0  relerr=8.23e-16
+  DSgesv k=-400 st=0 info=0 iter= -5  relerr=8.23e-16
+  DDgesv k=-500 st=0 info=0 iter=  0  relerr=8.23e-16
+  DSgesv k=-500 st=0 info=0 iter= -5  relerr=8.23e-16
+  DDgesv k=-510 st=0 info=0 iter=  0  relerr=8.23e-16
+  DSgesv k=-510 st=0 info=0 iter= -5  relerr=8.23e-16
+  DDgesv k=-520 st=0 info=0 iter=  0  relerr=8.23e-16
+  DSgesv k=-520 st=0 info=0 iter= -5  relerr=8.23e-16
+  DDgesv k= 200 st=0 info=0 iter=  1  relerr=4.82e-16
+  DSgesv k= 200 st=0 info=0 iter= -5  relerr=8.23e-16
+  DDgesv k= 400 st=0 info=0 iter=  1  relerr=4.82e-16
+  DSgesv k= 400 st=0 info=0 iter= -5  relerr=8.23e-16
+  DDgesv k= 500 st=0 info=0 iter=  1  relerr=4.82e-16
+  DSgesv k= 500 st=0 info=0 iter= -5  relerr=8.23e-16
+cuda: no error

@@ -1,0 +1,14 @@
+cuSOLVER 12402  (SVD singular-vector orthogonality across scale, clustered)
+  gesvd  k=   0 st=0 info=0  ||U^T U - I||=8.52e-15  ||V V^T - I||=7.35e-15
+  gesvdj k=   0 st=0 info=0  ||U^T U - I||=2.3e-14  ||V^T V - I||=1.49e-14
+  gesvd  k=-450 st=0 info=0  ||U^T U - I||=8.79e-15  ||V V^T - I||=7.19e-15
+  gesvdj k=-450 st=0 info=0  ||U^T U - I||=2.3e-14  ||V^T V - I||=1.49e-14
+  gesvd  k=-480 st=0 info=0  ||U^T U - I||=7.87e-15  ||V V^T - I||=7.62e-15
+  gesvdj k=-480 st=0 info=0  ||U^T U - I||=2.3e-14  ||V^T V - I||=1.49e-14
+  gesvd  k=-500 st=0 info=0  ||U^T U - I||=9.58e-15  ||V V^T - I||=8.9e-15
+  gesvdj k=-500 st=0 info=0  ||U^T U - I||=2.3e-14  ||V^T V - I||=1.49e-14
+  gesvd  k=-510 st=0 info=0  ||U^T U - I||=9.25e-15  ||V V^T - I||=9.2e-15
+  gesvdj k=-510 st=0 info=0  ||U^T U - I||=2.3e-14  ||V^T V - I||=1.49e-14
+  gesvd  k=-520 st=0 info=0  ||U^T U - I||=9.31e-15  ||V V^T - I||=9.24e-15
+  gesvdj k=-520 st=0 info=0  ||U^T U - I||=2.3e-14  ||V^T V - I||=1.49e-14
+cuda: no error

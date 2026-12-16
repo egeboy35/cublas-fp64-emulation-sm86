@@ -1,0 +1,1 @@
+/mnt/c/Users/egeme/cuda135-lab/repo/scripts/run_sytrfsolve.sh: line 8: /tmp/ss133: No such file or directory

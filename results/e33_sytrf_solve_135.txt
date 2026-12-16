@@ -1,0 +1,3 @@
+cuSOLVER 12402  (symmetric indefinite solve Xsytrf+Xsytrs)
+cuda: no error
+tests 240 fails 0
