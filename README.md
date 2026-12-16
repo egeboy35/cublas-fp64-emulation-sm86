@@ -438,3 +438,9 @@ Files: `src/e33/repro_evd.cu` (deterministic minimal reproducer), `src/e33/evec_
 Also this session, no finding: `src/e33/gesvdr_scale.cu` (randomized SVD scales correctly), `src/e33/simd_vs_scalar.pass.cpp` (simd math matches scalar bitwise). `src/e33/emu_shapes.cu` and `src/e33/fft_real.cu` are work in progress (build fixes pending).
 
 * Scope of bug 7256576: the same failure hits the whole divide-and-conquer family at 2^-500, all with orth 2.83e-6 and status/info 0: Xsyevd (64-bit API), Zheevd (complex Hermitian), and Dsygvd (generalized, B=I). Shared D&C core. `src/e33/evec_variants.cu`, `results/e33_evec_variants.txt`.
+
+## Part 12: characterization of bug 7256576, plus clean sweeps (16 Dec 2026)
+
+* The syevd eigenvector bug is specific to small matrix NORM, not small eigenvalue GAPS. At norm ~1, near-degenerate eigenvalues (pair gaps from 1e-2 down to 1e-16 and exactly 0) keep orthogonality ~6e-15 in syevd. So the deflation threshold is absolute in the matrix magnitude, not relative to the gap. `src/e33/evec_gap.cu`, `results/e33_evec_gap.txt`.
+* No finding, cuFFT real transforms: D2Z forward vs naive DFT and D2Z->Z2D round-trip over 70 sizes (odd, prime, highly composite, batched, 2D). Errors are the expected O(eps log N); a million-point prime round-trip is 6e-9. `src/e33/fft_real.cu`, `results/e33_fft_real.txt`.
+* No finding, cuBLAS FP64 fixed-point emulation: 192 cases across shapes, all four transpose combinations and mantissa bit counts (default, 53, 40, 26) match native cublasDgemm within tolerance. `src/e33/emu_shapes.cu`, `results/e33_emu_shapes.txt`.

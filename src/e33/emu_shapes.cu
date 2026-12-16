@@ -62,7 +62,7 @@ int main()
           }
           else
           {
-            cublasSetFixedPointEmulationMantissaControl(emu, CUDA_EMULATION_MANTISSA_CONTROL_AUTO);
+            cublasSetFixedPointEmulationMantissaControl(emu, CUDA_EMULATION_MANTISSA_CONTROL_DYNAMIC);
           }
           // op(A) is m x k, op(B) is k x n
           int ar = (ops[ta] == CUBLAS_OP_N) ? s.m : s.k;

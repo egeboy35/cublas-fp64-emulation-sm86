@@ -1,0 +1,15 @@
+cuSOLVER 12402  (near-degenerate eigenvalues at norm ~1)
+  gap              syevd         syevj
+  1e+00         5.33e-15      2.23e-14   (info 0/0)
+  1e-02         8.12e-15      3.73e-14   (info 0/0)
+  1e-04          6.5e-15      5.96e-14   (info 0/0)
+  1e-06         6.22e-15       5.4e-14   (info 0/0)
+  1e-08         5.97e-15      2.46e-14   (info 0/0)
+  1e-10         6.64e-15      1.12e-14   (info 0/0)
+  1e-12         6.23e-15      8.56e-15   (info 0/0)
+  1e-13         5.99e-15      7.44e-15   (info 0/0)
+  1e-14         5.97e-15      7.37e-15   (info 0/0)
+  1e-15         6.04e-15      9.39e-15   (info 0/0)
+  1e-16          6.3e-15      8.22e-15   (info 0/0)
+  0e+00          6.3e-15      8.22e-15   (info 0/0)
+cuda: no error
