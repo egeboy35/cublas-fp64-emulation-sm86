@@ -1,0 +1,24 @@
+cuSOLVER 12402
+
+== cluster3 n=32 : orthogonality by method across scale
+        k    syevd(D&C)  syevj(Jacobi)
+        0      5.95e-15      2.82e-14   (info 0/0)
+     -450      6.03e-15      2.82e-14   (info 0/0)
+     -470      6.03e-15      2.82e-14   (info 0/0)
+     -480      1.83e-12      2.82e-14   (info 0/0)
+     -490      2.26e-07      2.82e-14   (info 0/0)  syevd BAD, syevj OK
+     -500      2.26e-07      2.82e-14   (info 0/0)  syevd BAD, syevj OK
+     -510      2.26e-07      2.82e-14   (info 0/0)  syevd BAD, syevj OK
+     -520      2.26e-07      2.82e-14   (info 0/0)  syevd BAD, syevj OK
+
+== allequal n=16 : orthogonality by method across scale
+        k    syevd(D&C)  syevj(Jacobi)
+        0      2.43e-15             0   (info 0/0)
+     -450      2.21e-15             0   (info 0/0)
+     -470      1.95e-09             0   (info 0/0)  syevd BAD, syevj OK
+     -480       0.00392             0   (info 0/0)  syevd BAD, syevj OK
+     -490          1.93             0   (info 0/0)  syevd BAD, syevj OK
+     -500          1.93             0   (info 0/0)  syevd BAD, syevj OK
+     -510          1.93             0   (info 0/0)  syevd BAD, syevj OK
+     -520          1.93             0   (info 0/0)  syevd BAD, syevj OK
+cuda: no error

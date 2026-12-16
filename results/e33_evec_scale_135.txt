@@ -1,0 +1,137 @@
+cuSOLVER 12402
+
+-- distinct n=3 (orthogonality ||V^T V - I|| and residual across scales 2^k)
+  k=    0  orth=4.81e-16  res=1.41e-16  info=0
+  k= -100  orth=4.81e-16  res=1.41e-16  info=0
+  k= -200  orth=4.81e-16  res=1.41e-16  info=0
+  k= -300  orth=4.81e-16  res=1.41e-16  info=0
+  k= -400  orth=4.81e-16  res=1.41e-16  info=0
+  k= -450  orth=7.94e-16  res=1.53e-16  info=0
+  k= -480  orth=7.94e-16  res=1.53e-16  info=0
+  k= -500  orth=4.08e-16  res=0  info=0
+  k= -510  orth=4.08e-16  res=0  info=0
+  k= -520  orth=4.08e-16  res=0  info=0
+  k=  100  orth=4.81e-16  res=1.41e-16  info=0
+  k=  300  orth=4.81e-16  res=1.41e-16  info=0
+  k=  500  orth=8.68e-16  res=1.95e-16  info=0
+
+-- distinct n=8 (orthogonality ||V^T V - I|| and residual across scales 2^k)
+  k=    0  orth=2.11e-15  res=4.07e-16  info=0
+  k= -100  orth=2.11e-15  res=4.07e-16  info=0
+  k= -200  orth=2.11e-15  res=4.07e-16  info=0
+  k= -300  orth=2.11e-15  res=4.07e-16  info=0
+  k= -400  orth=2.11e-15  res=4.07e-16  info=0
+  k= -450  orth=1.94e-15  res=3.75e-16  info=0
+  k= -480  orth=1.94e-15  res=3.75e-16  info=0
+  k= -500  orth=1.81e-15  res=0  info=0
+  k= -510  orth=1.81e-15  res=0  info=0
+  k= -520  orth=1.81e-15  res=0  info=0
+  k=  100  orth=2.11e-15  res=4.07e-16  info=0
+  k=  300  orth=2.11e-15  res=4.07e-16  info=0
+  k=  500  orth=2.47e-15  res=6.3e-16  info=0
+
+-- distinct n=32 (orthogonality ||V^T V - I|| and residual across scales 2^k)
+  k=    0  orth=6.66e-15  res=8.41e-16  info=0
+  k= -100  orth=6.66e-15  res=8.41e-16  info=0
+  k= -200  orth=6.66e-15  res=8.41e-16  info=0
+  k= -300  orth=6.66e-15  res=8.41e-16  info=0
+  k= -400  orth=6.66e-15  res=8.41e-16  info=0
+  k= -450  orth=6.49e-15  res=8.1e-16  info=0
+  k= -480  orth=6.49e-15  res=8.1e-16  info=0
+  k= -500  orth=6.64e-15  res=0  info=0
+  k= -510  orth=6.64e-15  res=0  info=0
+  k= -520  orth=6.64e-15  res=0  info=0
+  k=  100  orth=6.66e-15  res=8.41e-16  info=0
+  k=  300  orth=6.66e-15  res=8.41e-16  info=0
+  k=  500  orth=6.41e-15  res=9.28e-16  info=0
+
+-- cluster3 n=3 (orthogonality ||V^T V - I|| and residual across scales 2^k)
+  k=    0  orth=0  res=4.67e-17  info=0
+  k= -100  orth=0  res=4.67e-17  info=0
+  k= -200  orth=0  res=4.67e-17  info=0
+  k= -300  orth=0  res=4.67e-17  info=0
+  k= -400  orth=0  res=4.67e-17  info=0
+  k= -450  orth=0  res=4.67e-17  info=0
+  k= -480  orth=0  res=4.67e-17  info=0
+  k= -500  orth=0  res=0  info=0
+  k= -510  orth=0  res=0  info=0
+  k= -520  orth=0  res=0  info=0
+  k=  100  orth=0  res=4.67e-17  info=0
+  k=  300  orth=0  res=4.67e-17  info=0
+  k=  500  orth=0  res=4.67e-17  info=0
+
+-- cluster3 n=8 (orthogonality ||V^T V - I|| and residual across scales 2^k)
+  k=    0  orth=2.42e-15  res=2.99e-16  info=0
+  k= -100  orth=2.42e-15  res=2.99e-16  info=0
+  k= -200  orth=2.42e-15  res=2.99e-16  info=0
+  k= -300  orth=2.42e-15  res=2.99e-16  info=0
+  k= -400  orth=2.42e-15  res=2.99e-16  info=0
+  k= -450  orth=2.39e-15  res=3.93e-16  info=0
+  k= -480  orth=2.39e-15  res=3.93e-16  info=0
+  k= -500  orth=0.241  res=0.111  info=0   <-- BAD
+  k= -510  orth=0.241  res=0.111  info=0   <-- BAD
+  k= -520  orth=0.241  res=0.111  info=0   <-- BAD
+  k=  100  orth=2.42e-15  res=2.99e-16  info=0
+  k=  300  orth=2.42e-15  res=2.99e-16  info=0
+  k=  500  orth=1.52e-15  res=5.64e-16  info=0
+
+-- cluster3 n=32 (orthogonality ||V^T V - I|| and residual across scales 2^k)
+  k=    0  orth=5.95e-15  res=1.05e-15  info=0
+  k= -100  orth=5.95e-15  res=1.05e-15  info=0
+  k= -200  orth=5.95e-15  res=1.05e-15  info=0
+  k= -300  orth=5.95e-15  res=1.05e-15  info=0
+  k= -400  orth=5.95e-15  res=1.05e-15  info=0
+  k= -450  orth=6.03e-15  res=1.07e-15  info=0
+  k= -480  orth=1.83e-12  res=1.28e-13  info=0
+  k= -500  orth=2.26e-07  res=1.58e-08  info=0   <-- BAD
+  k= -510  orth=2.26e-07  res=1.58e-08  info=0   <-- BAD
+  k= -520  orth=2.26e-07  res=0  info=0   <-- BAD
+  k=  100  orth=5.95e-15  res=1.05e-15  info=0
+  k=  300  orth=5.95e-15  res=1.05e-15  info=0
+  k=  500  orth=6.31e-15  res=9.76e-16  info=0
+
+-- allequal n=3 (orthogonality ||V^T V - I|| and residual across scales 2^k)
+  k=    0  orth=0  res=4.67e-17  info=0
+  k= -100  orth=0  res=4.67e-17  info=0
+  k= -200  orth=0  res=4.67e-17  info=0
+  k= -300  orth=0  res=4.67e-17  info=0
+  k= -400  orth=0  res=4.67e-17  info=0
+  k= -450  orth=0  res=4.67e-17  info=0
+  k= -480  orth=0  res=4.67e-17  info=0
+  k= -500  orth=0  res=0  info=0
+  k= -510  orth=0  res=0  info=0
+  k= -520  orth=0  res=0  info=0
+  k=  100  orth=0  res=4.67e-17  info=0
+  k=  300  orth=0  res=4.67e-17  info=0
+  k=  500  orth=0  res=4.67e-17  info=0
+
+-- allequal n=8 (orthogonality ||V^T V - I|| and residual across scales 2^k)
+  k=    0  orth=1.51e-15  res=5.06e-16  info=0
+  k= -100  orth=1.51e-15  res=5.06e-16  info=0
+  k= -200  orth=1.51e-15  res=5.06e-16  info=0
+  k= -300  orth=1.51e-15  res=5.06e-16  info=0
+  k= -400  orth=1.51e-15  res=5.06e-16  info=0
+  k= -450  orth=1.4e-15  res=4.98e-16  info=0
+  k= -480  orth=0.0405  res=0.0146  info=0   <-- BAD
+  k= -500  orth=0.618  res=0.139  info=0   <-- BAD
+  k= -510  orth=0.618  res=0.139  info=0   <-- BAD
+  k= -520  orth=0.618  res=0.139  info=0   <-- BAD
+  k=  100  orth=1.51e-15  res=5.06e-16  info=0
+  k=  300  orth=1.51e-15  res=5.06e-16  info=0
+  k=  500  orth=1.88e-15  res=3.84e-16  info=0
+
+-- allequal n=32 (orthogonality ||V^T V - I|| and residual across scales 2^k)
+  k=    0  orth=4.55e-15  res=6.21e-16  info=0
+  k= -100  orth=4.55e-15  res=6.21e-16  info=0
+  k= -200  orth=4.55e-15  res=6.21e-16  info=0
+  k= -300  orth=4.55e-15  res=6.21e-16  info=0
+  k= -400  orth=4.55e-15  res=6.21e-16  info=0
+  k= -450  orth=4.25e-15  res=6.37e-16  info=0
+  k= -480  orth=0.0133  res=0.00236  info=0   <-- BAD
+  k= -500  orth=3.01  res=0.955  info=0   <-- BAD
+  k= -510  orth=3.01  res=0.955  info=0   <-- BAD
+  k= -520  orth=3.01  res=0.955  info=0   <-- BAD
+  k=  100  orth=4.55e-15  res=6.21e-16  info=0
+  k=  300  orth=4.55e-15  res=6.21e-16  info=0
+  k=  500  orth=4.14e-15  res=5.5e-16  info=0
+cuda: no error
