@@ -1,0 +1,14 @@
+cuSOLVER 12402  (Xgesvdp polar-SVD scale-invariance)
+n= 512 k=   0 st=0 info=0 orthU=9.992e-15 orthV=2.887e-15 sv_relerr=4.796e-15 errsig=0.00e+00
+n= 512 k=-200 st=0 info=0 orthU=9.992e-15 orthV=2.887e-15 sv_relerr=4.796e-15 errsig=0.00e+00
+n= 512 k=-460 st=0 info=0 orthU=7.772e-15 orthV=3.109e-15 sv_relerr=8.660e-15 errsig=0.00e+00
+n= 512 k=-490 st=0 info=0 orthU=7.772e-15 orthV=3.109e-15 sv_relerr=8.660e-15 errsig=0.00e+00
+n= 512 k=-500 st=0 info=0 orthU=1.066e-14 orthV=2.493e-15 sv_relerr=8.327e-15 errsig=0.00e+00
+n= 512 k=-520 st=0 info=0 orthU=1.066e-14 orthV=2.493e-15 sv_relerr=8.327e-15 errsig=0.00e+00
+n=1024 k=   0 st=0 info=0 orthU=2.198e-14 orthV=3.775e-15 sv_relerr=2.465e-14 errsig=0.00e+00
+n=1024 k=-200 st=0 info=0 orthU=2.198e-14 orthV=3.775e-15 sv_relerr=2.465e-14 errsig=0.00e+00
+n=1024 k=-460 st=0 info=0 orthU=2.442e-14 orthV=4.129e-15 sv_relerr=2.185e-14 errsig=0.00e+00
+n=1024 k=-490 st=0 info=0 orthU=2.442e-14 orthV=4.129e-15 sv_relerr=2.185e-14 errsig=0.00e+00
+n=1024 k=-500 st=0 info=0 orthU=2.065e-14 orthV=4.183e-15 sv_relerr=1.945e-14 errsig=0.00e+00
+n=1024 k=-520 st=0 info=0 orthU=2.065e-14 orthV=4.183e-15 sv_relerr=1.945e-14 errsig=0.00e+00
+cuda: no error

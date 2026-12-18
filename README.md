@@ -461,3 +461,10 @@ Two new perspectives, both clean:
 * libcu++ device complex transcendentals vs the host C++ standard library: exp, log, sqrt, sin, cos, tan, sinh, cosh, tanh, asin, acos, atan, asinh, acosh, atanh over a 1500-point grid match to < 1e-12 (0 mismatches). The 66 differences at special values are all cases where C Annex G leaves the sign of a zero/infinity unspecified, so both are conformant. `src/e34/complex_conform.cu`.
 
 Inconclusive (not reported): `src/e34/geev_residual.cu` returns CUSOLVER_STATUS_INVALID_VALUE for n >= 16 with my parameterization; most likely an Xgeev API usage issue on my side rather than a library bug, so not filed.
+## Part 16: polar-SVD and Cholesky bound the eigenvector bug (18 Dec 2026)
+
+Two sharp tests sharing the same root cause as bug 7256576 (an absolute, non-scaling deflation tolerance), both clean on 13.3 and 13.5.1:
+* `src/e34/gesvdp_scale.cu` - cusolverDnXgesvdp (polar-decomposition SVD) on the flagship SPD matrix scaled by 2^k down to 2^-520. U and V stay orthonormal to ~1e-14 and singular values stay correct at every scale, so the polar-SVD path does NOT inherit the small-norm deflation bug. It joins gesvd (QR) and gesvdj (Jacobi) as a safe path.
+* `src/e34/potrf_scale.cu` - cusolverDnXpotrf (Cholesky) on the same well-conditioned SPD matrix scaled to 2^-540. info stays 0 and ||L L^T - A||/||A|| stays at machine precision, so the positive-definiteness check scales with the norm rather than using an absolute tolerance.
+
+Net: the non-scaling-tolerance defect behind 7256576 is isolated to the symmetric divide-and-conquer eigensolver (syevd / syevdx / Xsyevd and its complex and generalized variants); the SVD and Cholesky paths are correct at tiny norm.

@@ -1,0 +1,8 @@
+cuSOLVER 12206  (Xpotrf small-norm definiteness)
+n=512 k=   0 st=0 info=0  ||LL^T-A||/||A||=3.200e-16
+n=512 k=-200 st=0 info=0  ||LL^T-A||/||A||=3.200e-16
+n=512 k=-460 st=0 info=0  ||LL^T-A||/||A||=3.200e-16
+n=512 k=-500 st=0 info=0  ||LL^T-A||/||A||=0.000e+00
+n=512 k=-520 st=0 info=0  ||LL^T-A||/||A||=0.000e+00
+n=512 k=-540 st=0 info=0  ||LL^T-A||/||A||=0.000e+00
+cuda: no error
