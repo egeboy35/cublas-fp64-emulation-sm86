@@ -1,0 +1,38 @@
+cuSOLVER 12206  (bug 7256576 characterization: repeated eigenvalues)
+
+[1] minimum n (repeated spectrum, k=-520)
+  n=   4 syevd_orth=3.331e-16 (st=0 info=0)  syevj_orth=4.441e-16  
+  n=   5 syevd_orth=2.220e-16 (st=0 info=0)  syevj_orth=4.441e-16  
+  n=   6 syevd_orth=1.110e-16 (st=0 info=0)  syevj_orth=2.220e-16  
+  n=   7 syevd_orth=3.765e-02 (st=0 info=0)  syevj_orth=1.110e-15  TRIGGER
+  n=   8 syevd_orth=3.743e-01 (st=0 info=0)  syevj_orth=6.661e-16  TRIGGER
+  n=   9 syevd_orth=4.159e-02 (st=0 info=0)  syevj_orth=8.882e-16  TRIGGER
+  n=  12 syevd_orth=3.351e-02 (st=0 info=0)  syevj_orth=1.332e-15  TRIGGER
+  n=  16 syevd_orth=1.218e-03 (st=0 info=0)  syevj_orth=1.998e-15  TRIGGER
+  n=  20 syevd_orth=1.519e-04 (st=0 info=0)  syevj_orth=3.775e-15  TRIGGER
+  n=  24 syevd_orth=2.339e-04 (st=0 info=0)  syevj_orth=3.775e-15  TRIGGER
+  n=  32 syevd_orth=1.561e-06 (st=0 info=0)  syevj_orth=4.663e-15  TRIGGER
+  n=  48 syevd_orth=1.502e-10 (st=0 info=0)  syevj_orth=8.882e-15  
+  n=  64 syevd_orth=1.368e-13 (st=0 info=0)  syevj_orth=1.710e-14  
+  n= 128 syevd_orth=2.887e-15 (st=0 info=0)  syevj_orth=4.596e-14  
+
+[2] exact threshold k (repeated spectrum, n=8 worst case)
+  k=   0 syevd_orth=1.332e-15 (st=0 info=0)  ok
+  k=-200 syevd_orth=1.332e-15 (st=0 info=0)  ok
+  k=-400 syevd_orth=1.332e-15 (st=0 info=0)  ok
+  k=-440 syevd_orth=1.110e-15 (st=0 info=0)  ok
+  k=-460 syevd_orth=1.110e-15 (st=0 info=0)  ok
+  k=-470 syevd_orth=1.110e-15 (st=0 info=0)  ok
+  k=-475 syevd_orth=1.110e-15 (st=0 info=0)  ok
+  k=-480 syevd_orth=1.110e-15 (st=0 info=0)  ok
+  k=-485 syevd_orth=1.282e-02 (st=0 info=0)  BROKEN
+  k=-490 syevd_orth=3.743e-01 (st=0 info=0)  BROKEN
+  k=-500 syevd_orth=3.743e-01 (st=0 info=0)  BROKEN
+  k=-520 syevd_orth=3.743e-01 (st=0 info=0)  BROKEN
+
+[3] degeneracy dependence (n=32, k=-520)  0=repeated 1=distinct 2=equal
+  spec=0 syevd_orth=1.561e-06 (st=0 info=0)  syevj_orth=4.663e-15
+  spec=1 syevd_orth=9.992e-16 (st=0 info=0)  syevj_orth=7.994e-15
+  spec=2 syevd_orth=0.000e+00 (st=0 info=0)  syevj_orth=0.000e+00
+
+cuda: no error
