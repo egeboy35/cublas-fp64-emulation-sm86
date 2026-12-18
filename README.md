@@ -487,3 +487,14 @@ Correcting Part 16: that gesvdp/potrf sweep used DISTINCT eigenvalues (i/3.0), w
 * `src/e35/svd_repeated.cu` - sweep: gesvdp breaks at n=8 (~2.5e-2) and n=32 (~1.4e-6), clean by n=256 (same small-n severity pattern as syevd); gesvdj is clean throughout. Identical on CUDA 13.3 (12206) and 13.5.1 (12402).
 
 Root cause: gesvdp computes a polar decomposition then an eigendecomposition of the SPD factor; that eigenstep is the same symmetric divide-and-conquer whose repeated-eigenvalue deflation (bug 7256576) collapses below norm ~2^-480. So the SAFE SVD paths are gesvdj (Jacobi) and gesvd (QR); gesvdp is NOT safe with repeated singular values at small norm. potrf (no deflation) remains unaffected. Open question for NVIDIA: whether the CUDA 13.6 fix for 7256576 also covers the gesvdp path.
+## Part 19: blast-radius map of the deflation defect (18 Dec 2026)
+
+Applied the minimal repeated-eigenvalue + small-norm trigger (8x8 and 32x32, 2^-490) across the cuSOLVER symmetric/Hermitian eigen APIs. Identical on CUDA 13.3 (12206) and 13.5.1 (12402). `src/e35/blast_radius.cu`.
+
+Affected (silent: status=success, info=0, orth ~0.37 at n=8 and ~1.6e-6 at n=32):
+* cusolverDnDsyevd, cusolverDnDsyevdx (range=all), cusolverDnDsygvd (generalized, B=I), cusolverDnZheevd (complex Hermitian), and cusolverDnXgesvdp (polar-decomposition SVD, via its SPD eigenstep).
+
+Clean on the same input:
+* cusolverDnDsyevj and syevjBatched (Jacobi), cusolverDnDgesvd (QR) and cusolverDnDgesvdj (Jacobi SVD), cusolverDnDpotrf (Cholesky).
+
+One root cause (divide-and-conquer deflation of repeated eigenvalues with an absolute tolerance), one family of affected public APIs plus the SVD routine that calls it internally. The Jacobi routines and gesvd/potrf are the safe paths.
