@@ -1,0 +1,20 @@
+cuSOLVER 12206  (SVD with REPEATED singular values at small norm)
+  gesvdj n=   8 k=   0 st=0 info=0 orthU=1.554e-15 orthV=8.882e-16 
+  gesvdp n=   8 k=   0 st=0 info=0 orthU=1.110e-15 orthV=6.661e-16 
+  gesvdj n=   8 k=-490 st=0 info=0 orthU=1.554e-15 orthV=8.882e-16 
+  gesvdp n=   8 k=-490 st=0 info=0 orthU=2.194e-02 orthV=2.194e-02 FLAG
+  gesvdj n=   8 k=-520 st=0 info=0 orthU=1.554e-15 orthV=8.882e-16 
+  gesvdp n=   8 k=-520 st=0 info=0 orthU=2.194e-02 orthV=2.194e-02 FLAG
+  gesvdj n=  32 k=   0 st=0 info=0 orthU=1.221e-14 orthV=5.107e-15 
+  gesvdp n=  32 k=   0 st=0 info=0 orthU=2.220e-15 orthV=2.442e-15 
+  gesvdj n=  32 k=-490 st=0 info=0 orthU=1.221e-14 orthV=5.107e-15 
+  gesvdp n=  32 k=-490 st=0 info=0 orthU=1.716e-06 orthV=1.716e-06 FLAG
+  gesvdj n=  32 k=-520 st=0 info=0 orthU=1.221e-14 orthV=5.107e-15 
+  gesvdp n=  32 k=-520 st=0 info=0 orthU=1.716e-06 orthV=1.716e-06 FLAG
+  gesvdj n= 256 k=   0 st=0 info=0 orthU=9.859e-14 orthV=1.190e-13 
+  gesvdp n= 256 k=   0 st=0 info=0 orthU=1.132e-14 orthV=1.255e-14 
+  gesvdj n= 256 k=-490 st=0 info=0 orthU=9.859e-14 orthV=1.190e-13 
+  gesvdp n= 256 k=-490 st=0 info=0 orthU=1.221e-14 orthV=1.110e-14 
+  gesvdj n= 256 k=-520 st=0 info=0 orthU=9.859e-14 orthV=1.190e-13 
+  gesvdp n= 256 k=-520 st=0 info=0 orthU=1.277e-14 orthV=1.110e-14 
+cuda: no error

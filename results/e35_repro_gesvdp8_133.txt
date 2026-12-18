@@ -1,0 +1,4 @@
+cuSOLVER 12206  (Xgesvdp, repeated singular values, 8x8)
+Xgesvdp k=   0 : status=0 info=0  ||U^T U - I||=1.11e-15  ||V^T V - I||=6.66e-16
+Xgesvdp k=-490 : status=0 info=0  ||U^T U - I||=0.0219  ||V^T V - I||=0.0219
+Dgesvdj k=-490 : status=0 info=0  ||U^T U - I||=1.55e-15  ||V^T V - I||=8.88e-16
