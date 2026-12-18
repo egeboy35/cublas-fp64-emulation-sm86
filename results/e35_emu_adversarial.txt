@@ -1,0 +1,3 @@
+cuBLAS FP64 emulation (EAGER) vs native Dgemm
+  mode=unif   max_rel(emu vs native)=0.000e+00
+  mode=wide   max_rel(emu vs native)=0.000e+00

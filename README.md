@@ -498,3 +498,11 @@ Clean on the same input:
 * cusolverDnDsyevj and syevjBatched (Jacobi), cusolverDnDgesvd (QR) and cusolverDnDgesvdj (Jacobi SVD), cusolverDnDpotrf (Cholesky).
 
 One root cause (divide-and-conquer deflation of repeated eigenvalues with an absolute tolerance), one family of affected public APIs plus the SVD routine that calls it internally. The Jacobi routines and gesvd/potrf are the safe paths.
+## Part 20: independent-channel probes (18 Dec 2026)
+
+Probed areas outside the deflation bug class for genuinely independent defects. Results:
+* QR (`src/e35/qr_scale.cu`): cusolverDnDgeqrf + cusolverDnDorgqr keep ||Q^T Q - I|| ~ 1e-15 at every scale down to 2^-520 (n=8..256). Clean; Householder QR has no deflation to break.
+* cuBLAS FP64 emulation (`src/e35/emu_adversarial.cu`): EAGER strategy vs native Dgemm gives bit-identical results (0 difference) for both uniform and wide-dynamic-range inputs, i.e. the fixed-point emulation path does not engage on this GPU (sm_86) at these sizes. Inconclusive here, not a defect.
+* cusolverDnXgeev (`src/e35/geev_diag.cu`): bufferSize returns CUSOLVER_STATUS_INVALID_VALUE for all n with this parameterization, so the earlier INVALID_VALUE is a caller-side parameter issue, not a library bug. Not reported.
+
+Net: the deflation bug class (Parts 17-19) remains the only real defect found; QR/Cholesky/IRS and the other probed paths are clean or out of reach on this setup.

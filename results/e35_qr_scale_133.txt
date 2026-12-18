@@ -1,0 +1,11 @@
+cuSOLVER 12206  (QR orthogonality at small norm)
+  qr n=   8 k=   0 geqrf=0 orgqr=0 info=0 ||Q^T Q - I||=4.441e-16 
+  qr n=   8 k=-490 geqrf=0 orgqr=0 info=0 ||Q^T Q - I||=4.441e-16 
+  qr n=   8 k=-520 geqrf=0 orgqr=0 info=0 ||Q^T Q - I||=4.441e-16 
+  qr n=  32 k=   0 geqrf=0 orgqr=0 info=0 ||Q^T Q - I||=9.992e-16 
+  qr n=  32 k=-490 geqrf=0 orgqr=0 info=0 ||Q^T Q - I||=9.992e-16 
+  qr n=  32 k=-520 geqrf=0 orgqr=0 info=0 ||Q^T Q - I||=9.992e-16 
+  qr n= 256 k=   0 geqrf=0 orgqr=0 info=0 ||Q^T Q - I||=2.776e-15 
+  qr n= 256 k=-490 geqrf=0 orgqr=0 info=0 ||Q^T Q - I||=2.776e-15 
+  qr n= 256 k=-520 geqrf=0 orgqr=0 info=0 ||Q^T Q - I||=2.776e-15 
+cuda: no error

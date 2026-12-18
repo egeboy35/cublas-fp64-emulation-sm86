@@ -1,0 +1,8 @@
+cuSOLVER 12402  (Xgeev diagnostic)
+  n=   4  bufferSize_status=3  wd=0 wh=0  solve_status=3 info=0
+  n=   8  bufferSize_status=3  wd=0 wh=0  solve_status=3 info=0
+  n=  12  bufferSize_status=3  wd=0 wh=0  solve_status=3 info=0
+  n=  16  bufferSize_status=3  wd=0 wh=0  solve_status=3 info=0
+  n=  24  bufferSize_status=3  wd=0 wh=0  solve_status=3 info=0
+  n=  32  bufferSize_status=3  wd=0 wh=0  solve_status=3 info=0
+  n=  64  bufferSize_status=3  wd=0 wh=0  solve_status=3 info=0
