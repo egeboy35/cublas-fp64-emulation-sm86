@@ -1,0 +1,4 @@
+single  getrf/getrs residual = 5.001e-16
+batched getrsBatched residual = 3.282e-16  (trsm info=0)
+batch self-consistency (max |elem_k - elem_0|) = 0.000e+00 
+batched vs single (max |x_batched - x_single|) = 9.541e-18 

@@ -1,0 +1,4 @@
+cuSOLVER 12402  (misc invariants)
+  potrf n=128 LOWER recon=3.438e-16  UPPER recon=2.561e-16  
+  inverse n=128 ||A*inv - I||=2.442e-15  
+cuda: no error

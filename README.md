@@ -509,3 +509,11 @@ Net: the deflation bug class (Parts 17-19) remains the only real defect found; Q
 ## Part 21: SVD-path map completed (18 Dec 2026)
 
 `src/e35/gesvdr_repeated.cu`: cusolverDnXgesvdr (randomized SVD) keeps its rank-k U and V orthonormal (~1e-15) with repeated singular values at 2^-490 (n=32..256), identical on 13.3 and 13.5.1. Clean. So among the SVD routines only gesvdp (polar) is affected by the deflation defect; gesvd (QR), gesvdj (Jacobi) and gesvdr (randomized) are all safe. This completes the cuSOLVER dense-routine map for this bug class.
+## Part 22: different code paths probed (18 Dec 2026) - all clean
+
+Checked code paths OUTSIDE the deflation bug class, for genuinely independent defects. All clean on 13.3 and 13.5.1.
+* Batched LU (`src/e35/batched_lu.cu`): cublasDgetrfBatched + cublasDgetrsBatched vs single cuSOLVER getrf/getrs. Residuals ~5e-16, batch self-consistency exactly 0 (identical inputs give identical outputs), batched-vs-single ~1e-17.
+* potrf uplo-invariance (`src/e35/misc_invariants.cu`): factoring an SPD matrix as LOWER (L L^T) and UPPER (U^T U) both reconstruct A to ~3e-16.
+* Matrix inverse via getrf+getrs(I): ||A * inv(A) - I|| ~ 2e-15.
+
+Net: every path outside the symmetric divide-and-conquer deflation class is clean. That defect (Parts 17-19, now spanning syevd/syevdx/sygvd/Zheevd/gesvdp) remains the only real bug found in this project.
