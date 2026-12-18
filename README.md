@@ -506,3 +506,6 @@ Probed areas outside the deflation bug class for genuinely independent defects. 
 * cusolverDnXgeev (`src/e35/geev_diag.cu`): bufferSize returns CUSOLVER_STATUS_INVALID_VALUE for all n with this parameterization, so the earlier INVALID_VALUE is a caller-side parameter issue, not a library bug. Not reported.
 
 Net: the deflation bug class (Parts 17-19) remains the only real defect found; QR/Cholesky/IRS and the other probed paths are clean or out of reach on this setup.
+## Part 21: SVD-path map completed (18 Dec 2026)
+
+`src/e35/gesvdr_repeated.cu`: cusolverDnXgesvdr (randomized SVD) keeps its rank-k U and V orthonormal (~1e-15) with repeated singular values at 2^-490 (n=32..256), identical on 13.3 and 13.5.1. Clean. So among the SVD routines only gesvdp (polar) is affected by the deflation defect; gesvd (QR), gesvdj (Jacobi) and gesvdr (randomized) are all safe. This completes the cuSOLVER dense-routine map for this bug class.

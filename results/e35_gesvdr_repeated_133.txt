@@ -1,0 +1,8 @@
+cuSOLVER 12206  (Xgesvdr randomized SVD, repeated singular values)
+  gesvdr n=  32 rank=16 k=   0 st=0 info=0 orthU=1.554e-15 orthV=1.887e-15 
+  gesvdr n=  32 rank=16 k=-490 st=0 info=0 orthU=2.109e-15 orthV=1.887e-15 
+  gesvdr n=  64 rank=32 k=   0 st=0 info=0 orthU=1.554e-15 orthV=2.331e-15 
+  gesvdr n=  64 rank=32 k=-490 st=0 info=0 orthU=1.502e-15 orthV=2.220e-15 
+  gesvdr n= 256 rank=128 k=   0 st=0 info=0 orthU=3.331e-15 orthV=3.331e-15 
+  gesvdr n= 256 rank=128 k=-490 st=0 info=0 orthU=3.109e-15 orthV=3.331e-15 
+cuda: no error
