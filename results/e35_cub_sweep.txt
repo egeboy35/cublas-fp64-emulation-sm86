@@ -1,0 +1,2 @@
+CUB 300700  (correctness sweep)
+CUB sweep done. fails=0  cuda=no error
